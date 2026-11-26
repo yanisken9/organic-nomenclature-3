@@ -6,6 +6,13 @@
   const $ = id => document.getElementById(id);
   const ui = Object.fromEntries(['molecule-viewer', 'viewer-wrap', 'viewer-mask', 'viewer-message', 'game-status', 'game-levels', 'mission-name', 'mission-prompt', 'selection-kind', 'selection-status', 'check-answer', 'clear-selection', 'next-mission', 'zoom-in', 'zoom-out', 'retry-load', 'feedback'].map(id => [id, $(id)]));
   const levels = window.NameleculeGameLevels;
+  function contextPolicy(context) {
+    if (['monoalcohols', 'other-alcohols'].includes(context?.source)) {
+      if (!levels?.forSource) throw new Error('Η πολιτική των αλκοολών δεν φορτώθηκε.');
+      return levels.forSource(context.source);
+    }
+    return levels;
+  }
   const params = new URLSearchParams(location.search);
   const lessonChannel = 'namelecule-detective-lesson-v1';
   const lessonSession = params.get('lessonSession');
@@ -154,10 +161,11 @@
   function validateLessonLoad(data) {
     let context = null, allowedIds = lessonMolecules;
     if (Object.prototype.hasOwnProperty.call(data, 'context')) {
-      if (!levels?.validateContext) throw new Error('Η πολιτική της άσκησης δεν φορτώθηκε.');
-      context = levels.validateContext(data.context);
+      const policy = contextPolicy(data.context);
+      if (!policy?.validateContext) throw new Error('Η πολιτική της άσκησης δεν φορτώθηκε.');
+      context = policy.validateContext(data.context);
       if (context.seed === null) throw new Error('Η άσκηση δεν έχει έγκυρη ταυτότητα προσπάθειας.');
-      allowedIds = levels.contextIds(context);
+      allowedIds = policy.contextIds(context);
     }
     if (typeof data.attemptId !== 'string' || !data.attemptId || data.attemptId.length > 160 || !allowedIds.includes(data.moleculeId) ||
         typeof data.missionId !== 'string' || !data.missionId || data.missionId.length > 256 ||
@@ -166,7 +174,7 @@
     // the parent's accepted sets are never part of the protocol.
     engine.assertCanonicalSnapshot(data.snapshot, data.snapshot);
     const mission = engine.missions(data.snapshot).find(item => item.id === data.missionId);
-    if (!mission || (context?.source === 'enriched' && context.level > 1 && mission.family === 'single-bonds')) throw new Error('Η αποστολή δεν αντιστοιχεί σε αυτή την άσκηση.');
+    if (!mission || (['enriched', 'monoalcohols', 'other-alcohols'].includes(context?.source) && context.level > 1 && mission.family === 'single-bonds')) throw new Error('Η αποστολή δεν αντιστοιχεί σε αυτή την άσκηση.');
     const raw = data.initialState || {atoms: [], bonds: [], attempts: 0, submitted: false};
     const known = (ids, all) => Array.isArray(ids) && ids.length <= all.length && new Set(ids).size === ids.length && ids.every(id => Number.isSafeInteger(id) && all.some(item => item.id === id));
     if (!known(raw.atoms, data.snapshot.atoms) || !known(raw.bonds, data.snapshot.bonds) ||
@@ -187,7 +195,7 @@
           !Number.isFinite(data.height) || data.height < 80 || data.height > 8000 ||
           !Number.isFinite(data.width) || data.width < 80 || data.width > 16000) return;
       if (current.context) {
-        try { if (!data.context || levels.contextKey(levels.validateContext(data.context)) !== levels.contextKey(current.context)) return; }
+        try { const policy = contextPolicy(current.context); if (!data.context || policy.contextKey(policy.validateContext(data.context)) !== policy.contextKey(current.context)) return; }
         catch (_) { return; }
       } else if (Object.prototype.hasOwnProperty.call(data, 'context')) return;
       // The iframe's actual viewport is the sole size authority; the parent owns it.
@@ -299,7 +307,9 @@
     watch('Η αποστολή δεν ετοιμάστηκε. Δοκίμασε ξανά.');
   }
   function load(id) {
-    if (!engine.starterIds.includes(id)) return;
+    const context = lesson?.current?.context;
+    const allowedIds = context ? contextPolicy(context).contextIds(context) : lesson ? lessonMolecules : engine.starterIds;
+    if (!allowedIds.includes(id)) return;
     if (lesson && (!lesson.nativeReady || lesson.current?.moleculeId !== id)) return;
     stopLocalReveal();
     if (lesson) lesson.current.ready = false;
@@ -316,7 +326,7 @@
     ui['selection-status'].textContent = 'Δεν έχεις επιλέξει ακόμη κάτι.';
     busy('Φορτώνουμε τον ανεπτυγμένο τύπο.');
     status('Ετοιμάζουμε το μόριο και το στοιχείο στο όνομα.');
-    state.loadRequestId = send('load', {moleculeId: id});
+    state.loadRequestId = send('load', {moleculeId: id, ...(['monoalcohols', 'other-alcohols'].includes(context?.source) ? {context} : {})});
     watch('Το μοριακό σχέδιο δεν φορτώθηκε. Δοκίμασε ξανά.');
   }
   function validSelection(data) {
@@ -352,10 +362,10 @@
     if (data.type === 'round' && state.phase === 'loading' && data.requestId === state.loadRequestId) {
       try {
         if (data.snapshot?.moleculeId !== state.moleculeId) throw new Error('Molecule mismatch');
-        if (lesson) engine.assertCanonicalSnapshot(lesson.current.snapshot, data.snapshot);
-        const available = engine.missions(data.snapshot).filter(mission => lesson || assignment.category !== 'alkanes' || assignment.level === 1 || mission.family !== 'single-bonds');
+        const canonicalSnapshot = lesson ? engine.assertCanonicalSnapshot(lesson.current.snapshot, data.snapshot) : data.snapshot;
+        const available = engine.missions(canonicalSnapshot).filter(mission => lesson || assignment.category !== 'alkanes' || assignment.level === 1 || mission.family !== 'single-bonds');
         if (!available.length) throw new Error('No supported missions');
-        state.snapshot = data.snapshot;
+        state.snapshot = canonicalSnapshot;
         // Each standalone draw has exactly one randomly assigned valid clue.
         // All equivalent accepted atom sets remain on that immutable mission.
         if (lesson) state.missions = available;
@@ -446,7 +456,7 @@
     clearFeedback(); busy('Φορτώνουμε τον ανεπτυγμένο τύπο.');
     status('Ετοιμάζουμε την πρώτη αποστολή.');
     ui['retry-load'].hidden = true;
-    ui['molecule-viewer'].src = 'molecular-detective-viewer.html?v=adaptive-dialog-20261118-r3&session=' + state.session + nativeFormulaQuery();
+    ui['molecule-viewer'].src = 'molecular-detective-viewer.html?v=monoalcohols-20261118-r1&session=' + state.session + nativeFormulaQuery();
     watch('Η προβολή του μορίου δεν ξεκίνησε. Δοκίμασε ξανά.', 45000);
   }
   function stop() {

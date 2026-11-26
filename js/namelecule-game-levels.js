@@ -2,21 +2,22 @@
 (function (global) {
   "use strict";
 
-  const POLICY = "alkanes-levels-v1";
-  const SOURCE_REVISION = "bb48fe6cbb689c2bad82cc15d47f53e49f4f021894183c6b228f97bf6902292f";
-  const SOURCE_SHA256 = "2c4d9a95a77291f13c4a422644aefdae7f23448c2eed7b9d2ef4913da6de92b2";
+  function build(profile) {
+  const POLICY = profile ? profile.policyVersion : "alkanes-levels-v1";
+  const SOURCE_REVISION = profile ? profile.catalog.revision : "bb48fe6cbb689c2bad82cc15d47f53e49f4f021894183c6b228f97bf6902292f";
+  const SOURCE_SHA256 = profile ? profile.catalog.sha256 : "2c4d9a95a77291f13c4a422644aefdae7f23448c2eed7b9d2ef4913da6de92b2";
   const ENGINE = "3f9382b45535ab101546fc70fe6c7264efcfe5ff4b6ea15deb9c4e80a38a5306";
-  const BANDS = Object.freeze({
+  const BANDS = profile ? profile.levelBands : Object.freeze({
     1: Object.freeze(["methane", "ethane", "propane", "butane", "pentane"]),
     2: Object.freeze(["methyl_2_butane", "methyl_2_pentane", "methyl_3_pentane", "ethyl_3_pentane"]),
     3: Object.freeze(["dimethyl_2_2_propane", "dimethyl_2_2_butane", "dimethyl_2_3_butane", "ethyl_3_methyl_2_pentane", "ethyl_3_dimethyl_2_5_hexane"])
   });
   const LABELS = Object.freeze({ 1: "Επίπεδο 1 — Βασικό", 2: "Επίπεδο 2 — Ενδιάμεσο", 3: "Επίπεδο 3 — Προχωρημένο" });
-  const DESCRIPTIONS = Object.freeze({ 1: "Χωρίς αλκυλομάδες", 2: "Μία αλκυλομάδα", 3: "Δύο ή περισσότερες αλκυλομάδες" });
+  const DESCRIPTIONS = profile ? profile.descriptions : Object.freeze({ 1: "Χωρίς αλκυλομάδες", 2: "Μία αλκυλομάδα", 3: "Δύο ή περισσότερες αλκυλομάδες" });
   const ALL_IDS = [].concat(BANDS[1], BANDS[2], BANDS[3]);
   const LEGACY_IDS = Object.freeze(["methane", "ethane", "propane", "butane", "pentane", "methyl_2_pentane", "dimethyl_2_3_butane", "ethyl_3_dimethyl_2_5_hexane"]);
   const CONTEXT_KEYS = Object.freeze(["version", "source", "catalogRevision", "catalogSHA256", "engineSHA256", "generatorVersion", "policyVersion", "level", "seed"]);
-  const CONTEXT_SOURCES = Object.freeze({
+  const CONTEXT_SOURCES = profile ? Object.freeze({ [profile.source]: Object.freeze({ revision: SOURCE_REVISION, sha256: SOURCE_SHA256, policyVersion: POLICY }) }) : Object.freeze({
     legacy: Object.freeze({ revision: "275d537b19f3ef0791c97d8d78c127f541a0579038ef1e8d65dadde611845690",
       sha256: "9778e30ea33f2f7cd4c8a472e46e90539856b861a54035a1d514c3246cccf724", policyVersion: "legacy-8-v1" }),
     enriched: Object.freeze({ revision: SOURCE_REVISION, sha256: SOURCE_SHA256, policyVersion: POLICY })
@@ -45,7 +46,7 @@
   function makeContext(options) {
     assert(options && typeof options === "object" && !Array.isArray(options) &&
       Object.keys(options).every(function (key) { return ["source", "level", "seed"].includes(key); }), "Invalid context options");
-    assert(options.source === "legacy" || options.source === "enriched", "Unknown context source");
+    assert(Object.prototype.hasOwnProperty.call(CONTEXT_SOURCES, options.source), "Unknown context source");
     const source = CONTEXT_SOURCES[options.source];
     const level = options.level === undefined ? null : options.level;
     if (options.source === "legacy") assert(level === null, "Legacy context has no structural level");
@@ -137,8 +138,9 @@
   function createGenerationInput(input, level) {
     validLevel(level);
     const catalog = input && input.catalog;
-    assert(catalog && catalog.schemaVersion === 1 && catalog.catalogVersion === 2 &&
+    assert(catalog && catalog.schemaVersion === 1 && catalog.catalogVersion === (profile ? profile.catalog.catalogVersion : 2) &&
       catalog.revision === SOURCE_REVISION && catalog.engineSHA256 === ENGINE, "Expected verified full14 source catalog");
+    if (profile) assert(catalog.profile === profile.id, "Mismatched chemistry profile");
     const ids = checkedIds(Array.isArray(catalog.molecules) ? catalog.molecules.map(function (molecule) { return molecule && molecule.id; }) : null, false);
     assert(ids.length === ALL_IDS.length && ids.every(function (id) { return levelFor(id) !== null; }), "Expected exactly the audited14 molecules");
     assert(input.sourceRevision === undefined || input.sourceRevision === SOURCE_REVISION, "Source revision mismatch");
@@ -146,7 +148,7 @@
     checkedAnalyses(input.analyses);
     const view = clone(input);
     // Keep both legacy set groups viable for the unchanged RepairGenerator.
-    const eligible = new Set(level === 1 ? ALL_IDS : BANDS[1].concat(BANDS[level]));
+    const eligible = new Set(profile ? BANDS[level] : level === 1 ? ALL_IDS : BANDS[1].concat(BANDS[level]));
     view.catalog.molecules = view.catalog.molecules.filter(function (molecule) { return eligible.has(molecule.id); });
     if (Array.isArray(view.analyses)) view.analyses = view.analyses.filter(function (analysis) { return eligible.has(analysis.moleculeId); });
     else Object.keys(view.analyses).forEach(function (id) { if (!eligible.has(id)) delete view.analyses[id]; });
@@ -212,7 +214,7 @@
     root.classList.toggle("nl-game-levels--compact", compact);
     const categories = node("div", "nl-game-levels__categories");
     categories.setAttribute("role", "group"); categories.setAttribute("aria-label", "Κατηγορία ενώσεων");
-    const alkaneButton = node("button", "nl-game-levels__category", "Αλκάνια");
+    const alkaneButton = node("button", "nl-game-levels__category", profile ? profile.categoryLabel : "Αλκάνια");
     const otherButton = node("button", "nl-game-levels__category");
     [alkaneButton, otherButton].forEach(function (button) { button.type = "button"; categories.appendChild(button); });
     const title = node("p", "nl-game-levels__heading", "Επίλεξε επίπεδο");
@@ -263,18 +265,18 @@
         if (requirement) statuses.push(requirement === "required" ? "Υποχρεωτικό" : "Προαιρετικό");
         if (state.completedLevels.includes(level)) statuses.push("Ολοκληρώθηκε");
         entry.status.hidden = !statuses.length;
-        entry.status.textContent = statuses.join(" · ");
+        entry.status.textContent = statuses.join(profile ? " και " : " · ");
       });
       if (state.category === "other") note.textContent = "Η εφαρμογή αναθέτει αυτόματα μία από τις άλλες διαθέσιμες ενώσεις.";
       else if (state.selectedLevel === null) note.textContent = state.allowedLevels.some(function (level) { return poolFor(level, state.availableIds).length; }) ?
         "Επίλεξε επίπεδο για αυτόματη ανάθεση μορίου." : "Δεν υπάρχουν διαθέσιμα μόρια για αυτά τα επίπεδα.";
-      else note.textContent = label(state.selectedLevel) + " · Αυτόματη ανάθεση μορίου.";
+      else note.textContent = label(state.selectedLevel) + (profile ? " και " : " · ") + "Αυτόματη ανάθεση μορίου.";
       if (compact) {
         const requirement = state.requirements && state.requirements[state.selectedLevel];
-        const requirementText = requirement ? requirement === "required" ? " · Υποχρεωτικό" : " · Προαιρετικό" : "";
+        const requirementText = requirement ? requirement === "required" ? (profile ? " και " : " · ") + "Υποχρεωτικό" : (profile ? " και " : " · ") + "Προαιρετικό" : "";
         summaryText.textContent = state.category === "other" ? "Άλλες διαθέσιμες ενώσεις" :
           state.selectedLevel === null ? options.compactLabel || "Επίλεξε επίπεδο" : label(state.selectedLevel) + requirementText +
-            (state.completedLevels.includes(state.selectedLevel) ? " · Ολοκληρώθηκε" : "");
+            (state.completedLevels.includes(state.selectedLevel) ? (profile ? " και " : " · ") + "Ολοκληρώθηκε" : "");
         change.textContent = expanded ? "Επιστροφή στο παιχνίδι" : "Άλλαξε επίπεδο";
         change.hidden = state.allowedLevels.length === 1 && !state.otherCount;
         change.disabled = expanded && !canCloseSelection && state.selectedLevel === null && state.category !== "other";
@@ -302,6 +304,27 @@
   const api = Object.freeze({ policyVersion: POLICY, label: label, levelFor: levelFor, poolFor: poolFor,
     createDeck: createDeck, createGenerationInput: createGenerationInput, mount: mount,
     makeContext: makeContext, validateContext: validateContext, contextKey: contextKey, contextIds: contextIds });
-  if (typeof module !== "undefined" && module.exports) module.exports = api;
-  global.NameleculeGameLevels = api;
+  return api;
+  }
+  const oldAPI = build(null);
+  const alcoholAPIs = Object.create(null);
+  function forSource(reference) {
+    const source = reference && typeof reference === "object" ? reference.source : reference;
+    if (source === undefined || source === null || source === "legacy" || source === "enriched") return oldAPI;
+    assertProfileSource(source);
+    if (!alcoholAPIs[source]) alcoholAPIs[source] = build(global.NameleculeGameProfiles.get(source));
+    return alcoholAPIs[source];
+  }
+  function assertProfileSource(source) {
+    if (!["monoalcohols", "other-alcohols"].includes(source) || !global.NameleculeGameProfiles) throw new Error("Game levels: Unknown context source");
+  }
+  const exported = Object.freeze(Object.assign({}, oldAPI, {
+    forSource: forSource,
+    makeContext: function (options) { return forSource(options && options.source).makeContext(options); },
+    validateContext: function (context) { return forSource(context && context.source).validateContext(context); },
+    contextKey: function (context) { return JSON.stringify(exported.validateContext(context)); },
+    contextIds: function (context) { return forSource(context && context.source).contextIds(context); }
+  }));
+  if (typeof module !== "undefined" && module.exports) module.exports = exported;
+  global.NameleculeGameLevels = exported;
 }(typeof globalThis !== "undefined" ? globalThis : this));

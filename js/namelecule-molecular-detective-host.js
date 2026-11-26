@@ -391,3 +391,114 @@
       selection: activeMission() ? selected() : {atoms: [], bonds: []}})});
   startup();
 })();
+
+/* Expanded 2D hover paint for the isolated Molecular Detective viewer.
+ * Native picking, selection and lesson messages remain in the existing host.
+ */
+(function () {
+  'use strict';
+
+  const SVG = 'http://www.w3.org/2000/svg';
+  const container = document.getElementById('jsmeNomeclatureSVG');
+  if (!container) return;
+
+  const visible = element => !element.hasAttribute('data-muler-hidden') &&
+    !element.hasAttribute('data-hidden-carbon-h') &&
+    getComputedStyle(element).display !== 'none' && getComputedStyle(element).visibility !== 'hidden';
+
+  function make(tag, attrs) {
+    const element = document.createElementNS(SVG, tag);
+    for (const [name, value] of Object.entries(attrs)) element.setAttribute(name, value);
+    return element;
+  }
+
+  function localTransform(source, inverse) {
+    const matrix = source.getScreenCTM();
+    return matrix && inverse.multiply(matrix);
+  }
+
+  function paintFromSource(layer, source, inverse, path, stroke) {
+    const matrix = localTransform(source, inverse);
+    if (!matrix) return;
+    const { a, b, c, d, e, f } = matrix;
+    layer.append(make('path', { d: path, fill: 'none', stroke: MULER_SELECT_CYAN,
+      transform: 'matrix(' + [a, b, c, d, e, f].join(' ') + ')', ...stroke }));
+  }
+
+  function paintAtom(svg, layer, atom, inverse) {
+    const text = svg.querySelector('text[data-namelecule-role="label"][data-namelecule-atom="' + atom + '"]');
+    if (!text || !visible(text)) return;
+    const bounds = window.NameleculeLabelMetrics?.element(text);
+    if (!bounds || !(bounds.right > bounds.left && bounds.bottom > bounds.top)) return;
+    const left = bounds.left - MULER_HOVER_PAD, top = bounds.top - MULER_HOVER_PAD;
+    const right = bounds.right + MULER_HOVER_PAD, bottom = bounds.bottom + MULER_HOVER_PAD;
+    const radius = Math.min(90, (right - left) / 2, (bottom - top) / 2);
+    const path = `M ${left + radius} ${top} H ${right - radius} Q ${right} ${top} ${right} ${top + radius}
+      V ${bottom - radius} Q ${right} ${bottom} ${right - radius} ${bottom}
+      H ${left + radius} Q ${left} ${bottom} ${left} ${bottom - radius}
+      V ${top + radius} Q ${left} ${top} ${left + radius} ${top} Z`;
+    paintFromSource(layer, text, inverse, path, {
+      'stroke-width': MULER_HOVER_SW, 'stroke-opacity': MULER_HOVER_OPACITY,
+    });
+  }
+
+  function maskLabels(svg, layer, inverse) {
+    const { x, y, width, height } = svg.viewBox.baseVal;
+    const id = 'detective-hover-labels';
+    const mask = make('mask', { id, maskUnits: 'userSpaceOnUse', x, y, width, height });
+    mask.append(make('polygon', { fill: '#fff', points: `${x},${y} ${x+width},${y} ${x+width},${y+height} ${x},${y+height}` }));
+    for (const label of svg.querySelectorAll('rect[data-namelecule-role="backplate"]')) {
+      if (!visible(label)) continue;
+      const matrix = localTransform(label, inverse);
+      if (!matrix) continue;
+      const box = label.getBBox(), right = box.x + box.width, bottom = box.y + box.height;
+      const points = [[box.x, box.y], [right, box.y], [right, bottom], [box.x, bottom]].map(([x, y]) => {
+        const point = new DOMPoint(x, y).matrixTransform(matrix);
+        return point.x + ',' + point.y;
+      });
+      mask.append(make('polygon', { fill: '#000', points: points.join(' ') }));
+    }
+    const defs = make('defs', {});
+    defs.append(mask);
+    layer.append(defs);
+    return 'url(#' + id + ')';
+  }
+
+  function paintBond(svg, layer, index, inverse) {
+    const first = svgBondList[index] - 1, count = bondList[index]?.[2];
+    if (!Number.isInteger(first) || first < 0 || !Number.isInteger(count) || count < 1) return;
+    const lines = [...svg.querySelectorAll('line')].slice(first, first + count);
+    if (lines.length !== count) return;
+    const strokes = make('g', { mask: maskLabels(svg, layer, inverse) });
+    for (const line of lines) {
+      if (!visible(line)) continue;
+      const { x1, y1, x2, y2 } = line;
+      const path = `M ${x1.baseVal.value} ${y1.baseVal.value} L ${x2.baseVal.value} ${y2.baseVal.value}`;
+      paintFromSource(strokes, line, inverse, path, {
+        'stroke-width': MULER_HOVER_BOND_W, 'stroke-linecap': 'butt', 'stroke-opacity': '0.5',
+      });
+    }
+    if (strokes.childElementCount) layer.append(strokes);
+  }
+
+  // A group in the native SVG shares its viewBox and is replaced by a native
+  // redraw. Use paths for the overlay, since native picking indexes <line>s.
+  window.fMulerHoverPaint = function (pick) {
+    const svg = container.querySelector('svg');
+    if (!pick || pick.ignore || !svg || mode2D !== 'expanded') {
+      fMulerHoverClear();
+      return;
+    }
+    const key = pick.kind + ':' + (pick.kind === 'atom' ? pick.atom : pick.bond);
+    const previous = svg.querySelector('#mulerHoverRing');
+    if (previous?.dataset.target === key) return;
+    fMulerHoverClear();
+    const matrix = svg.getScreenCTM();
+    if (!matrix || Math.abs(matrix.a * matrix.d - matrix.b * matrix.c) === 0) return;
+    const inverse = matrix.inverse();
+    const layer = make('g', { id: 'mulerHoverRing', 'data-target': key, 'pointer-events': 'none', 'aria-hidden': 'true' });
+    if (pick.kind === 'atom') paintAtom(svg, layer, pick.atom, inverse);
+    if (pick.kind === 'bond') paintBond(svg, layer, pick.bond - 1, inverse);
+    if (layer.querySelector('path')) svg.append(layer);
+  };
+})();

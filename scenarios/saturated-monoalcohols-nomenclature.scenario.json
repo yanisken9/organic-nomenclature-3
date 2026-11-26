@@ -1,6 +1,6 @@
 {
-  "scenarioVersion": 1,
-  "app": "mulermoc-nom-50",
+  "scenarioVersion": 2,
+  "app": "mulermoc-nom-57",
   "scenario": "Κορεσμένες μονοσθενείς αλκοόλες",
   "title": "Κορεσμένες μονοσθενείς αλκοόλες",
   "showStepNumbers": false,
@@ -8,266 +8,8 @@
   "steps": [
     {
       "n": 1,
-      "title": "Πώς ονομάζεται μια αλκοόλη;",
-      "note": "Θα σχηματίσουμε το όνομα της <b>αιθανόλης</b> από τρία συνθετικά. Έχει δύο άτομα άνθρακα και μία <b>υδροξυλομάδα –OH</b>, συνδεδεμένη με άτομο άνθρακα.\nΣτο μάθημα μελετάμε <b>άκυκλες κορεσμένες μονοσθενείς αλκοόλες</b>. Όλοι οι δεσμοί μεταξύ των ατόμων C είναι απλοί και κάθε μόριο περιέχει μία υδροξυλομάδα. Το απλούστερο μέλος είναι η <b>μεθανόλη</b>, CH<sub>3</sub>OH.",
-      "mode2D": "condensed",
-      "mainChainMode": "algorithmic",
-      "chainIdx": 0,
-      "etherNamingMode": "iupac",
-      "nameAnalysisMode": "none",
-      "selectedRule": null,
-      "style2D": {
-        "atomColors": true,
-        "colorMode": "atom",
-        "zigzag": false,
-        "zoom": 2
-      },
-      "styleName": {
-        "box": true,
-        "cross": true,
-        "etherNaming": "iupac",
-        "panelOpen": true,
-        "hidden": [
-          "comp5",
-          "comp6",
-          "comp9"
-        ]
-      },
-      "styleHighlight": {
-        "bondAtoms": false,
-        "numberingAtoms": true,
-        "numberingBonds": true
-      },
-      "styleText": {
-        "fontSizePx": null,
-        "textWidthPx": null,
-        "columns": null
-      },
-      "audio": {
-        "narrate": false
-      },
-      "menuSubset": [
-        "ethanol",
-        "propanol_1",
-        "butanol_1",
-        "butanol_2",
-        "methyl_4_pentanol_2",
-        "dimethyl_2_2_pentanol_3",
-        "isopropyl_4_dimethyl_3_5_heptanol_2"
-      ],
-      "menuGroups": [
-        "molecules"
-      ],
-      "view3D": {
-        "style": "ballnstick",
-        "spin": false,
-        "showH": true,
-        "atomSymbols": true,
-        "moveto": null
-      },
-      "show": {
-        "menu": false,
-        "viewerButtons": false,
-        "viewerSettings": false,
-        "viewers": {
-          "2D": true,
-          "3D": false
-        },
-        "viewerMaxHeight": 420,
-        "viewerBothHeight": null,
-        "controls": {
-          "2D": false,
-          "3D": false
-        },
-        "save": {
-          "2D": false,
-          "3D": false
-        },
-        "naming": true,
-        "nameSettings": false,
-        "nameEye": false,
-        "audio": false,
-        "rule": false,
-        "text": true,
-        "nameClick": false
-      },
-      "selectedMol": "ethanol"
-    },
-    {
-      "n": 2,
-      "title": "Πρώτο Συνθετικό",
-      "note": "Το <b>1<sup>ο</sup> συνθετικό</b> δείχνει τον αριθμό των ατόμων C της <b>κύριας ανθρακικής αλυσίδας</b>. Στην αιθανόλη έχει δύο άτομα άνθρακα, επομένως το πρώτο συνθετικό είναι <b>αιθ-</b>. Το Ο της υδροξυλομάδας δεν είναι μέλος της ανθρακικής αλυσίδας.\nΚάνε κλικ στο <b>Κανόνας συνθετικού ανθρακικής αλυσίδας</b>, για να δεις τα συνθετικά και για άλλο αριθμό ατόμων C.",
-      "mode2D": "condensed",
-      "mainChainMode": "algorithmic",
-      "chainIdx": 0,
-      "etherNamingMode": "iupac",
-      "nameAnalysisMode": "compCarbonsCount",
-      "selectedRule": null,
-      "style2D": {
-        "atomColors": true,
-        "colorMode": "atom",
-        "zigzag": false,
-        "zoom": 2
-      },
-      "styleName": {
-        "box": true,
-        "cross": true,
-        "etherNaming": "iupac",
-        "panelOpen": true,
-        "hidden": [
-          "comp6",
-          "comp9"
-        ]
-      },
-      "styleHighlight": {
-        "bondAtoms": false,
-        "numberingAtoms": true,
-        "numberingBonds": true
-      },
-      "styleText": {
-        "fontSizePx": null,
-        "textWidthPx": null,
-        "columns": null
-      },
-      "audio": {
-        "narrate": false
-      },
-      "menuSubset": [
-        "ethanol",
-        "propanol_1",
-        "butanol_1",
-        "butanol_2",
-        "methyl_4_pentanol_2",
-        "dimethyl_2_2_pentanol_3",
-        "isopropyl_4_dimethyl_3_5_heptanol_2"
-      ],
-      "menuGroups": [
-        "molecules"
-      ],
-      "view3D": {
-        "style": "ballnstick",
-        "spin": false,
-        "showH": true,
-        "atomSymbols": true,
-        "moveto": null
-      },
-      "show": {
-        "menu": false,
-        "viewerButtons": false,
-        "viewerSettings": false,
-        "viewers": {
-          "2D": true,
-          "3D": false
-        },
-        "viewerMaxHeight": 420,
-        "viewerBothHeight": null,
-        "controls": {
-          "2D": false,
-          "3D": false
-        },
-        "save": {
-          "2D": false,
-          "3D": false
-        },
-        "naming": true,
-        "nameSettings": false,
-        "nameEye": false,
-        "audio": false,
-        "rule": false,
-        "text": true,
-        "nameClick": false
-      },
-      "selectedMol": "ethanol"
-    },
-    {
-      "n": 3,
-      "title": "Δεύτερο Συνθετικό",
-      "note": "Το <b>2<sup>ο</sup> συνθετικό -αν-</b> δηλώνει ότι υπάρχουν μόνο απλοί δεσμοί μεταξύ των ατόμων άνθρακα.\nΟι άκυκλες κορεσμένες μονοσθενείς αλκοόλες έχουν γενικό μοριακό τύπο <b>C<sub>ν</sub>H<sub>2ν+2</sub>O</b>, με ν ≥ 1. Το ν μετρά <b>όλους</b> τους άνθρακες του μορίου. Για την αιθανόλη ν = 2, άρα ο μοριακός τύπος είναι C<sub>2</sub>H<sub>6</sub>O.\nΚάνε κλικ στον αντίστοιχο κανόνα, για να δεις τα συνθετικά για τα άλλα είδη δεσμών.",
-      "mode2D": "condensed",
-      "mainChainMode": "algorithmic",
-      "chainIdx": 0,
-      "etherNamingMode": "iupac",
-      "nameAnalysisMode": "compBondType",
-      "selectedRule": null,
-      "style2D": {
-        "atomColors": true,
-        "colorMode": "atom",
-        "zigzag": false,
-        "zoom": 2
-      },
-      "styleName": {
-        "box": true,
-        "cross": true,
-        "etherNaming": "iupac",
-        "panelOpen": true,
-        "hidden": [
-          "comp9"
-        ]
-      },
-      "styleHighlight": {
-        "bondAtoms": false,
-        "numberingAtoms": true,
-        "numberingBonds": true
-      },
-      "styleText": {
-        "fontSizePx": null,
-        "textWidthPx": null,
-        "columns": null
-      },
-      "audio": {
-        "narrate": false
-      },
-      "menuSubset": [
-        "ethanol",
-        "propanol_1",
-        "butanol_1",
-        "butanol_2",
-        "methyl_4_pentanol_2",
-        "dimethyl_2_2_pentanol_3",
-        "isopropyl_4_dimethyl_3_5_heptanol_2"
-      ],
-      "menuGroups": [
-        "molecules"
-      ],
-      "view3D": {
-        "style": "ballnstick",
-        "spin": false,
-        "showH": true,
-        "atomSymbols": true,
-        "moveto": null
-      },
-      "show": {
-        "menu": false,
-        "viewerButtons": false,
-        "viewerSettings": false,
-        "viewers": {
-          "2D": true,
-          "3D": false
-        },
-        "viewerMaxHeight": 420,
-        "viewerBothHeight": null,
-        "controls": {
-          "2D": false,
-          "3D": false
-        },
-        "save": {
-          "2D": false,
-          "3D": false
-        },
-        "naming": true,
-        "nameSettings": false,
-        "nameEye": false,
-        "audio": false,
-        "rule": false,
-        "text": true,
-        "nameClick": false
-      },
-      "selectedMol": "ethanol"
-    },
-    {
-      "n": 4,
-      "title": "Τρίτο Συνθετικό",
-      "note": "Το <b>3<sup>ο</sup> συνθετικό -όλη</b> δηλώνει ότι η ένωση ανήκει στις <b>αλκοόλες</b>. Στο συγκεκριμένο μάθημα αναγνωρίζουμε μία υδροξυλομάδα –OH και μόνο απλούς δεσμούς μεταξύ των ατόμων C. Ο μοριακός τύπος μόνος του δεν αρκεί για την αναγνώριση μιας αλκοόλης.\nΕνώνουμε <b>αιθ- + -αν- + -όλη</b> και προκύπτει <b>αιθανόλη</b>. Κάνε κλικ στον κανόνα του συνθετικού της χημικής τάξης, για να δεις και τις άλλες καταλήξεις.",
+      "title": "Τι είναι οι κορεσμένες μονοσθενείς αλκοόλες;",
+      "note": "Μελετάμε <b>άκυκλες κορεσμένες μονοσθενείς αλκοόλες</b>. Κάθε μόριο περιέχει <b>μία υδροξυλομάδα OH</b>, συνδεδεμένη με άτομο C, και όλοι οι δεσμοί μεταξύ ατόμων C είναι απλοί.<br><br>Ο γενικός μοριακός τύπος είναι <b>C<sub>ν</sub>H<sub>2ν+2</sub>O, με ν ≥ 1</b>. Το ν δηλώνει όλα τα άτομα C του μορίου. Το απλούστερο μέλος είναι η μεθανόλη, CH<sub>3</sub>OH. Εδώ ξεκινάμε από την αιθανόλη, με δύο άτομα C.",
       "mode2D": "condensed",
       "mainChainMode": "algorithmic",
       "chainIdx": 0,
@@ -282,7 +24,7 @@
       },
       "styleName": {
         "box": true,
-        "cross": true,
+        "cross": false,
         "etherNaming": "iupac",
         "panelOpen": true,
         "hidden": []
@@ -301,13 +43,7 @@
         "narrate": false
       },
       "menuSubset": [
-        "ethanol",
-        "propanol_1",
-        "butanol_1",
-        "butanol_2",
-        "methyl_4_pentanol_2",
-        "dimethyl_2_2_pentanol_3",
-        "isopropyl_4_dimethyl_3_5_heptanol_2"
+        "ethanol"
       ],
       "menuGroups": [
         "molecules"
@@ -340,22 +76,286 @@
         "naming": true,
         "nameSettings": false,
         "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "ethanol",
+      "noteFormat": "html",
+      "lang": "gr"
+    },
+    {
+      "n": 2,
+      "title": "Ένα όνομα από τρία συνθετικά",
+      "note": "Στο <b>αιθανόλη</b>, το <b>αιθ-</b> δηλώνει τα δύο άτομα C της κύριας αλυσίδας, το <b>-αν-</b> τους απλούς δεσμούς μεταξύ ατόμων C και το <b>-όλη</b> τη χημική τάξη των αλκοολών.<br><br>Επίλεξε εναλλάξ τα τρία συνθετικά για να δεις την αντιστοιχία με τη δομή.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "none",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": true,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "ethanol"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": false,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": false,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "ethanol",
+      "noteFormat": "html",
+      "lang": "gr"
+    },
+    {
+      "n": 3,
+      "title": "Χωρίς διακλαδώσεις και με ακραία OH",
+      "note": "Σύγκρινε <b>αιθανόλη, 1-προπανόλη και 1-βουτανόλη</b> από το μενού. Η κύρια αλυσίδα έχει αντίστοιχα δύο, τρία και τέσσερα άτομα C.<br><br>Αριθμούμε από το άκρο που βρίσκεται πιο κοντά στην OH. Στην 1-προπανόλη και στη 1-βουτανόλη ο αριθμός <b>1</b> δηλώνει τη θέση της OH. Στην αιθανόλη ο αριθμός παραλείπεται, επειδή δεν υπάρχει διαφορετική θέση.<br><br>Άλλαξε μεταξύ συνεπτυγμένου, ανεπτυγμένου και σκελετικού τύπου. Η συνδεσμολογία παραμένει ίδια.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compNumber1",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "ethanol",
+        "propanol_1",
+        "butanol_1"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": false,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "butanol_1",
+      "noteFormat": "html",
+      "lang": "gr"
+    },
+    {
+      "n": 4,
+      "nameBoxLayout": 1,
+      "lang": "gr",
+      "title": "Εξάσκηση με ακραία υδροξυλομάδα",
+      "note": "<ul><li><b>Επίπεδο 1 υποχρεωτικό.</b> Εξάσκηση σε αλκοόλες χωρίς διακλαδώσεις και με ακραία OH.</li><li>Ολοκλήρωσε <b>τρία σωστά διαφορετικά μόρια ανά επίπεδο στο ίδιο παιχνίδι</b>.</li><li>Διάβασε τις εξηγήσεις και μετά συνέχισε τη θεωρία ή παίξε ξανά. Στον Ντεντέκτιβ χρειάζεται μία αποστολή ανά μόριο.</li></ul>",
+      "noteFormat": "html",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "none",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null,
+        "position": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": false,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": false,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": false,
+        "nameSettings": false,
+        "nameEye": false,
+        "nameExpanded": false,
         "audio": false,
         "rule": false,
         "text": true,
         "nameClick": false
       },
-      "selectedMol": "ethanol"
+      "selectedMol": "ethanol",
+      "checkpoint": {
+        "id": "monoalcohols-terminal-workshop-v1",
+        "type": "monoalcohol-game-choice-set",
+        "version": 1,
+        "round": {
+          "version": 2,
+          "setId": "monoalcohols-terminal",
+          "difficulty": "basic",
+          "roundCount": 3,
+          "generatorVersion": "1.0.0",
+          "catalogRevision": "4d3bc341fae79745e52e4512b7027e6307cbc9666c10d4f0971a292b6d6ad820",
+          "engineSHA256": "3f9382b45535ab101546fc70fe6c7264efcfe5ff4b6ea15deb9c4e80a38a5306",
+          "policyVersion": "monoalcohols-levels-v1",
+          "allowedLevels": [
+            1
+          ],
+          "requiredLevels": [
+            1
+          ]
+        },
+        "openLabel": "Διάλεξε παιχνίδι"
+      }
     },
     {
       "n": 5,
-      "title": "Διαφορετικές 2D Αναπαραστάσεις Μορίων",
-      "note": "Επίλεξε <b>Συνεπτυγμένος</b>, <b>Ανεπτυγμένος</b> και <b>Σκελετικός</b> και παρατήρησε την ίδια αιθανόλη. Η συνδεσμολογία και το όνομα παραμένουν ίδια.\nΣτον ανεπτυγμένο τύπο εμφανίζονται όλα τα άτομα H, μαζί με το H της υδροξυλομάδας. Εντόπισε την –OH σε κάθε αναπαράσταση.",
+      "title": "Η θέση της υδροξυλομάδας",
+      "note": "Η <b>2-βουτανόλη</b> έχει τέσσερα άτομα C στην κύρια αλυσίδα. Η OH συνδέεται στο άτομο C της θέσης <b>2</b>.<br><br>Αριθμούμε από το πλησιέστερο άκρο και επιλέγουμε <b>2 αντί 3</b>. Ο αριθμός δηλώνει τη θέση της OH, ενώ το <b>-όλη</b> δηλώνει τη χημική τάξη. Σύγκρινε από το μενού με τη 1-βουτανόλη.",
       "mode2D": "condensed",
       "mainChainMode": "algorithmic",
       "chainIdx": 0,
       "etherNamingMode": "iupac",
-      "nameAnalysisMode": "none",
+      "nameAnalysisMode": "compNumber1",
       "selectedRule": null,
       "style2D": {
         "atomColors": true,
@@ -367,7 +367,7 @@
         "box": true,
         "cross": false,
         "etherNaming": "iupac",
-        "panelOpen": true,
+        "panelOpen": false,
         "hidden": []
       },
       "styleHighlight": {
@@ -378,19 +378,14 @@
       "styleText": {
         "fontSizePx": null,
         "textWidthPx": null,
-        "columns": 2
+        "columns": null
       },
       "audio": {
         "narrate": false
       },
       "menuSubset": [
-        "ethanol",
-        "propanol_1",
         "butanol_1",
-        "butanol_2",
-        "methyl_4_pentanol_2",
-        "dimethyl_2_2_pentanol_3",
-        "isopropyl_4_dimethyl_3_5_heptanol_2"
+        "butanol_2"
       ],
       "menuGroups": [
         "molecules"
@@ -421,19 +416,21 @@
           "3D": false
         },
         "naming": true,
-        "nameSettings": true,
+        "nameSettings": false,
         "nameEye": false,
         "audio": false,
         "rule": false,
         "text": true,
         "nameClick": true
       },
-      "selectedMol": "ethanol"
+      "selectedMol": "butanol_2",
+      "noteFormat": "html",
+      "lang": "gr"
     },
     {
       "n": 6,
-      "title": "Μεγαλώνει η ανθρακική αλυσίδα",
-      "note": "Η κύρια αλυσίδα έχει <b>τρία άτομα C</b>, επομένως το πρώτο συνθετικό γίνεται <b>προπ-</b>. Τα <b>-αν-</b> και <b>-όλη</b> διατηρούνται.\nΑριθμούμε από το άκρο που δίνει στον άνθρακα της υδροξυλομάδας τη <b>μικρότερη θέση</b>. Εδώ είναι η θέση 1, επομένως γράφουμε <b>1-προπανόλη</b>.",
+      "title": "Κύρια αλυσίδα και συνολικά άτομα C",
+      "note": "Επιλέγουμε τη <b>μεγαλύτερη συνεχή αλυσίδα που περιλαμβάνει το άτομο C με την OH</b>. Στη 4-μεθυλο-2-πεντανόλη η κύρια αλυσίδα έχει <b>πέντε άτομα C</b>, ενώ το μόριο συνολικά έξι.<br><br>Διάλεξε από το μενού τη <b>2-αιθυλο-1-βουτανόλη</b>. Η κατάλληλη κύρια αλυσίδα έχει <b>τέσσερα άτομα C</b>. Υπάρχει διαδρομή πέντε ατόμων C, αλλά δεν περιλαμβάνει το άτομο C με την OH και δεν επιλέγεται ως κύρια.",
       "mode2D": "condensed",
       "mainChainMode": "algorithmic",
       "chainIdx": 0,
@@ -467,13 +464,8 @@
         "narrate": false
       },
       "menuSubset": [
-        "ethanol",
-        "propanol_1",
-        "butanol_1",
-        "butanol_2",
         "methyl_4_pentanol_2",
-        "dimethyl_2_2_pentanol_3",
-        "isopropyl_4_dimethyl_3_5_heptanol_2"
+        "ethyl_2_butanol_1"
       ],
       "menuGroups": [
         "molecules"
@@ -511,17 +503,19 @@
         "text": true,
         "nameClick": true
       },
-      "selectedMol": "propanol_1"
+      "selectedMol": "methyl_4_pentanol_2",
+      "noteFormat": "html",
+      "lang": "gr"
     },
     {
       "n": 7,
-      "title": "Η θέση της υδροξυλομάδας",
-      "note": "Η κύρια αλυσίδα έχει τέσσερα άτομα C και δίνει το <b>βουτ-</b>. Αριθμώντας από το άκρο της –OH, ο άνθρακας που τη φέρει έχει θέση <b>1 αντί 4</b>. Το πλήρες όνομα είναι <b>1-βουτανόλη</b>.\nΟ αριθμός δηλώνει τη θέση του <b>άνθρακα που συνδέεται με την –OH</b>, όχι αρίθμηση του Ο.",
+      "title": "Η OH προηγείται από τη διακλάδωση",
+      "note": "Στη <b>4-μεθυλο-2-πεντανόλη</b> συγκρίνουμε τις δύο φορές αρίθμησης. Η OH παίρνει τη θέση <b>2 αντί 4</b>.<br><br>Η θέση της OH έχει προτεραιότητα από τη θέση της διακλάδωσης. Έτσι η μεθυλομάδα βρίσκεται στη θέση <b>4</b>, παρότι από το άλλο άκρο θα έπαιρνε μικρότερο αριθμό. Επίλεξε τον αριθμό της OH και έπειτα τη διακλάδωση στο όνομα.",
       "mode2D": "condensed",
       "mainChainMode": "algorithmic",
       "chainIdx": 0,
       "etherNamingMode": "iupac",
-      "nameAnalysisMode": "compNumber1",
+      "nameAnalysisMode": "compBondPos",
       "selectedRule": null,
       "style2D": {
         "atomColors": true,
@@ -550,13 +544,7 @@
         "narrate": false
       },
       "menuSubset": [
-        "ethanol",
-        "propanol_1",
-        "butanol_1",
-        "butanol_2",
-        "methyl_4_pentanol_2",
-        "dimethyl_2_2_pentanol_3",
-        "isopropyl_4_dimethyl_3_5_heptanol_2"
+        "methyl_4_pentanol_2"
       ],
       "menuGroups": [
         "molecules"
@@ -594,12 +582,14 @@
         "text": true,
         "nameClick": true
       },
-      "selectedMol": "butanol_1"
+      "selectedMol": "methyl_4_pentanol_2",
+      "noteFormat": "html",
+      "lang": "gr"
     },
     {
       "n": 8,
-      "title": "Αρίθμηση με βάση την υδροξυλομάδα",
-      "note": "Στο επόμενο μόριο ο άνθρακας που φέρει την –OH δεν είναι ακραίος. Η μία φορά αρίθμησης δίνει θέση <b>2</b> και η αντίθετη θέση <b>3</b>. Επιλέγουμε τη μικρότερη, επομένως το όνομα είναι <b>2-βουτανόλη</b>.\nΗ θέση της υδροξυλομάδας γράφεται πριν από το κυρίως όνομα.",
+      "title": "Όταν η θέση της OH ισοβαθμεί",
+      "note": "Στη <b>2,2-διμεθυλο-3-πεντανόλη</b> η OH βρίσκεται στη θέση <b>3</b> από οποιοδήποτε άκρο. Τότε συγκρίνουμε τις θέσεις των διακλαδώσεων και επιλέγουμε <b>2,2 αντί 4,4</b>.<br><br>Υπάρχουν δύο ίδιες μεθυλομάδες. Το <b>δι-</b> δηλώνει το πλήθος τους. Γράφουμε κόμμα ανάμεσα στους αριθμούς και παύλα ανάμεσα σε αριθμό και λέξη.",
       "mode2D": "condensed",
       "mainChainMode": "algorithmic",
       "chainIdx": 0,
@@ -633,13 +623,7 @@
         "narrate": false
       },
       "menuSubset": [
-        "ethanol",
-        "propanol_1",
-        "butanol_1",
-        "butanol_2",
-        "methyl_4_pentanol_2",
-        "dimethyl_2_2_pentanol_3",
-        "isopropyl_4_dimethyl_3_5_heptanol_2"
+        "dimethyl_2_2_pentanol_3"
       ],
       "menuGroups": [
         "molecules"
@@ -677,17 +661,19 @@
         "text": true,
         "nameClick": true
       },
-      "selectedMol": "butanol_2"
+      "selectedMol": "dimethyl_2_2_pentanol_3",
+      "noteFormat": "html",
+      "lang": "gr"
     },
     {
       "n": 9,
-      "title": "Κύρια αλυσίδα διακλαδισμένης αλκοόλης",
-      "note": "Επιλέγουμε τη <b>μεγαλύτερη συνεχή ανθρακική αλυσίδα που περιλαμβάνει τον άνθρακα της –OH</b>. Εδώ έχει <b>πέντε άτομα C</b>, άρα το πρώτο συνθετικό είναι <b>πεντ-</b>.\nΤο μόριο έχει συνολικά έξι άνθρακες. Ο έκτος ανήκει σε διακλάδωση. Το πρώτο συνθετικό μετρά τους άνθρακες της κύριας αλυσίδας, ενώ το ν του γενικού μοριακού τύπου μετρά όλους τους άνθρακες.",
+      "title": "Μεγαλύτερη αλυσίδα και ίδια προτεραιότητα",
+      "note": "Το μόριο έχει συνολικά <b>δώδεκα άτομα C</b>. Η κύρια αλυσίδα που περιλαμβάνει το άτομο C με την OH έχει <b>επτά άτομα C</b> και δηλώνεται με <b>επτ-</b>.<br><br>Αριθμούμε ώστε η OH να πάρει τη θέση <b>2 αντί 6</b>. Η ίδια προτεραιότητα ισχύει και στα μεγαλύτερα μόρια.",
       "mode2D": "condensed",
       "mainChainMode": "algorithmic",
       "chainIdx": 0,
       "etherNamingMode": "iupac",
-      "nameAnalysisMode": "compCarbonsCount",
+      "nameAnalysisMode": "compBondPos",
       "selectedRule": null,
       "style2D": {
         "atomColors": true,
@@ -700,11 +686,7 @@
         "cross": false,
         "etherNaming": "iupac",
         "panelOpen": false,
-        "hidden": [
-          "comp0",
-          "comp1",
-          "comp4"
-        ]
+        "hidden": []
       },
       "styleHighlight": {
         "bondAtoms": false,
@@ -720,12 +702,6 @@
         "narrate": false
       },
       "menuSubset": [
-        "ethanol",
-        "propanol_1",
-        "butanol_1",
-        "butanol_2",
-        "methyl_4_pentanol_2",
-        "dimethyl_2_2_pentanol_3",
         "isopropyl_4_dimethyl_3_5_heptanol_2"
       ],
       "menuGroups": [
@@ -764,17 +740,19 @@
         "text": true,
         "nameClick": true
       },
-      "selectedMol": "methyl_4_pentanol_2"
+      "selectedMol": "isopropyl_4_dimethyl_3_5_heptanol_2",
+      "noteFormat": "html",
+      "lang": "gr"
     },
     {
       "n": 10,
-      "title": "Η υδροξυλομάδα προηγείται στην αρίθμηση",
-      "note": "Αριθμούμε την κύρια αλυσίδα ώστε η –OH να έχει θέση <b>2 αντί 4</b>. Αυτό προηγείται από τις θέσεις των διακλαδώσεων, ακόμη κι αν η μεθυλομάδα παίρνει έτσι θέση 4 αντί 2.\nΤο κυρίως όνομα είναι <b>2-πεντανόλη</b>. Κρατάμε την ίδια αρίθμηση για να προσδιορίσουμε και τη διακλάδωση.",
+      "title": "Διακλαδώσεις και πλήρες όνομα",
+      "note": "Οι διακλαδώσεις είναι <b>ισοπροπυλο στη θέση 4</b> και <b>μεθυλο στις θέσεις 3 και 5</b>. Οι δύο ίδιες μεθυλομάδες δηλώνονται με <b>διμεθυλο</b>.<br><br>Γράφουμε τις διαφορετικές ομάδες αλφαβητικά, χωρίς να υπολογίζουμε το πολλαπλασιαστικό <b>δι-</b>. Στη σχολική σύμβαση το ισοπροπυλο προηγείται του μεθυλο.<br><br>Το πλήρες όνομα είναι <b>4-ισοπροπυλο-3,5-διμεθυλο-2-επτανόλη</b>. Επίλεξε κάθε συνθετικό και δες τι δηλώνει.",
       "mode2D": "condensed",
       "mainChainMode": "algorithmic",
       "chainIdx": 0,
       "etherNamingMode": "iupac",
-      "nameAnalysisMode": "compBondPos",
+      "nameAnalysisMode": "none",
       "selectedRule": null,
       "style2D": {
         "atomColors": true,
@@ -787,10 +765,7 @@
         "cross": false,
         "etherNaming": "iupac",
         "panelOpen": false,
-        "hidden": [
-          "comp0",
-          "comp1"
-        ]
+        "hidden": []
       },
       "styleHighlight": {
         "bondAtoms": false,
@@ -806,12 +781,6 @@
         "narrate": false
       },
       "menuSubset": [
-        "ethanol",
-        "propanol_1",
-        "butanol_1",
-        "butanol_2",
-        "methyl_4_pentanol_2",
-        "dimethyl_2_2_pentanol_3",
         "isopropyl_4_dimethyl_3_5_heptanol_2"
       ],
       "menuGroups": [
@@ -850,17 +819,22 @@
         "text": true,
         "nameClick": true
       },
-      "selectedMol": "methyl_4_pentanol_2"
+      "selectedMol": "isopropyl_4_dimethyl_3_5_heptanol_2",
+      "noteFormat": "html",
+      "lang": "gr"
     },
     {
       "n": 11,
-      "title": "Θέση και όνομα διακλάδωσης",
-      "note": "Στον άνθρακα <b>4</b> της κύριας αλυσίδας συνδέεται μία ομάδα <b>–CH<sub>3</sub></b>, το <b>μεθύλιο</b>. Στο όνομα γράφουμε το πρόθεμα <b>4-μεθυλο-</b>.\nΗ θέση 4 αφορά τη διακλάδωση, ενώ η θέση 2 αφορά την υδροξυλομάδα. Επίλεξε τα αντίστοιχα συνθετικά και παρατήρησε τις ομάδες που επισημαίνονται.",
+      "nameBoxLayout": 1,
+      "lang": "gr",
+      "title": "Εξάσκηση στην επιλογή αλυσίδας και αρίθμησης",
+      "note": "<ul><li><b>Επίπεδα 1 και 2 υποχρεωτικά.</b> Το επίπεδο 3 είναι προαιρετικό.</li><li>Ολοκλήρωσε <b>τρία σωστά διαφορετικά μόρια ανά επίπεδο στο ίδιο παιχνίδι</b>.</li><li>Διάβασε τις εξηγήσεις και μετά συνέχισε τη θεωρία ή παίξε ξανά. Στον Ντεντέκτιβ χρειάζεται μία αποστολή ανά μόριο.</li></ul>",
+      "noteFormat": "html",
       "mode2D": "condensed",
       "mainChainMode": "algorithmic",
       "chainIdx": 0,
       "etherNamingMode": "iupac",
-      "nameAnalysisMode": "compSecondSub1",
+      "nameAnalysisMode": "none",
       "selectedRule": null,
       "style2D": {
         "atomColors": true,
@@ -883,20 +857,13 @@
       "styleText": {
         "fontSizePx": null,
         "textWidthPx": null,
-        "columns": null
+        "columns": null,
+        "position": null
       },
       "audio": {
         "narrate": false
       },
-      "menuSubset": [
-        "ethanol",
-        "propanol_1",
-        "butanol_1",
-        "butanol_2",
-        "methyl_4_pentanol_2",
-        "dimethyl_2_2_pentanol_3",
-        "isopropyl_4_dimethyl_3_5_heptanol_2"
-      ],
+      "menuSubset": [],
       "menuGroups": [
         "molecules"
       ],
@@ -912,33 +879,59 @@
         "viewerButtons": false,
         "viewerSettings": false,
         "viewers": {
-          "2D": true,
+          "2D": false,
           "3D": false
         },
         "viewerMaxHeight": 420,
         "viewerBothHeight": null,
         "controls": {
-          "2D": true,
+          "2D": false,
           "3D": false
         },
         "save": {
           "2D": false,
           "3D": false
         },
-        "naming": true,
+        "naming": false,
         "nameSettings": false,
         "nameEye": false,
+        "nameExpanded": false,
         "audio": false,
         "rule": false,
         "text": true,
-        "nameClick": true
+        "nameClick": false
       },
-      "selectedMol": "methyl_4_pentanol_2"
+      "selectedMol": "methyl_4_pentanol_2",
+      "checkpoint": {
+        "id": "monoalcohols-numbering-workshop-v1",
+        "type": "monoalcohol-game-choice-set",
+        "version": 1,
+        "round": {
+          "version": 2,
+          "setId": "monoalcohols-numbering",
+          "difficulty": "basic",
+          "roundCount": 3,
+          "generatorVersion": "1.0.0",
+          "catalogRevision": "4d3bc341fae79745e52e4512b7027e6307cbc9666c10d4f0971a292b6d6ad820",
+          "engineSHA256": "3f9382b45535ab101546fc70fe6c7264efcfe5ff4b6ea15deb9c4e80a38a5306",
+          "policyVersion": "monoalcohols-levels-v1",
+          "allowedLevels": [
+            1,
+            2,
+            3
+          ],
+          "requiredLevels": [
+            1,
+            2
+          ]
+        },
+        "openLabel": "Διάλεξε παιχνίδι"
+      }
     },
     {
       "n": 12,
-      "title": "Ολοκλήρωση ονόματος",
-      "note": "Συνδυάζουμε το <b>4-μεθυλο-</b> με το <b>2-πεντανόλη</b> και προκύπτει <b>4-μεθυλο-2-πεντανόλη</b>.\nΠρώτα επιλέξαμε την κύρια αλυσίδα που περιέχει τον άνθρακα της –OH, έπειτα αριθμήσαμε με βάση τη θέση της –OH και τέλος προσθέσαμε τη διακλάδωση.",
+      "title": "Εφαρμόζω τους κανόνες σε 2D",
+      "note": "Διάλεξε από το μενού οποιαδήποτε από τις <b>εννέα αλκοόλες</b>. Βρες την κύρια αλυσίδα που περιλαμβάνει το άτομο C με την OH, επίλεξε φορά αρίθμησης και αναγνώρισε τις διακλαδώσεις.<br><br>Σύγκρινε συνεπτυγμένο, ανεπτυγμένο και σκελετικό τύπο και επίλεξε τα συνθετικά του ονόματος. Δοκίμασε ιδιαίτερα τη <b>2-μεθυλο-1-προπανόλη</b> και τη <b>2-αιθυλο-1-βουτανόλη</b>.",
       "mode2D": "condensed",
       "mainChainMode": "algorithmic",
       "chainIdx": 0,
@@ -977,602 +970,10 @@
         "butanol_1",
         "butanol_2",
         "methyl_4_pentanol_2",
+        "methyl_2_propanol_1",
         "dimethyl_2_2_pentanol_3",
-        "isopropyl_4_dimethyl_3_5_heptanol_2"
-      ],
-      "menuGroups": [
-        "molecules"
-      ],
-      "view3D": {
-        "style": "ballnstick",
-        "spin": false,
-        "showH": true,
-        "atomSymbols": true,
-        "moveto": null
-      },
-      "show": {
-        "menu": false,
-        "viewerButtons": false,
-        "viewerSettings": false,
-        "viewers": {
-          "2D": true,
-          "3D": false
-        },
-        "viewerMaxHeight": 420,
-        "viewerBothHeight": null,
-        "controls": {
-          "2D": true,
-          "3D": false
-        },
-        "save": {
-          "2D": false,
-          "3D": false
-        },
-        "naming": true,
-        "nameSettings": false,
-        "nameEye": false,
-        "audio": false,
-        "rule": false,
-        "text": true,
-        "nameClick": true
-      },
-      "selectedMol": "methyl_4_pentanol_2"
-    },
-    {
-      "n": 13,
-      "title": "Όταν η θέση της υδροξυλομάδας ισοβαθμεί",
-      "note": "Η μεγαλύτερη κατάλληλη αλυσίδα έχει <b>πέντε άτομα C</b>. Ο άνθρακας της –OH έχει θέση <b>3 και από τις δύο κατευθύνσεις</b>.\nΜόνο τώρα συγκρίνουμε τις θέσεις των διακλαδώσεων. Επιλέγουμε <b>2,2 αντί 4,4</b>, δίνοντας τον μικρότερο αριθμό στο πρώτο σημείο διαφοράς. Οι δύο μεθυλομάδες συνδέονται στον ίδιο άνθρακα, τον 2.",
-      "mode2D": "condensed",
-      "mainChainMode": "algorithmic",
-      "chainIdx": 0,
-      "etherNamingMode": "iupac",
-      "nameAnalysisMode": "compNumber1",
-      "selectedRule": null,
-      "style2D": {
-        "atomColors": true,
-        "colorMode": "atom",
-        "zigzag": false,
-        "zoom": 2
-      },
-      "styleName": {
-        "box": true,
-        "cross": false,
-        "etherNaming": "iupac",
-        "panelOpen": false,
-        "hidden": [
-          "comp1"
-        ]
-      },
-      "styleHighlight": {
-        "bondAtoms": false,
-        "numberingAtoms": true,
-        "numberingBonds": true
-      },
-      "styleText": {
-        "fontSizePx": null,
-        "textWidthPx": null,
-        "columns": null
-      },
-      "audio": {
-        "narrate": false
-      },
-      "menuSubset": [
-        "ethanol",
-        "propanol_1",
-        "butanol_1",
-        "butanol_2",
-        "methyl_4_pentanol_2",
-        "dimethyl_2_2_pentanol_3",
-        "isopropyl_4_dimethyl_3_5_heptanol_2"
-      ],
-      "menuGroups": [
-        "molecules"
-      ],
-      "view3D": {
-        "style": "ballnstick",
-        "spin": false,
-        "showH": true,
-        "atomSymbols": true,
-        "moveto": null
-      },
-      "show": {
-        "menu": false,
-        "viewerButtons": false,
-        "viewerSettings": false,
-        "viewers": {
-          "2D": true,
-          "3D": false
-        },
-        "viewerMaxHeight": 420,
-        "viewerBothHeight": null,
-        "controls": {
-          "2D": true,
-          "3D": false
-        },
-        "save": {
-          "2D": false,
-          "3D": false
-        },
-        "naming": true,
-        "nameSettings": false,
-        "nameEye": false,
-        "audio": false,
-        "rule": false,
-        "text": true,
-        "nameClick": true
-      },
-      "selectedMol": "dimethyl_2_2_pentanol_3"
-    },
-    {
-      "n": 14,
-      "title": "Δύο όμοιες διακλαδώσεις",
-      "note": "Οι δύο όμοιες διακλαδώσεις είναι <b>μεθυλομάδες</b>. Χρησιμοποιούμε το πολλαπλασιαστικό <b>δι-</b> και γράφουμε <b>2,2-διμεθυλο-</b>. Επαναλαμβάνουμε τον αριθμό 2 γιατί στον ίδιο άνθρακα συνδέονται δύο μεθυλομάδες.\nΤο πλήρες όνομα είναι <b>2,2-διμεθυλο-3-πεντανόλη</b>. Χρησιμοποιούμε κόμμα ανάμεσα στους αριθμούς και παύλες ανάμεσα σε αριθμούς και λέξεις.",
-      "mode2D": "condensed",
-      "mainChainMode": "algorithmic",
-      "chainIdx": 0,
-      "etherNamingMode": "iupac",
-      "nameAnalysisMode": "compSecondSub1",
-      "selectedRule": null,
-      "style2D": {
-        "atomColors": true,
-        "colorMode": "atom",
-        "zigzag": false,
-        "zoom": 2
-      },
-      "styleName": {
-        "box": true,
-        "cross": false,
-        "etherNaming": "iupac",
-        "panelOpen": false,
-        "hidden": []
-      },
-      "styleHighlight": {
-        "bondAtoms": false,
-        "numberingAtoms": true,
-        "numberingBonds": true
-      },
-      "styleText": {
-        "fontSizePx": null,
-        "textWidthPx": null,
-        "columns": null
-      },
-      "audio": {
-        "narrate": false
-      },
-      "menuSubset": [
-        "ethanol",
-        "propanol_1",
-        "butanol_1",
-        "butanol_2",
-        "methyl_4_pentanol_2",
-        "dimethyl_2_2_pentanol_3",
-        "isopropyl_4_dimethyl_3_5_heptanol_2"
-      ],
-      "menuGroups": [
-        "molecules"
-      ],
-      "view3D": {
-        "style": "ballnstick",
-        "spin": false,
-        "showH": true,
-        "atomSymbols": true,
-        "moveto": null
-      },
-      "show": {
-        "menu": false,
-        "viewerButtons": false,
-        "viewerSettings": false,
-        "viewers": {
-          "2D": true,
-          "3D": false
-        },
-        "viewerMaxHeight": 420,
-        "viewerBothHeight": null,
-        "controls": {
-          "2D": true,
-          "3D": false
-        },
-        "save": {
-          "2D": false,
-          "3D": false
-        },
-        "naming": true,
-        "nameSettings": false,
-        "nameEye": false,
-        "audio": false,
-        "rule": false,
-        "text": true,
-        "nameClick": true
-      },
-      "selectedMol": "dimethyl_2_2_pentanol_3"
-    },
-    {
-      "n": 15,
-      "title": "Περισσότερες διακλαδώσεις",
-      "note": "Στο μεγαλύτερο μόριο επιλέγουμε τη <b>μεγαλύτερη συνεχή αλυσίδα που περιλαμβάνει τον άνθρακα της –OH</b>. Έχει <b>επτά άτομα C</b>, άρα το πρώτο συνθετικό είναι <b>επτ-</b>.\nΟι υπόλοιποι άνθρακες ανήκουν στις διακλαδώσεις. Δεν τους προσθέτουμε στους επτά για να επιλέξουμε το πρώτο συνθετικό.",
-      "mode2D": "condensed",
-      "mainChainMode": "algorithmic",
-      "chainIdx": 0,
-      "etherNamingMode": "iupac",
-      "nameAnalysisMode": "compCarbonsCount",
-      "selectedRule": null,
-      "style2D": {
-        "atomColors": true,
-        "colorMode": "atom",
-        "zigzag": false,
-        "zoom": 2
-      },
-      "styleName": {
-        "box": true,
-        "cross": false,
-        "etherNaming": "iupac",
-        "panelOpen": false,
-        "hidden": [
-          "comp0",
-          "comp1",
-          "comp2",
-          "comp3",
-          "comp4"
-        ]
-      },
-      "styleHighlight": {
-        "bondAtoms": false,
-        "numberingAtoms": true,
-        "numberingBonds": true
-      },
-      "styleText": {
-        "fontSizePx": null,
-        "textWidthPx": null,
-        "columns": null
-      },
-      "audio": {
-        "narrate": false
-      },
-      "menuSubset": [
-        "ethanol",
-        "propanol_1",
-        "butanol_1",
-        "butanol_2",
-        "methyl_4_pentanol_2",
-        "dimethyl_2_2_pentanol_3",
-        "isopropyl_4_dimethyl_3_5_heptanol_2"
-      ],
-      "menuGroups": [
-        "molecules"
-      ],
-      "view3D": {
-        "style": "ballnstick",
-        "spin": false,
-        "showH": true,
-        "atomSymbols": true,
-        "moveto": null
-      },
-      "show": {
-        "menu": false,
-        "viewerButtons": false,
-        "viewerSettings": false,
-        "viewers": {
-          "2D": true,
-          "3D": false
-        },
-        "viewerMaxHeight": 420,
-        "viewerBothHeight": null,
-        "controls": {
-          "2D": true,
-          "3D": false
-        },
-        "save": {
-          "2D": false,
-          "3D": false
-        },
-        "naming": true,
-        "nameSettings": false,
-        "nameEye": false,
-        "audio": false,
-        "rule": false,
-        "text": true,
-        "nameClick": true
-      },
-      "selectedMol": "isopropyl_4_dimethyl_3_5_heptanol_2"
-    },
-    {
-      "n": 16,
-      "title": "Αρίθμηση της μεγαλύτερης αλυσίδας",
-      "note": "Αριθμούμε από το άκρο που δίνει στην –OH θέση <b>2 αντί 6</b>. Το κυρίως όνομα είναι <b>2-επτανόλη</b>.\nΑυτή η φορά αρίθμησης παραμένει ίδια για όλες τις διακλαδώσεις. Η προτεραιότητα της θέσης της υδροξυλομάδας δεν αλλάζει επειδή το μόριο έχει περισσότερες διακλαδώσεις.",
-      "mode2D": "condensed",
-      "mainChainMode": "algorithmic",
-      "chainIdx": 0,
-      "etherNamingMode": "iupac",
-      "nameAnalysisMode": "compBondPos",
-      "selectedRule": null,
-      "style2D": {
-        "atomColors": true,
-        "colorMode": "atom",
-        "zigzag": false,
-        "zoom": 2
-      },
-      "styleName": {
-        "box": true,
-        "cross": false,
-        "etherNaming": "iupac",
-        "panelOpen": false,
-        "hidden": [
-          "comp0",
-          "comp1",
-          "comp2",
-          "comp3"
-        ]
-      },
-      "styleHighlight": {
-        "bondAtoms": false,
-        "numberingAtoms": true,
-        "numberingBonds": true
-      },
-      "styleText": {
-        "fontSizePx": null,
-        "textWidthPx": null,
-        "columns": null
-      },
-      "audio": {
-        "narrate": false
-      },
-      "menuSubset": [
-        "ethanol",
-        "propanol_1",
-        "butanol_1",
-        "butanol_2",
-        "methyl_4_pentanol_2",
-        "dimethyl_2_2_pentanol_3",
-        "isopropyl_4_dimethyl_3_5_heptanol_2"
-      ],
-      "menuGroups": [
-        "molecules"
-      ],
-      "view3D": {
-        "style": "ballnstick",
-        "spin": false,
-        "showH": true,
-        "atomSymbols": true,
-        "moveto": null
-      },
-      "show": {
-        "menu": false,
-        "viewerButtons": false,
-        "viewerSettings": false,
-        "viewers": {
-          "2D": true,
-          "3D": false
-        },
-        "viewerMaxHeight": 420,
-        "viewerBothHeight": null,
-        "controls": {
-          "2D": true,
-          "3D": false
-        },
-        "save": {
-          "2D": false,
-          "3D": false
-        },
-        "naming": true,
-        "nameSettings": false,
-        "nameEye": false,
-        "audio": false,
-        "rule": false,
-        "text": true,
-        "nameClick": true
-      },
-      "selectedMol": "isopropyl_4_dimethyl_3_5_heptanol_2"
-    },
-    {
-      "n": 17,
-      "title": "Αναγνώριση των διακλαδώσεων",
-      "note": "Στον άνθρακα <b>4</b> συνδέεται η ομάδα <b>–CH(CH<sub>3</sub>)<sub>2</sub></b>, το <b>ισοπροπύλιο</b>. Στο όνομα γράφουμε <b>4-ισοπροπυλο-</b>.\nΣτους άνθρακες <b>3 και 5</b> συνδέονται δύο μεθυλομάδες, επομένως γράφουμε <b>3,5-διμεθυλο-</b>. Επίλεξε εναλλάξ τα δύο προθέματα και παρατήρησε ότι αντιστοιχούν σε διαφορετικές ομάδες.",
-      "mode2D": "condensed",
-      "mainChainMode": "algorithmic",
-      "chainIdx": 0,
-      "etherNamingMode": "iupac",
-      "nameAnalysisMode": "compSecondSub1",
-      "selectedRule": null,
-      "style2D": {
-        "atomColors": true,
-        "colorMode": "atom",
-        "zigzag": false,
-        "zoom": 2
-      },
-      "styleName": {
-        "box": true,
-        "cross": false,
-        "etherNaming": "iupac",
-        "panelOpen": false,
-        "hidden": []
-      },
-      "styleHighlight": {
-        "bondAtoms": false,
-        "numberingAtoms": true,
-        "numberingBonds": true
-      },
-      "styleText": {
-        "fontSizePx": null,
-        "textWidthPx": null,
-        "columns": null
-      },
-      "audio": {
-        "narrate": false
-      },
-      "menuSubset": [
-        "ethanol",
-        "propanol_1",
-        "butanol_1",
-        "butanol_2",
-        "methyl_4_pentanol_2",
-        "dimethyl_2_2_pentanol_3",
-        "isopropyl_4_dimethyl_3_5_heptanol_2"
-      ],
-      "menuGroups": [
-        "molecules"
-      ],
-      "view3D": {
-        "style": "ballnstick",
-        "spin": false,
-        "showH": true,
-        "atomSymbols": true,
-        "moveto": null
-      },
-      "show": {
-        "menu": false,
-        "viewerButtons": false,
-        "viewerSettings": false,
-        "viewers": {
-          "2D": true,
-          "3D": false
-        },
-        "viewerMaxHeight": 420,
-        "viewerBothHeight": null,
-        "controls": {
-          "2D": true,
-          "3D": false
-        },
-        "save": {
-          "2D": false,
-          "3D": false
-        },
-        "naming": true,
-        "nameSettings": false,
-        "nameEye": false,
-        "audio": false,
-        "rule": false,
-        "text": true,
-        "nameClick": true
-      },
-      "selectedMol": "isopropyl_4_dimethyl_3_5_heptanol_2"
-    },
-    {
-      "n": 18,
-      "title": "Αλφαβητική σειρά και πλήρες όνομα",
-      "note": "Γράφουμε τις διαφορετικές διακλαδώσεις σε <b>αλφαβητική σειρά</b>. Το <b>ισοπροπυλο-</b> προηγείται του <b>μεθυλο-</b>. Το πολλαπλασιαστικό <b>δι-</b> δεν λαμβάνεται υπόψη στην αλφαβητική σειρά.\nΤο πλήρες όνομα είναι <b>4-ισοπροπυλο-3,5-διμεθυλο-2-επτανόλη</b>. Οι αριθμοί 4 και 3,5 δηλώνουν τις θέσεις των διακλαδώσεων, ενώ ο αριθμός 2 τη θέση της –OH.",
-      "mode2D": "condensed",
-      "mainChainMode": "algorithmic",
-      "chainIdx": 0,
-      "etherNamingMode": "iupac",
-      "nameAnalysisMode": "none",
-      "selectedRule": null,
-      "style2D": {
-        "atomColors": true,
-        "colorMode": "atom",
-        "zigzag": false,
-        "zoom": 2
-      },
-      "styleName": {
-        "box": true,
-        "cross": false,
-        "etherNaming": "iupac",
-        "panelOpen": false,
-        "hidden": []
-      },
-      "styleHighlight": {
-        "bondAtoms": false,
-        "numberingAtoms": true,
-        "numberingBonds": true
-      },
-      "styleText": {
-        "fontSizePx": null,
-        "textWidthPx": null,
-        "columns": null
-      },
-      "audio": {
-        "narrate": false
-      },
-      "menuSubset": [
-        "ethanol",
-        "propanol_1",
-        "butanol_1",
-        "butanol_2",
-        "methyl_4_pentanol_2",
-        "dimethyl_2_2_pentanol_3",
-        "isopropyl_4_dimethyl_3_5_heptanol_2"
-      ],
-      "menuGroups": [
-        "molecules"
-      ],
-      "view3D": {
-        "style": "ballnstick",
-        "spin": false,
-        "showH": true,
-        "atomSymbols": true,
-        "moveto": null
-      },
-      "show": {
-        "menu": false,
-        "viewerButtons": false,
-        "viewerSettings": false,
-        "viewers": {
-          "2D": true,
-          "3D": false
-        },
-        "viewerMaxHeight": 420,
-        "viewerBothHeight": null,
-        "controls": {
-          "2D": true,
-          "3D": false
-        },
-        "save": {
-          "2D": false,
-          "3D": false
-        },
-        "naming": true,
-        "nameSettings": false,
-        "nameEye": false,
-        "audio": false,
-        "rule": false,
-        "text": true,
-        "nameClick": true
-      },
-      "selectedMol": "isopropyl_4_dimethyl_3_5_heptanol_2"
-    },
-    {
-      "n": 19,
-      "title": "Σύνθεση της ονοματολογίας σε 2D",
-      "note": "Η ονοματολογία ολοκληρώνεται με την ίδια σειρά. Επιλέγουμε την κατάλληλη κύρια αλυσίδα, αριθμούμε πρώτα για τη μικρότερη θέση της –OH και προσθέτουμε τις διακλαδώσεις σε αλφαβητική σειρά.\nΕπίλεξε τα μέρη του ονόματος και παρατήρησε τη σύνδεσή τους με την κύρια αλυσίδα, την υδροξυλομάδα και τις διακλαδώσεις. Άλλαξε 2D αναπαράσταση για να παρατηρήσεις την ίδια συνδεσμολογία.",
-      "mode2D": "condensed",
-      "mainChainMode": "algorithmic",
-      "chainIdx": 0,
-      "etherNamingMode": "iupac",
-      "nameAnalysisMode": "none",
-      "selectedRule": null,
-      "style2D": {
-        "atomColors": true,
-        "colorMode": "atom",
-        "zigzag": false,
-        "zoom": 2
-      },
-      "styleName": {
-        "box": true,
-        "cross": false,
-        "etherNaming": "iupac",
-        "panelOpen": false,
-        "hidden": []
-      },
-      "styleHighlight": {
-        "bondAtoms": false,
-        "numberingAtoms": true,
-        "numberingBonds": true
-      },
-      "styleText": {
-        "fontSizePx": null,
-        "textWidthPx": null,
-        "columns": null
-      },
-      "audio": {
-        "narrate": false
-      },
-      "menuSubset": [
-        "ethanol",
-        "propanol_1",
-        "butanol_1",
-        "butanol_2",
-        "methyl_4_pentanol_2",
-        "dimethyl_2_2_pentanol_3",
-        "isopropyl_4_dimethyl_3_5_heptanol_2"
+        "isopropyl_4_dimethyl_3_5_heptanol_2",
+        "ethyl_2_butanol_1"
       ],
       "menuGroups": [
         "molecules"
@@ -1610,10 +1011,12 @@
         "text": true,
         "nameClick": true
       },
-      "selectedMol": "isopropyl_4_dimethyl_3_5_heptanol_2"
+      "selectedMol": "ethyl_2_butanol_1",
+      "noteFormat": "html",
+      "lang": "gr"
     },
     {
-      "n": 20,
+      "n": 13,
       "title": "Προαιρετική παρατήρηση σε 3D",
       "note": "Η ονοματολογία έχει ολοκληρωθεί. <b>Αυτό το τελευταίο βήμα είναι προαιρετικό.</b>\nΠαρατήρησε το ίδιο μόριο σε 2D και 3D και περίστρεψε το 3D μοντέλο με το ποντίκι. Ο ανεπτυγμένος 2D τύπος δείχνει τη συνδεσμολογία και δεν αποδίδει όλες τις γωνίες στον χώρο.\nΕπίλεξε εναλλάξ την υδροξυλομάδα και τα προθέματα ισοπροπυλο και διμεθυλο στο όνομα και παρατήρησε τις αντίστοιχες ομάδες στις δύο αναπαραστάσεις.",
       "mode2D": "condensed",
@@ -1654,8 +1057,10 @@
         "butanol_1",
         "butanol_2",
         "methyl_4_pentanol_2",
+        "methyl_2_propanol_1",
         "dimethyl_2_2_pentanol_3",
-        "isopropyl_4_dimethyl_3_5_heptanol_2"
+        "isopropyl_4_dimethyl_3_5_heptanol_2",
+        "ethyl_2_butanol_1"
       ],
       "menuGroups": [
         "molecules"
@@ -1693,7 +1098,9 @@
         "text": true,
         "nameClick": true
       },
-      "selectedMol": "isopropyl_4_dimethyl_3_5_heptanol_2"
+      "selectedMol": "isopropyl_4_dimethyl_3_5_heptanol_2",
+      "noteFormat": "html",
+      "lang": "gr"
     }
   ]
 }

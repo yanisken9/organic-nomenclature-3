@@ -4,6 +4,13 @@
   'use strict';
   const Engine = window.NameleculeNameBuilderEngine;
   const Levels = window.NameleculeGameLevels;
+  function contextPolicy(context) {
+    if (['monoalcohols', 'other-alcohols'].includes(context?.source)) {
+      if (!Levels?.forSource) throw new Error('Δεν φορτώθηκε η πολιτική των αλκοολών.');
+      return Levels.forSource(context.source);
+    }
+    return Levels;
+  }
   const channel = 'namelecule-name-builder-v1';
   const lessonChannel = 'namelecule-builder-lesson-v1';
   const lessonSession = new URLSearchParams(location.search).get('lessonSession');
@@ -120,20 +127,22 @@
   function revealFeedback() { revealRange('feedback'); }
   function validateLessonContext(data) {
     if (!Object.prototype.hasOwnProperty.call(data, 'context')) return null;
-    if (!Levels) throw new Error('Δεν φορτώθηκε η πολιτική των επιπέδων.');
-    const context = Levels.validateContext(data.context);
-    if (context.seed === null || !Levels.contextIds(context).includes(data.moleculeId)) throw new Error('Το μόριο δεν ανήκει στην προσπάθεια αυτού του επιπέδου.');
+    const policy = contextPolicy(data.context);
+    if (!policy) throw new Error('Δεν φορτώθηκε η πολιτική των επιπέδων.');
+    const context = policy.validateContext(data.context);
+    if (context.seed === null || !policy.contextIds(context).includes(data.moleculeId)) throw new Error('Το μόριο δεν ανήκει στην προσπάθεια αυτού του επιπέδου.');
     return context;
   }
   function validateLessonLoad(data) {
     const context = validateLessonContext(data);
-    const allowedIds = context ? Levels.contextIds(context) : lessonMolecules;
+    const allowedIds = context ? contextPolicy(context).contextIds(context) : lessonMolecules;
     if (typeof data.attemptId !== 'string' || !data.attemptId || data.attemptId.length > 160 ||
         !allowedIds.includes(data.moleculeId) || typeof data.bankSeed !== 'string' || !data.bankSeed || data.bankSeed.length > 256 ||
         typeof data.explanation !== 'string' || data.explanation.length > 8000) throw new Error('Μη έγκυρα δεδομένα άσκησης.');
     const round = Engine.validateRound(data.round);
-    const rootCount = context?.source === 'enriched' ? (context.level < 3 ? 5 : 6) : lessonMolecules.indexOf(data.moleculeId) < 5 ? 5 : 6;
-    if (round.moleculeId !== data.moleculeId || round.roundId.length > 128 || round.series !== 'alkanes' ||
+    const alcohol = ['monoalcohols', 'other-alcohols'].includes(context?.source);
+    const rootCount = context?.source === 'other-alcohols' ? [0,4,5,6][context.level] : alcohol ? 7 : context?.source === 'enriched' ? (context.level < 3 ? 5 : 6) : lessonMolecules.indexOf(data.moleculeId) < 5 ? 5 : 6;
+    if (round.moleculeId !== data.moleculeId || round.roundId.length > 128 || round.series !== (alcohol ? 'alcohol' : 'alkanes') ||
         round.parentLength > rootCount || round.vocabulary.roots.length !== rootCount || !round.representations.includes('condensed')) {
       throw new Error('Το μόριο δεν αντιστοιχεί σε αυτή την άσκηση.');
     }
@@ -149,9 +158,14 @@
       initialState: { answer: initial.answer.slice(), selected: initial.selected, attempts: initial.attempts, submitted: initial.submitted }, ready: false };
   }
   function verifyLessonRound(actual, canonical) {
-    if (actual.correctName !== canonical.correctName || actual.series !== canonical.series || actual.parentLength !== canonical.parentLength ||
-        actual.pieces.length !== canonical.pieces.length || actual.pieces.some((piece, index) =>
-          piece.text !== canonical.pieces[index].text || piece.separatorBefore !== canonical.pieces[index].separatorBefore) ||
+    // Native nomenclature engines may split a visible ending into adjacent
+    // chips differently from the lesson's validated chip list (for example,
+    // “-1-όλη” versus “-1-” + “όλη”). The lesson uses its own canonical chips;
+    // verify that both piece lists reproduce the same exact displayed name.
+    const displayedName = round => round.pieces.map((piece, index) =>
+      (index === 0 ? '' : piece.separatorBefore) + piece.text).join('');
+    if (actual.correctName !== canonical.correctName || displayedName(actual) !== displayedName(canonical) ||
+        actual.series !== canonical.series || actual.parentLength !== canonical.parentLength ||
         canonical.vocabulary.roots.some((root, index) => root !== actual.vocabulary.roots[index]) ||
         canonical.representations.length !== actual.representations.length ||
         canonical.representations.some(mode => !actual.representations.includes(mode))) {
@@ -797,5 +811,5 @@
     postLesson('ready', {});
   }
   if (viewportEnabled) viewportUI = createViewportUI();
-  frame.src = 'name-builder-viewer.html?v=uniform-games-20261118-r2&session=' + encodeURIComponent(nonce) + nativeFormulaQuery();
+  frame.src = 'name-builder-viewer.html?v=monoalcohols-20261118-r1&session=' + encodeURIComponent(nonce) + nativeFormulaQuery();
 })();

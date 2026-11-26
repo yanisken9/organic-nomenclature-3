@@ -1,0 +1,126 @@
+/* Shared Molecular GPS presentation for standalone play and lesson checkpoints. */
+.nl-gps-host,
+.nl-gps-standalone{box-sizing:border-box;color:#254c50;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.nl-gps-host{display:flex;flex:1 1 0;flex-direction:column;gap:7px;min-width:0;min-height:0}
+.nl-gps-host .nl-game-identity{display:flex;align-items:center;justify-content:center;gap:9px;margin:0;text-align:center}
+.nl-gps-host .nl-game-logo{display:block;flex:0 0 auto;width:48px;height:48px;object-fit:contain}
+.nl-gps-host .nl-game-title{margin:0;color:#254c50;font-size:clamp(20px,3dvh,30px);line-height:1.12;letter-spacing:-.025em}
+.nl-gps-host .nl-game-mission{margin:0;text-align:center;color:#254c50;font-size:clamp(14px,1.9dvh,19px);font-weight:750;line-height:1.25}
+.nl-gps-prompt{margin:0;text-align:center;color:#526f70;font-size:clamp(12px,1.45dvh,15px);line-height:1.25}
+.nl-gps-name-card{box-sizing:border-box;display:flex;flex:0 0 auto;align-items:center;justify-content:center;gap:8px;min-width:0;padding:6px 12px;border:1px solid #b7d3c9;border-radius:10px;background:#e0f0ea;text-align:center}
+.nl-gps-name-label{margin:0;color:#526f70;font-size:12px;line-height:1.2}
+.nl-gps-name{margin:0;color:#254c50;font-size:clamp(19px,2.9dvh,27px);font-weight:750;line-height:1.2;overflow-wrap:anywhere}
+.nl-gps-round-count{align-self:center;flex:0 0 auto;margin:0;padding:3px 10px;border-radius:999px;background:#254c50;color:#fff;font-size:12px;font-weight:750;line-height:1.3}
+.nl-gps-stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr);flex:1 1 0;gap:10px;min-width:0;min-height:0}
+.nl-gps-molecule-panel,.nl-gps-answer-panel{box-sizing:border-box;display:flex;flex-direction:column;min-width:0;min-height:0;padding:10px;border:1px solid #d8e5df;border-radius:14px;background:#fff}
+.nl-gps-molecule-panel{gap:6px}
+.nl-gps-panel-title{flex:0 0 auto;margin:0;color:#254c50;font-size:clamp(14px,1.8dvh,18px);line-height:1.2}
+.nl-gps-svg-host{display:flex;flex:1 1 0;align-items:center;justify-content:center;min-width:0;min-height:80px;overflow:hidden;border-radius:10px;background:#fff}
+.nl-gps-svg-host svg{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+.nl-gps-molecule-svg text[data-gps-atom]{cursor:pointer;outline:none;touch-action:manipulation}
+.nl-gps-molecule-svg text[data-gps-atom]:focus-visible{paint-order:stroke;stroke:#a75930;stroke-width:5px;stroke-linejoin:round}
+.nl-gps-molecule-svg .nl-gps-path-atom{fill:#0b716c!important;font-weight:800!important}
+.nl-gps-molecule-svg [data-gps-backplate].nl-gps-path-backplate{fill:#cdeed7!important;opacity:.9}
+.nl-gps-molecule-svg .nl-gps-locked{cursor:default}
+.nl-gps-route-readout{flex:0 0 auto;margin:0;color:#526f70;font-size:12px;font-weight:700;line-height:1.2}
+.nl-gps-route-status,.nl-gps-live-note{flex:0 0 auto;margin:0;color:#526f70;font-size:12px;line-height:1.25}
+.nl-gps-answer-panel{gap:7px}
+.nl-gps-hint{margin:0;color:#526f70;font-size:13px;line-height:1.3}
+.nl-gps-controls,.nl-gps-actions{display:flex;flex:0 0 auto;flex-wrap:wrap;gap:7px}
+.nl-gps-controls .nl-quiz-button,.nl-gps-actions .nl-quiz-button{min-height:36px;margin:0;padding:7px 12px;font-size:14px}
+.nl-gps-feedback{flex:0 0 auto;padding:9px 11px;border:1px solid #d8c9a8;border-radius:10px;background:#fbf4e5;color:#254c50;font-size:13px;line-height:1.3}
+.nl-gps-feedback.success{border-color:#b8d9c8;background:#e0f0ea}
+.nl-gps-feedback strong{display:block;font-size:15px}
+.nl-gps-feedback p{margin:4px 0 0}
+.nl-gps-actions{margin-top:auto}
+
+.nl-gps-standalone{width:min(1440px,calc(100% - 32px));margin:16px auto;min-height:calc(100dvh - 122px);display:flex;flex-direction:column;gap:12px}
+.nl-gps-site-header{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:54px;padding:8px max(18px,calc((100vw - 1440px)/2));border-bottom:1px solid #d8e5df;background:#edf6f0;color:#254c50;font:700 16px/1.2 system-ui,sans-serif}
+.nl-gps-site-header a{color:inherit;text-decoration:none}
+.nl-gps-site-header .brand{font-size:19px;letter-spacing:-.025em}
+.nl-gps-site-header .back-link{padding:7px 12px;border:1px solid #83aca0;border-radius:9px;background:#fff}
+.nl-gps-picker,.nl-gps-practice{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;padding:22px;border:1px solid #d8e5df;border-radius:18px;background:#fff;text-align:center}
+.nl-gps-picker[hidden],.nl-gps-practice[hidden]{display:none!important}
+.nl-gps-picker .nl-game-identity{display:flex;align-items:center;justify-content:center;gap:12px}
+.nl-gps-picker .nl-game-logo{width:76px;height:76px;object-fit:contain}
+.nl-gps-picker .nl-game-title{margin:0;font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.03em}
+.nl-gps-picker .nl-game-mission{max-width:920px;margin:0;font-size:clamp(18px,2vw,24px);font-weight:750;line-height:1.35}
+.nl-gps-picker .nl-gps-intro{max-width:880px;margin:0;color:#526f70;font-size:16px;line-height:1.5}
+.nl-gps-picker h2{margin:4px 0 0;font-size:20px}
+.nl-gps-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(100%,920px)}
+.nl-gps-level-card{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:112px;padding:14px;border:1px solid #a9ccc2;border-radius:14px;background:#edf6f0;color:#254c50;font:inherit;text-align:center;cursor:pointer}
+.nl-gps-level-card strong{font-size:18px}
+.nl-gps-level-card span{font-size:13px;line-height:1.3}
+.nl-gps-level-card:hover{background:#e0f0ea}
+.nl-gps-level-card:focus-visible,.nl-gps-site-header a:focus-visible{outline:3px solid #a75930;outline-offset:3px}
+.nl-gps-practice{flex:1 1 0;min-height:0;align-items:stretch;padding:16px;text-align:left}
+.nl-gps-practice-top{display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;gap:12px}
+.nl-gps-practice-top p{margin:0;color:#526f70;font-size:14px;font-weight:700}
+.nl-gps-practice-top button{min-height:36px;padding:6px 12px;border:1px solid #83aca0;border-radius:9px;background:#fff;color:#254c50;font:700 14px/1.2 inherit;cursor:pointer}
+#gps-game-host{display:flex;flex:1 1 0;min-height:480px}
+.nl-gps-footer{padding:12px;text-align:center;color:#526f70;font:12px/1.4 system-ui,sans-serif}
+.nl-gps-status{margin:0;color:#526f70;font-size:14px}
+
+/* Standalone page shell. The same game renderer is used by the lesson adapter. */
+.nl-gps-page{min-height:100dvh;margin:0;background:#faf9f5;color:#254c50;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.nl-gps-page main{min-height:calc(100dvh - 54px);padding-block:8px}
+.nl-gps-page .nl-gps-picker{min-height:calc(100dvh - 86px);justify-content:center}
+.nl-gps-page .nl-gps-status{max-width:760px}
+.nl-gps-page .nl-gps-status:empty{display:none}
+.nl-gps-page .nl-gps-practice{min-height:calc(100dvh - 86px)}
+.nl-gps-skip{position:absolute;z-index:10;left:-10000px;top:8px;padding:8px 12px;border-radius:8px;background:#254c50;color:#fff}
+.nl-gps-skip:focus{left:8px;outline:3px solid #a75930;outline-offset:2px}
+
+@media(max-width:760px){
+  .nl-gps-stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .nl-gps-molecule-panel,.nl-gps-answer-panel{padding:8px}
+  .nl-gps-host{gap:5px}
+  .nl-gps-host .nl-game-logo{width:40px;height:40px}
+  .nl-gps-name-card{gap:5px;padding:5px 8px}
+  .nl-gps-picker,.nl-gps-practice{padding:14px}
+}
+@media(max-width:560px){
+  .nl-gps-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(170px,1fr) auto;overflow:auto}
+  .nl-gps-molecule-panel{min-height:210px}
+  .nl-gps-answer-panel{min-height:150px}
+  .nl-gps-name-card{flex-direction:column;gap:2px}
+  .nl-gps-round-count{font-size:11px}
+  .nl-gps-standalone{width:calc(100% - 16px);margin:8px auto;min-height:calc(100dvh - 100px)}
+  .nl-gps-picker{gap:9px;padding:13px}
+  .nl-gps-picker .nl-game-logo{width:58px;height:58px}
+  .nl-gps-picker .nl-game-title{font-size:27px}
+  .nl-gps-picker .nl-game-mission{font-size:17px}
+  .nl-gps-picker .nl-gps-intro{font-size:14px}
+  .nl-gps-levels{grid-template-columns:minmax(0,1fr);gap:7px}
+  .nl-gps-level-card{min-height:66px;padding:8px;gap:3px}
+  .nl-gps-level-card strong{font-size:16px}
+  .nl-gps-level-card span{font-size:12px}
+  .nl-gps-practice{padding:9px}
+  #gps-game-host{min-height:600px}
+}
+@media(max-width:760px){
+  .nl-gps-page main{min-height:calc(100dvh - 48px);padding-block:6px}
+  .nl-gps-page .nl-gps-picker{min-height:calc(100dvh - 64px)}
+  .nl-gps-page .nl-gps-practice{min-height:calc(100dvh - 64px)}
+}
+@media(prefers-reduced-motion:reduce){.nl-gps-host *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* The lesson dialog measures this grid at its content height. Its own header
+   already carries the round counter, including the accessible announcement. */
+.nl-gps-host[data-nl-vp-kind="gps"]{height:auto;max-height:none;overflow:auto}
+.nl-gps-host[data-nl-vp-kind="gps"]>.nl-gps-round-count,
+.nl-gps-host[data-nl-vp-kind="gps"] .nl-gps-live-note:empty{display:none}
+.nl-gps-host[data-nl-vp-kind="gps"]>.nl-gps-stage{flex:none;grid-template-rows:auto;overflow:visible}
+.nl-gps-host[data-nl-vp-kind="gps"] .nl-gps-molecule-panel,
+.nl-gps-host[data-nl-vp-kind="gps"] .nl-gps-answer-panel{min-height:0}
+.nl-gps-host[data-nl-vp-kind="gps"] .nl-gps-svg-host{flex:none;min-height:0;margin-block:auto}
+.nl-gps-host[data-nl-vp-kind="gps"] .nl-gps-svg-host svg{width:min(100%,var(--nl-gps-drawing-width,100%));height:auto;max-height:var(--nl-gps-drawing-limit,none)}
+.nl-gps-host[data-nl-vp-kind="gps"] .nl-gps-interactive [data-gps-backplate]{pointer-events:all;cursor:pointer}
+.nl-gps-host[data-nl-vp-kind="gps"] .nl-gps-actions{margin-top:0}
+@media(max-width:560px){
+  .nl-gps-host[data-nl-vp-kind="gps"] .nl-gps-name-card{flex-direction:row;flex-wrap:wrap;column-gap:6px}
+  .nl-gps-host[data-nl-vp-kind="gps"] .nl-gps-answer-panel{gap:5px}
+  .nl-gps-host[data-nl-vp-kind="gps"] .nl-gps-route-readout,
+  .nl-gps-host[data-nl-vp-kind="gps"] .nl-gps-hint,
+  .nl-gps-host[data-nl-vp-kind="gps"] .nl-gps-answer-panel:has(.success) .nl-gps-controls{display:none}
+}

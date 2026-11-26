@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Φύλλο εργασίας Αλκανίων — Namelecule</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #254c50;
+      --muted: #476366;
+      --paper: #faf9f5;
+      --line: #d7e2dc;
+      --teal: #397b78;
+      --peach: #f7dfcf;
+      --mint: #e8f1eb;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+    a { color: inherit; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+    section[id] { scroll-margin-top: 24px; }
+    .wrap { width: min(1140px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar { background: #fff; border-bottom: 1px solid var(--line); }
+    .topbar .wrap { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand img { display: block; width: 188px; height: auto; }
+    .back { font-size: .9rem; font-weight: 650; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+    .hero {
+      margin: 32px 0 24px;
+      padding: clamp(26px, 5vw, 60px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(245px, .8fr);
+      align-items: center;
+      gap: clamp(20px, 4vw, 54px);
+      background: linear-gradient(110deg, #faeee4, var(--peach));
+      border: 1px solid #ebd5c7;
+      border-radius: 28px;
+    }
+    .eyebrow { color: #674936; font-size: .875rem; font-weight: 700; }
+    h1, h2, h3 { margin: 0; line-height: 1.17; text-wrap: balance; }
+    h1 { margin: .24em 0 .3em; font-size: clamp(2.5rem, 5.2vw, 4.4rem); letter-spacing: -.05em; }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -.033em; }
+    h3 { font-size: 1.15rem; }
+    p { margin: 0 0 1em; }
+    .hero p { max-width: 44ch; margin-bottom: 1.3em; color: var(--muted); font-size: 1.09rem; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: .58em 1em;
+      border: 1px solid var(--ink);
+      border-radius: 10px;
+      background: var(--ink);
+      color: white;
+      font-size: .94rem;
+      font-weight: 650;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .button:hover { background: #32666a; }
+    .button.quiet { background: #fff; color: var(--ink); border-color: #9ab5ac; }
+    .button.quiet:hover { background: var(--mint); }
+    .sheet-preview {
+      display: grid;
+      grid-template-columns: 5px 1fr;
+      margin: 0;
+      border: 1px solid #e6d9ce;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fffdf9;
+      box-shadow: 0 14px 35px #65483016;
+    }
+    .sheet-preview::before { content: ""; background: #b37555; }
+    .sheet-preview > div { padding: 22px clamp(18px, 3vw, 32px); }
+    .sheet-preview .caption { margin: 0; font-size: .875rem; color: var(--muted); }
+    .sheet-preview strong { display: block; margin-top: 3px; line-height: 1.35; font-size: 1.16rem; }
+    .formula {
+      display: grid;
+      place-items: center;
+      min-height: 145px;
+      padding: 10px;
+      margin: 0;
+      font: 600 clamp(.93rem, 2vw, 1.1rem)/1.25 ui-monospace, Menlo, monospace;
+      white-space: pre;
+    }
+    .sheet-preview .formula { min-height: 120px; margin-top: 12px; border-radius: 10px; background: #f6f2eb; }
+    .workspace { display: grid; grid-template-columns: minmax(220px, .7fr) minmax(0, 2fr); gap: 24px; align-items: start; }
+    .side-nav { position: sticky; top: 24px; background: #f0f4ef; padding: 12px; border: 1px solid var(--line); border-radius: 18px; }
+    .side-nav a { display: block; margin: 4px 0; border-radius: 10px; padding: 12px 14px; text-decoration: none; }
+    .workspace:not(:has(:target)) .side-nav a[href="#activity"],
+    .workspace:has(#activity:target) .side-nav a[href="#activity"],
+    .workspace:has(#adapt:target) .side-nav a[href="#adapt"],
+    .workspace:has(#create:target) .side-nav a[href="#create"],
+    .side-nav a:hover { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+    .side-nav strong, .side-nav small { display: block; }
+    .side-nav small { color: var(--muted); font-size: .875rem; }
+    .sections { display: grid; gap: 20px; }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: clamp(18px, 3vw, 32px); }
+    .panel:target { border-color: var(--teal); }
+    .panel > p, .worksheet > p { margin-top: .7em; color: var(--muted); }
+    .panel-label { display: inline-block; margin-bottom: .6em; font-size: .875rem; color: var(--muted); }
+    .worksheet { margin: 22px 0 16px; padding: clamp(14px, 3vw, 22px); border-radius: 14px; border: 1px solid var(--line); }
+    .worksheet h3 { margin-bottom: 18px; }
+    .formula-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .formula-pair figure { margin: 0; border-radius: 10px; background: var(--paper); }
+    .formula-pair figcaption { padding: 10px 12px 0; font-weight: 650; font-size: .92rem; }
+    ol, ul { padding-inline-start: 1.45em; }
+    li + li { margin-top: .55em; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    details { margin-top: 18px; padding: 14px 16px; background: var(--mint); border-radius: 12px; }
+    details p:last-child { margin-bottom: 0; }
+    summary { cursor: pointer; font-weight: 700; }
+    details[open] summary { margin-bottom: .7em; }
+    .solution { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .solution p { margin: 0; padding: 10px 12px; background: #fff; border-radius: 8px; }
+    .footer { padding: 22px 0; margin-top: 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+    @media (max-width: 790px) {
+      .workspace { grid-template-columns: 1fr; }
+      .side-nav { position: static; display: flex; flex-wrap: wrap; gap: 5px; }
+      .side-nav a { flex: 1 1 165px; margin: 0; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: calc(100% - 28px); }
+      .brand img { width: 134px; }
+      .hero { margin-top: 18px; grid-template-columns: 1fr; }
+      .sheet-preview { display: none; }
+      .side-nav a { flex-basis: 100%; padding-block: 9px; }
+      .formula-pair, .solution { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; color: #111; font-size: 11pt; }
+      .wrap { width: 100%; max-width: none; }
+      .topbar, .hero, .side-nav, .footer, .panel:not(#activity),
+      #activity > :not(.worksheet) { display: none !important; }
+      .workspace, .sections { display: block; }
+      #activity, .worksheet { margin: 0; padding: 0; border: 0; }
+      .formula-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); break-inside: avoid; }
+      .formula-pair figure { border: 1px solid #aaa; }
+      .formula { min-height: 115px; }
+      li { break-inside: avoid; }
+    }
+    .material { max-width: 840px; padding-block: 24px; }
+    @media print { .material { max-width: none; padding: 0; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="welcome-proposal.html">
+        <img src="assets/namelecule-methane-v1.png" width="2172" height="724" alt="Namelecule, υποδοχή">
+      </a>
+      <a class="back" href="teacher-space-proposal.html#library">Επιστροφή στον Χώρο εκπαιδευτικού</a>
+    </div>
+  </header>
+  <main class="wrap material">
+        <section id="activity" class="panel" aria-labelledby="activity-title">
+          <span class="panel-label">Υλικό για την τάξη</span>
+          <h2 id="activity-title">Ποια άτομα C δίνουν το συνθετικό της κύριας αλυσίδας;</h2>
+          <p>Για μαθητές που γνωρίζουν ήδη τα συνθετικά βουτ-, πεντ- και εξ-. Ξεκίνησε με το φύλλο και κράτησε τις οδηγίες για τη συζήτηση που θα ακολουθήσει.</p>
+
+          <section class="worksheet" aria-labelledby="sheet-title">
+            <h3 id="sheet-title">Φύλλο μαθητή – Η κύρια αλυσίδα στα αλκάνια</h3>
+            <div class="formula-pair">
+              <figure>
+                <figcaption>Δομή Α</figcaption>
+                <pre class="formula">CH₃—CH—CH₃
+    |
+    CH₂
+    |
+    CH₂
+    |
+    CH₃</pre>
+              </figure>
+              <figure>
+                <figcaption>Δομή Β</figcaption>
+                <pre class="formula">    CH₃
+    |
+CH₃—CH—CH—CH₃
+       |
+       CH₃</pre>
+              </figure>
+            </div>
+            <ol>
+              <li>Στη δομή Α, μετρήστε σε ζευγάρια όλα τα άτομα C. Χαράξτε τη μεγαλύτερη συνεχή διαδρομή που βρίσκετε, ακολουθώντας τους δεσμούς από άτομο C σε γειτονικό άτομο C και περνώντας μόνο μία φορά από το καθένα. Ποιο συνθετικό προκύπτει;</li>
+              <li>Στη δομή Β, δούλεψε ατομικά. Μέτρησε όλα τα άτομα C, χάραξε μια συνεχή αλυσίδα με το μεγαλύτερο δυνατό μήκος και συμπλήρωσε «Επιλέγω το … επειδή η αλυσίδα που χάραξα …».</li>
+              <li>Ένας συμμαθητής λέει ότι οι δύο δομές πρέπει να δίνουν το ίδιο συνθετικό για την κύρια αλυσίδα, επειδή έχουν ίσο αριθμό ατόμων C συνολικά. Τι θα του έδειχνες στα δύο σχέδια;</li>
+            </ol>
+          </section>
+
+          <button type="button" class="button quiet" id="print-sheet">Εκτύπωσε το φύλλο μαθητή</button>
+          <details>
+            <summary>Λύσεις και οδηγίες για τον εκπαιδευτικό</summary>
+            <div class="solution">
+              <p><strong>Α — πεντ-</strong><br>6 άτομα C συνολικά, 5 στην κύρια αλυσίδα<br>2-μεθυλοπεντάνιο</p>
+              <p><strong>Β — βουτ-</strong><br>6 άτομα C συνολικά, 4 στην κύρια αλυσίδα<br>2,3-διμεθυλοβουτάνιο</p>
+            </div>
+            <p>Αν κάποιος προτείνει «εξ-», ζήτησέ του να δείξει τη διαδρομή στο χαρτί. Σε ποιο άτομο C θα χρειαζόταν να επιστρέψει για να φτάσει στο άκρο που έμεινε έξω;</p>
+            <p>Δέξου κάθε ισοδύναμη μεγαλύτερη αλυσίδα. Ζήτησε από τον μαθητή να δείξει τη διαδρομή και να συνδέσει το μήκος της με το συνθετικό που επέλεξε.</p>
+            <p>Για προβολή στο Namelecule, ολοκλήρωσε πριν από το μάθημα τη δραστηριότητα του βήματος 4 των Αλκανίων. Μετά τις απαντήσεις των μαθητών, χρησιμοποίησε τα βήματα 5 και 7 για τις δύο δομές. <a href="theory-library.html">Βιβλιοθήκη θεωρίας</a></p>
+          </details>
+        </section>
+  </main>
+  <script>
+    document.getElementById("print-sheet").addEventListener("click", () => window.print());
+  </script>
+</body>
+</html>

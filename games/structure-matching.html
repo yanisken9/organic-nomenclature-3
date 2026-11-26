@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Κάνε την αντιστοίχιση — Namelecule</title>
+  <link rel="stylesheet" href="../css/namelecule-games.css">
+  <link rel="stylesheet" href="../css/namelecule-matching-brand.css?v=752fa2cb950ade01beba000c3d0f3d69092f36f9f332834983c5d2528f187d9d">
+  <link rel="stylesheet" href="../css/namelecule-structure-matching.css?v=60777d9c08b18928a63e9e150d83def9c3833bd84bd13ace370d57092044700b">
+  <script src="../js/namelecule-structure-matching.js?v=48f8501f4cab953a80b05b14e5d5c1910edcc99e67d3096e41d8ae025b21939d" defer></script>
+</head>
+<body>
+  <header class="matching-top"><a href="../design/welcome-proposal.html">← Επιστροφή στην υποδοχή</a><span>Αλκάνια</span></header>
+  <main class="matching-game">
+    <div class="matching-identity">
+      <div class="matching-brand" role="img" aria-label="Μόριο μεθανίου, διπλό βέλος, άλφα βήτα">
+        <span class="matching-brand-molecule"><img src="../design/assets/namelecule-methane-v1.png" width="2172" height="724" alt=""></span>
+        <span class="matching-brand-arrow" aria-hidden="true"></span>
+        <span class="matching-brand-letters" aria-hidden="true"><span>Α</span><span>Β</span></span>
+      </div>
+      <h1 class="matching-title">Κάνε την αντιστοίχιση</h1>
+    </div>
+    <p class="matching-instruction" id="matching-instruction">Αντιστοίχισε κάθε δομή στο όνομά της. Ξεκίνα από όποια στήλη θέλεις.</p>
+    <div class="matching-toolbar">
+      <label for="matching-mode">Προβολή δομών</label>
+      <select id="matching-mode">
+        <option value="condensed">Συνεπτυγμένος</option>
+        <option value="expanded">Ανεπτυγμένος</option>
+        <option value="skeletal">Σκελετικός</option>
+        <option value="condensedZigZag">Σκελετικός με σύμβολα CHₙ</option>
+        <option value="3d">3D</option>
+      </select>
+      <span id="matching-round"></span>
+    </div>
+    <div class="matching-board" id="matching-board" hidden>
+      <h2>Δομές</h2>
+      <h2>Ονόματα</h2>
+      <div class="matching-column" id="matching-structures"></div>
+      <div class="matching-column" id="matching-names"></div>
+    </div>
+    <ul id="matching-pairs" class="matching-pairs" role="list" aria-label="Τα ζευγάρια σου" hidden></ul>
+    <div class="matching-actions">
+      <p id="matching-status" role="status" aria-atomic="true">Φορτώνονται οι δομές.</p>
+      <button type="button" id="matching-reset" disabled>Καθαρισμός</button>
+      <button type="button" id="matching-check" class="matching-primary" disabled>Έλεγχος</button>
+      <button type="button" id="matching-next" class="matching-primary" hidden>Επόμενος γύρος</button>
+      <button type="button" id="matching-retry" hidden>Δοκίμασε ξανά</button>
+    </div>
+    <ul id="matching-feedback" class="matching-feedback" aria-label="Εξηγήσεις για τα ζευγάρια" tabindex="-1" hidden></ul>
+    <dialog id="matching-preview" class="matching-preview" aria-labelledby="matching-preview-title">
+      <div class="matching-preview-head">
+        <h2 id="matching-preview-title"></h2>
+        <form method="dialog"><button type="submit" autofocus>Κλείσιμο</button></form>
+      </div>
+      <div id="matching-preview-view" class="matching-viewport"><p></p></div>
+    </dialog>
+  </main>
+</body>
+</html>

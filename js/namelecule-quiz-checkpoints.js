@@ -17,6 +17,7 @@
   let responseRevealer = null;
   let practiceContinue = null;
   let practiceNotice = null;
+  let optionalLabel = null;
   let adaptiveLayout = null, layoutProgress = null;
 
   function supportsPractice(adapter) {
@@ -247,6 +248,7 @@
     practice: "Άλλη τριάδα για εξάσκηση", resumePractice: "Συνέχισε την εξάσκηση",
     otherGame: "Άλλο παιχνίδι",
     practiceTitle: "Προαιρετική εξάσκηση", continueLesson: "Συνεχίζω τη θεωρία",
+    optionalShort: "Προαιρετική",
     practiceNote: "Η αρχική τριάδα ολοκληρώθηκε. Μπορείς να συνεχίσεις τη θεωρία οποιαδήποτε στιγμή.",
     preparing: "Επαληθεύεται η αποθηκευμένη πρόοδός σου…"
   });
@@ -254,6 +256,7 @@
     practice: "Another three for practice", resumePractice: "Resume practice",
     otherGame: "Other game",
     practiceTitle: "Optional practice", continueLesson: "Continue the lesson",
+    optionalShort: "Optional",
     practiceNote: "The required set is complete. You can continue the lesson at any time.",
     preparing: "Checking your saved progress…"
   });
@@ -337,8 +340,13 @@
     practiceNotice = node("p", "nl-quiz-practice-notice");
     practiceNotice.id = "nlQuizPracticeNotice";
     practiceNotice.hidden = true;
+    optionalLabel = node("span", "nl-quiz-optional-label");
+    optionalLabel.id = "nlQuizOptionalLabel";
+    // The complete title and unlocked-access notice remain the dialog's
+    // accessible description when narrow optional chrome uses a short label.
+    optionalLabel.setAttribute("aria-hidden", "true");
     const copy = node("div", "nl-quiz-dialog-copy");
-    copy.append(title, practiceNotice);
+    copy.append(title, practiceNotice, optionalLabel);
     const actions = node("div", "nl-quiz-dialog-actions");
     progressCounter = node("span", "nl-quiz-round-progress");
     progressCounter.id = "nlQuizProgress";
@@ -468,8 +476,12 @@
       } catch (_) { /* Keep the independent exit when optional progress cannot be verified. */ }
     }
     dialog.querySelector("#nlQuizDialogTitle").textContent = text(context.practice ? "practiceTitle" : "label", context);
+    dialog.classList.toggle("nl-quiz-optional", context.practice === true);
+    optionalLabel.textContent = text("optionalShort");
     practiceNotice.textContent = text("practiceNote", context);
     practiceNotice.hidden = !context.practice;
+    if (context.practice) dialog.setAttribute("aria-describedby", practiceNotice.id);
+    else dialog.removeAttribute("aria-describedby");
     practiceContinue.textContent = text("continueLesson");
     const back = dialog.querySelector("#nlQuizBack");
     let hideBack = context.practice || finalActions;
@@ -528,7 +540,7 @@
     try {
       const spec = validateCheckpoint(context.spec);
       const adapter = types[spec.type];
-      const viewport = !!global.NameleculeGameViewport && spec.type === "alkane-game-choice-set";
+      const viewport = !!global.NameleculeGameViewport && ["alkane-game-choice-set", "monoalcohol-game-choice-set", "other-alcohol-game-choice-set"].includes(spec.type);
       dialog.classList.toggle("nl-vp-dialog", viewport);
       if (adaptiveLayout) adaptiveLayout.enable(viewport);
       const optional = context.practice && supportsPractice(adapter) && isComplete(context.scenario, context.index);

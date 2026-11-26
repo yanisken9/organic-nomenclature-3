@@ -110,7 +110,7 @@
     global.addEventListener("resize", refresh);
     if (global.visualViewport) global.visualViewport.addEventListener("resize", refresh);
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(() => { if (!dead) { fontEpoch++; refresh(); } });
-    const api = { refresh, destroy() {
+    const api = { inlineActions: options.inlineActions === true, refresh, destroy() {
       if (dead) return; dead = true; cancel(task); task = null;
       if (observer) observer.disconnect(); global.removeEventListener("resize", refresh);
       if (global.visualViewport) global.visualViewport.removeEventListener("resize", refresh);
@@ -237,7 +237,8 @@
         }
         current = parent;
       }
-      const reserve = typeof options.reserveActions === "function" ? options.reserveActions() : 0;
+      // A game that measures its own action row already includes it in demand.
+      const reserve = !mounted.get(target)?.inlineActions && typeof options.reserveActions === "function" ? options.reserveActions() : 0;
       return top + bottom + Math.max(0, reserve - consumedFooter);
     }
     function available(target) { return Math.max(80, Math.floor(cap() - chrome(target))); }

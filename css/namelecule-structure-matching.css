@@ -1,0 +1,241 @@
+.matching-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .65rem max(1rem, calc((100% - 66rem) / 2));
+  background: var(--mint);
+  font-weight: 650;
+}
+
+.matching-lesson .matching-top { display: none; }
+.matching-lesson .matching-game { max-width: none; padding: .3rem .5rem .6rem; }
+.matching-lesson .matching-identity { margin: .2rem 0 .4rem; }
+.matching-lesson .matching-title { font-size: clamp(1.25rem, 4.5vw, 2rem); }
+.matching-lesson .matching-instruction { margin-bottom: .4rem; }
+.matching-feedback {
+  margin: .45rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .9rem;
+  line-height: 1.35;
+}
+.matching-feedback li {
+  padding: .3rem .45rem;
+  border: 1px solid var(--pair-color, var(--line));
+  border-radius: .55rem;
+  background: var(--pair-background, white);
+  overflow-wrap: anywhere;
+}
+.matching-feedback li + li { margin-top: .3rem; }
+.matching-game { max-width: 68rem; margin: auto; padding: .5rem 1rem 1.25rem; }
+.matching-title { margin: .45rem 0; text-align: center; font-size: clamp(1.65rem, 4.5vw, 3.1rem); }
+.matching-instruction {
+  text-align: center;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 740;
+  margin: 0 0 .65rem;
+}
+.matching-toolbar, .matching-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .7rem;
+}
+.matching-toolbar {
+  padding: .45rem .75rem;
+  background: var(--mint);
+  border-radius: .75rem;
+}
+#matching-round { margin-inline-start: auto; font-weight: 680; }
+.matching-game :is(select, button) {
+  min-height: 42px;
+  padding: .3rem .7rem;
+  border: 1px solid #a1c3b8;
+  border-radius: .65rem;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+.matching-game button { font-weight: 700; }
+.matching-game button:hover:not(:disabled) { background: var(--pair-background, var(--mint)); }
+.matching-board {
+  position: relative;
+  display: grid;
+  --connector-gap: 3rem;
+  --structure-frame-width: max(5.5rem, calc(var(--structure-width, 9rem) + 1.5rem));
+  --structure-frame-height: max(4rem, calc(var(--structure-height, 4rem) + 2.5rem));
+  --name-frame-height: max(42px, var(--name-height, 42px));
+  --row-height: max(var(--structure-frame-height), var(--name-frame-height));
+  grid-template-columns: minmax(0, 1fr) min(var(--name-width, 8rem),
+    max(41%, calc(100% - var(--connector-gap) - var(--structure-frame-width))));
+  gap: .35rem var(--connector-gap);
+  width: min(100%, calc(var(--structure-frame-width) + var(--name-width, 8rem) + var(--connector-gap)));
+  margin: .55rem auto;
+}
+.matching-connectors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.matching-connectors line {
+  stroke: var(--pair-color);
+  stroke-width: 2px;
+}
+#matching-names .matching-name {
+  align-self: center;
+  height: var(--name-frame-height);
+}
+.matching-board h2 { margin: 0 0 0 .3rem; font-size: 1.05rem; }
+.matching-column {
+  display: grid;
+  grid-template-rows: repeat(3, var(--row-height));
+  gap: .45rem;
+  min-width: 0;
+}
+.matching-game [data-pair-color="blue"] { --pair-color: #2d5988; --pair-background: #e1eefb; }
+.matching-game [data-pair-color="purple"] { --pair-color: #674583; --pair-background: #eee6f9; }
+.matching-game [data-pair-color="ochre"] { --pair-color: #85581b; --pair-background: #fcedd3; }
+.matching-structure, .matching-name {
+  position: relative;
+  min-width: 0;
+  border: 1px solid var(--pair-color, #a1c3b8);
+  border-radius: .55rem;
+  background: white;
+}
+.matching-structure {
+  display: grid;
+  align-self: center;
+  height: var(--structure-frame-height);
+  padding-top: 1.85rem;
+  overflow: hidden;
+}
+.matching-game .matching-name {
+  display: grid;
+  align-items: center;
+  box-sizing: border-box;
+  padding: .38rem .6rem;
+  font: 700 1rem/1.2 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.matching-name-measure {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: max-content;
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.matching-game .matching-name[data-pair-color] {
+  background: var(--pair-background);
+  border-color: var(--pair-color);
+  opacity: 1;
+}
+/* The structure itself is the 2D button. In 3D a small dedicated button
+   keeps the model surface available for rotation and zoom. */
+.matching-game .matching-pick {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  color: transparent;
+  background: transparent;
+}
+.matching-board:not([data-mode="3d"]) button.matching-pick { background: transparent; }
+.matching-board[data-mode="3d"] .matching-pick {
+  inset: .25rem auto auto .25rem;
+  width: 30px;
+  min-height: 30px;
+  border: 1px solid var(--pair-color, #a1c3b8);
+  border-radius: .4rem;
+  color: var(--ink);
+  background: var(--pair-background, white);
+  font-size: 1rem;
+  line-height: 1;
+}
+.matching-game .matching-enlarge {
+  position: absolute;
+  top: .25rem;
+  right: .25rem;
+  width: 30px;
+  min-height: 30px;
+  padding: 0;
+  border-radius: .4rem;
+  background: white;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.matching-structure[data-active] {
+  outline: 2px solid var(--pair-color);
+  outline-offset: 2px;
+}
+.matching-name[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--pair-color);
+}
+.matching-result {
+  position: absolute;
+  bottom: .22rem;
+  left: .32rem;
+  padding: .12rem .34rem;
+  border-radius: .35rem;
+  background: white;
+  font-size: .74rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+.matching-result:empty { display: none; }
+.matching-structure[data-result="wrong"] .matching-result { color: #a54e2e; }
+.matching-game :is(.matching-pick,.matching-enlarge,.matching-name):focus-visible {
+  outline: 2px solid var(--teal-dark);
+  outline-offset: -2px;
+}
+.matching-game button[aria-pressed="true"] { background: var(--pair-background, var(--mint-deep)); }
+.matching-structure[data-result="wrong"] { border-color: var(--pair-color, #a54e2e); }
+.matching-structure[data-result="right"] { border-color: var(--pair-color, var(--teal-dark)); }
+.matching-structure[data-result="right"] .matching-pick:disabled { opacity: 1; }
+.matching-viewport { position: relative; display: grid; place-items: center; min-height: 0; }
+.matching-viewport iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.matching-viewport iframe[data-passive] { pointer-events: none; }
+.matching-board:not([data-mode="3d"]) .matching-structure[data-pair-color] {
+  isolation: isolate;
+  background-color: var(--pair-background);
+}
+.matching-board:not([data-mode="3d"]) .matching-structure[data-pair-color] iframe {
+  mix-blend-mode: multiply;
+}
+.matching-viewport [hidden] { display: none; }
+.matching-viewport p { margin: 0; padding: .3rem; text-align: center; font-size: .8rem; }
+.matching-pairs:not([hidden]) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.matching-actions p { flex: 1 1 16rem; margin: 0; font-weight: 650; }
+.matching-game .matching-primary { color: white; background: var(--ink); border-color: var(--ink); }
+.matching-game .matching-primary:hover:not(:disabled) { background: var(--teal-dark); }
+.matching-preview {
+  width: min(760px, calc(100% - 1.25rem)); max-width: none;
+  padding: .65rem; border: 1px solid #a1c3b8; border-radius: .8rem;
+  color: var(--ink); background: white;
+}
+.matching-preview::backdrop { background: #254c5080; }
+.matching-preview-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.matching-preview-head h2 { margin: 0; }
+.matching-preview .matching-viewport { height: min(56dvh, 400px); }
+@media (max-width: 540px) {
+  .matching-top { padding: .4rem .65rem; font-size: .82rem; }
+  .matching-game { padding-inline: .45rem; }
+  .matching-board { --connector-gap: 1.6rem; }
+  .matching-toolbar {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+    padding-inline: .45rem; font-size: .82rem;
+  }
+  .matching-game select { min-width: 0; max-width: 100%; }
+}

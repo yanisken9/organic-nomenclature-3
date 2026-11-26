@@ -22,11 +22,17 @@
   });
   const sources = new Map();
   const canonicalInputs = new Map();
+  function alcoholSource(source) { return source === "monoalcohols" || source === "other-alcohols"; }
+  function alcoholProfile(source) {
+    const profiles = global.NameleculeGameProfiles;
+    return profiles && typeof profiles.get === "function" ? profiles.get(source || "monoalcohols") : null;
+  }
   function catalogDescriptor(reference) {
     if (reference === undefined || reference === null) return CATALOGS.legacy;
     const value = typeof reference === "object" ? reference.revision : reference;
-    const descriptor = Object.values(CATALOGS).find(entry => entry.id === value || entry.revision === value);
-    assert(descriptor, "Unsupported alkane catalog revision");
+    const profiles = [alcoholProfile(), alcoholProfile("other-alcohols")].filter(Boolean);
+    const descriptor = Object.values(CATALOGS).concat(profiles.map(profile => profile.catalog)).find(entry => entry.id === value || entry.revision === value);
+    assert(descriptor, "Unsupported chemistry catalog revision");
     if (reference && typeof reference === "object") {
       ["id", "file", "count", "revision", "engineSHA256", "sha256"].forEach(field => {
         if (Object.prototype.hasOwnProperty.call(reference, field)) assert(reference[field] === descriptor[field], "Catalog descriptor mismatch");
@@ -49,22 +55,29 @@
     return error;
   }
   function checkSignal(signal) { if (signal && signal.aborted) throw cancelled(); }
-  function levelAPI() {
-    const api = global.NameleculeGameLevels;
-    assert(api && api.policyVersion === "alkanes-levels-v1" && typeof api.makeContext === "function" &&
+  function levelAPI(source) {
+    const shared = global.NameleculeGameLevels;
+    const api = alcoholSource(source) && shared && typeof shared.forSource === "function" ? shared.forSource(source) : shared;
+    assert(api && api.policyVersion === (alcoholSource(source) ? alcoholProfile(source).policyVersion : "alkanes-levels-v1") && typeof api.makeContext === "function" &&
       typeof api.validateContext === "function" && typeof api.createGenerationInput === "function", "Η πολιτική επιπέδων δεν είναι διαθέσιμη.");
     return api;
   }
+  function recipeSource(recipe) {
+    const id = catalogDescriptor(recipe.catalogRevision).id;
+    return alcoholSource(id) ? id : "enriched";
+  }
   function validateLevelRecipe(recipe) {
-    const levels = levelAPI();
+    const source = recipeSource(recipe), levels = levelAPI(source), alcohol = alcoholSource(source);
+    const descriptor = alcohol ? alcoholProfile(source).catalog : CATALOGS.enriched;
+    const setIds = alcohol ? alcoholProfile(source).setIds : ["alkanes-unbranched", "alkanes-branched"];
     const hasLevel = Object.prototype.hasOwnProperty.call(recipe, "level");
     const keys = hasLevel ? levelRecipeKeys.concat(["level"]) : levelRecipeKeys;
     assert(Object.keys(recipe).length === keys.length && keys.every(field => Object.prototype.hasOwnProperty.call(recipe, field)) &&
-      recipe.version === 2 && ["alkanes-unbranched", "alkanes-branched"].includes(recipe.setId) &&
+      recipe.version === 2 && setIds.includes(recipe.setId) &&
       recipe.difficulty === "basic" && recipe.roundCount === 3 && recipe.generatorVersion === "1.0.0" &&
-      recipe.catalogRevision === CATALOGS.enriched.revision && recipe.engineSHA256 === ENGINE &&
+      recipe.catalogRevision === descriptor.revision && recipe.engineSHA256 === ENGINE &&
       recipe.policyVersion === levels.policyVersion, "Unsupported level checkpoint recipe");
-    const unbranched = recipe.setId === "alkanes-unbranched";
+    const unbranched = recipe.setId === setIds[0];
     assert(JSON.stringify(recipe.allowedLevels) === JSON.stringify(unbranched ? [1] : [1, 2, 3]) &&
       JSON.stringify(recipe.requiredLevels) === JSON.stringify(unbranched ? [1] : [1, 2]) &&
       (!hasLevel || recipe.allowedLevels.includes(recipe.level)), "Unsupported checkpoint level requirements");
@@ -86,8 +99,8 @@
   function key(recipe, seed) {
     if (recipe.version === 2) {
       requireLevel(recipe);
-      const levels = levelAPI();
-      const context = levels.makeContext({ source: "enriched", level: recipe.level, seed });
+      const source = recipeSource(recipe), levels = levelAPI(source);
+      const context = levels.makeContext({ source, level: recipe.level, seed });
       assert(context.seed !== null, "A valid seed is required for this attempt");
       return JSON.stringify([recipe.version, recipe.setId, recipe.difficulty, recipe.roundCount, recipe.generatorVersion,
         recipe.catalogRevision, recipe.engineSHA256, recipe.policyVersion, recipe.allowedLevels, recipe.requiredLevels,
@@ -96,8 +109,10 @@
     return JSON.stringify([recipe.setId, recipe.difficulty, recipe.generatorVersion, recipe.catalogRevision, recipe.engineSHA256, seed]);
   }
   function roundRecipe(baseRecipe, value) {
-    const levels = levelAPI(), context = levels.validateContext(value);
+    const levels = levelAPI(value && value.source), context = levels.validateContext(value);
     validate(baseRecipe);
+    const source = recipeSource(baseRecipe);
+    assert(context.source === "legacy" ? !alcoholSource(source) : context.source === source, "The context chemistry source is incompatible with this checkpoint");
     if (context.source === "legacy") return {
       version: VERSION, setId: baseRecipe.setId, difficulty: "basic", roundCount: 3,
       generatorVersion: "1.0.0", catalogRevision: REVISION, engineSHA256: ENGINE
@@ -180,14 +195,14 @@
       global.NameleculeRepairGenerator.version === "1.0.0", "Η μηχανή του Συνεργείου δεν είναι διαθέσιμη.");
     const response = await global.fetch(sourceURL(descriptor),
       { cache: "no-cache", signal });
-    assert(response.ok, "Οι δομές των αλκανίων δεν φορτώθηκαν.");
+    assert(response.ok, "Οι μοριακές δομές δεν φορτώθηκαν.");
     const bytes = await response.arrayBuffer();
     checkSignal(signal);
     const actual = await sha256(bytes);
     assert(actual === descriptor.sha256, "Οι δομές του Συνεργείου άλλαξαν. Ανανέωσε το μάθημα.");
     const catalog = JSON.parse(new TextDecoder().decode(bytes));
     assert(catalog && catalog.schemaVersion === 1 && catalog.revision === descriptor.revision && catalog.engineSHA256 === descriptor.engineSHA256 &&
-      (descriptor.id === "legacy" ? catalog.catalogVersion === undefined : catalog.catalogVersion === 2) &&
+      (descriptor.id === "legacy" ? catalog.catalogVersion === undefined : alcoholSource(descriptor.id) ? catalog.catalogVersion === 1 && catalog.profile === descriptor.id : catalog.catalogVersion === 2) &&
       Array.isArray(catalog.molecules) && catalog.molecules.length === descriptor.count &&
       JSON.stringify(catalog.molecules.map(entry => entry && entry.id)) === JSON.stringify(descriptor.moleculeIds), "Η έκδοση των δομών δεν συμφωνεί με το μάθημα.");
     for (const molecule of catalog.molecules) {
@@ -199,7 +214,8 @@
     for (let index = 0; index < catalog.molecules.length; index += 3) {
       checkSignal(signal);
       const batch = await Promise.all(catalog.molecules.slice(index, index + 3).map(molecule =>
-        global.NameleculeChemistryClient.analyze(molecule, { signal, engineSHA256: descriptor.engineSHA256 })));
+        global.NameleculeChemistryClient.analyze(molecule, { signal, engineSHA256: descriptor.engineSHA256,
+          ...(alcoholSource(descriptor.id) ? { source: descriptor.id } : {}) })));
       analyses.push.apply(analyses, batch);
     }
     checkSignal(signal);
@@ -259,10 +275,12 @@
     cache.set(cacheKey, set);
   }
   function buildSet(recipe, seed, canonicalInput) {
-    const input = recipe.version === 2 ? levelAPI().createGenerationInput(canonicalInput, recipe.level) : canonicalInput;
+    const source = recipe.version === 2 ? recipeSource(recipe) : "legacy";
+    const input = recipe.version === 2 ? levelAPI(source).createGenerationInput(canonicalInput, recipe.level) : canonicalInput;
     const game = global.NameleculeRepairEngine.validateGameData(global.NameleculeRepairGenerator.createGame(input.catalog, input.analyses,
       { seed, difficulty: recipe.difficulty }));
-    const setId = recipe.version === 2 ? (recipe.level === 1 ? "alkanes-unbranched" : "alkanes-branched") : recipe.setId;
+    const setIds = alcoholSource(source) ? alcoholProfile(source).setIds : ["alkanes-unbranched", "alkanes-branched"];
+    const setId = recipe.version === 2 ? setIds[recipe.level === 1 ? 0 : 1] : recipe.setId;
     const set = game.sets.find(entry => entry.id === setId);
     assert(set && set.rounds.length === 3, "Repair set unavailable");
     return set;

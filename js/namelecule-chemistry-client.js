@@ -72,6 +72,15 @@
     return new Promise(function (resolve, reject) {
       var worker = null, sourceURL = null, settled = false;
       var signal = options.signal;
+      // Only the explicit alcohol source expands the chemistry accepted by a
+      // Worker. Snapshot it before asynchronous verification, like the MOL.
+      var source = options.source;
+      if (source !== undefined && source !== null &&
+          ['legacy', 'enriched', 'monoalcohols', 'other-alcohols'].indexOf(source) < 0) {
+        reject(failure('INVALID_PROFILE', 'Η πηγή της χημικής ανάλυσης δεν είναι έγκυρη.'));
+        return;
+      }
+      var monoalcohol = source === 'monoalcohols', otherAlcohol = source === 'other-alcohols';
       var timeoutMs = options.timeoutMs == null ? 12000 : options.timeoutMs;
       if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) {
         reject(failure('INVALID_TIMEOUT', 'Το χρονικό όριο ανάλυσης δεν είναι έγκυρο.'));
@@ -127,7 +136,10 @@
               finish(failure(details.code || 'ENGINE_FAILED', details.message || 'Η χημική ανάλυση απέτυχε.'));
             } else if (event.data.type === 'result') {
               var result = event.data.result;
-              if (!result || result.moleculeId !== input.id || result.engineSHA256 !== actualHash) {
+              if (!result || result.moleculeId !== input.id || result.engineSHA256 !== actualHash ||
+                  (monoalcohol || otherAlcohol) && (!result.classification || result.classification.seriesKey !== 'alcohol' ||
+                    result.classification.chemicalClass !== 'alcohols') ||
+                  otherAlcohol && (result.source !== source || !Array.isArray(result.hydroxyls) || !result.hydroxyls.length || !Array.isArray(result.multipleBonds))) {
                 finish(failure('INVALID_ENGINE_RESULT', 'Η απόκριση της χημικής μηχανής δεν αντιστοιχεί στην αίτηση.'));
               } else finish(null, result);
             }
@@ -140,7 +152,8 @@
             finish(failure('INVALID_ENGINE_RESULT', 'Η απόκριση της χημικής μηχανής δεν μπορεί να διαβαστεί.'));
           };
           worker.postMessage({ type: 'analyze', requestId: requestId,
-            molecule: input, engineSHA256: actualHash, engineURL: sourceURL });
+            molecule: input, engineSHA256: actualHash, engineURL: sourceURL,
+            ...(monoalcohol || otherAlcohol ? { source: source } : {}) });
         } catch (error) { finish(error); }
       }).catch(function (error) { finish(error); });
     });

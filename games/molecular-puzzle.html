@@ -6,14 +6,47 @@
   <meta name="theme-color" content="#254c50">
   <title>Μοριακό παζλ · Namelecule</title>
   <link rel="stylesheet" href="../css/namelecule-name-builder.css?v=adaptive-dialog-20261118-r3">
-  <link rel="stylesheet" href="../css/namelecule-molecular-puzzle.css?v=adaptive-dialog-20261118-r3">
+  <link rel="stylesheet" href="../css/namelecule-molecular-puzzle.css?v=1093260f69c2a8aa4813a60454d77a1ffa4fd6bbd9c207193a011e66ac0a07c8">
   <link rel="stylesheet" href="../css/namelecule-game-levels.css?v=game-viewport-20261116-r1">
-  <link rel="stylesheet" href="../css/namelecule-game-viewport.css?v=adaptive-dialog-20261118-r3">
-  <script src="../js/namelecule-game-viewport.js?v=adaptive-dialog-20261118-r3" defer></script>
-  <script src="../js/namelecule-game-levels.js?v=game-viewport-20261116-r1" defer></script>
-  <script src="../js/namelecule-chemistry-client.js?v=puzzle-prototype-20261112-r1" defer></script>
-  <script src="../js/namelecule-molecular-puzzle-engine.js?v=puzzle-prototype-20261112-r1" defer></script>
-  <script src="../js/namelecule-molecular-puzzle.js?v=adaptive-dialog-20261118-r3" defer></script>
+  <link rel="stylesheet" href="../css/namelecule-game-viewport.css?v=92381d1f6a429cbd4f116ae2fcaea092a74790ab4abceeb7f68be4e18b49aba2">
+  <style>
+#assembly-board {
+  --puzzle-group-width: 64px;
+  --puzzle-group-height: 44px;
+  --puzzle-group-radius: 13px;
+}
+
+#assembly-board .puzzle-node {
+  width: var(--puzzle-group-width);
+  height: var(--puzzle-group-height);
+  border-radius: var(--puzzle-group-radius);
+}
+
+.puzzle-node.is-magnetized {
+  outline: 2px solid #467c68;
+  outline-offset: 1px;
+}
+
+.puzzle-bond-visible.is-obscured-free {
+  stroke-dasharray: 5 4;
+}
+
+.puzzle-drag-ghost[hidden] {
+  display: none;
+}
+
+@media (max-width: 650px) {
+  #assembly-board {
+    --puzzle-group-width: 50px;
+  }
+}
+  </style>
+  <script src="../js/namelecule-game-viewport.js?v=910c88124f0e9bd69aa5ddbd3b062867705dfbbeff6bdc53e378d76b2531b53a" defer></script>
+  <script src="../js/namelecule-game-profiles.js?v=95e21b0265fd23a537a393a674fab85c4f10914eeecd81e47c89226fe5cdff9b" defer></script>
+  <script src="../js/namelecule-game-levels.js?v=e1e51882ecebabc880d4652baa9ba01fdf53541ff291333d3db28dd7ea034ff5" defer></script>
+  <script src="../js/namelecule-chemistry-client.js?v=ff8acae6b97de2ed8babe2cc9f0908d37b56af387f7ddc6d2abb92ea450c8501" defer></script>
+  <script src="../js/namelecule-molecular-puzzle-engine.js?v=0973bc799eec396f04e7083e6c8a2eadb0fd643242d2f88f2bff8604c239b13b" defer></script>
+  <script src="../js/namelecule-molecular-puzzle.js?v=1ea4f13b4e7e12991d91619dfc9d8758c7dc12463e62dcaf496290903ca0e1ce" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#assembly-title">Πήγαινε στη σύνθεση της δομής</a>
@@ -54,6 +87,12 @@
             <button type="button" class="puzzle-piece" data-hydrogens="2" aria-label="Προσθήκη CH₂" disabled>CH<sub>2</sub></button>
             <button type="button" class="puzzle-piece" data-hydrogens="1" aria-label="Προσθήκη CH" disabled>CH</button>
             <button type="button" class="puzzle-piece" data-hydrogens="0" aria-label="Προσθήκη C" disabled>C</button>
+            <button id="piece-oh" type="button" class="puzzle-piece" data-element="O" data-hydrogens="1" aria-label="Προσθήκη OH" hidden disabled>OH</button>
+          </div>
+          <div id="free-bond-bank" role="group" aria-label="Δεσμοί για προσθήκη στη δομή">
+            <button type="button" data-free-tool="1" aria-label="Απλός δεσμός" disabled><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><path d="M4 12H28"/></svg></button>
+            <button type="button" data-free-tool="2" aria-label="Διπλός δεσμός" disabled><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><path d="M4 9H28"/><path d="M4 15H28"/></svg></button>
+            <button type="button" data-free-tool="3" aria-label="Τριπλός δεσμός" disabled><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><path d="M4 6H28"/><path d="M4 12H28"/><path d="M4 18H28"/></svg></button>
           </div>
         </section>
         <div id="board-frame" class="puzzle-board-frame">
@@ -61,21 +100,11 @@
             <button id="undo-action" class="small-button" type="button" aria-label="Αναίρεση τελευταίας αλλαγής" title="Αναίρεση τελευταίας αλλαγής" disabled><span aria-hidden="true">↶</span><span class="undo-action-label">Αναίρεση</span></button>
             <button id="pan-tool" class="small-button" type="button" aria-label="Μετακίνηση όλης της κατασκευής" aria-pressed="false" title="Χεράκι: σύρε όλη την κατασκευή ή χρησιμοποίησε τα βέλη μέσα στο σχέδιο" disabled><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v8c0 5-3 8-7 8-3 0-5-2-6-4l-3-5c-1-2 1-3 2-2l3 3"/></svg><span class="pan-tool-label">Μετακίνηση μορίου</span></button>
             <button id="remove-selection" class="small-button" type="button" aria-label="Αφαίρεση επιλεγμένης ομάδας ή δεσμού" title="Αφαίρεση επιλεγμένης ομάδας ή δεσμού" disabled><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg><span class="remove-selection-label">Αφαίρεση</span></button>
-            <button id="cancel-pending-bond" class="small-button puzzle-cancel-pending" type="button" aria-label="Ακύρωση δεσμού" title="Ακύρωση δεσμού" hidden><span aria-hidden="true">×</span><span class="cancel-pending-label"> Ακύρωση δεσμού</span></button>
+            <button id="rotate-bond" class="small-button" type="button" aria-label="Περιστροφή επιλεγμένου δεσμού" disabled><span aria-hidden="true">⟳</span></button>
           </div>
         <div id="assembly-board" class="puzzle-board" tabindex="0" role="region" aria-label="Πλαίσιο σύνθεσης μοριακής δομής" aria-describedby="interaction-status">
           <svg id="board-svg" class="puzzle-bonds" viewBox="0 0 720 360" preserveAspectRatio="none" role="group" aria-label="Δεσμοί της δομής"></svg>
           <div id="board-nodes" class="puzzle-nodes"></div>
-          <button id="pending-bond-end" class="puzzle-free-end" data-pending-end type="button" hidden aria-label="Ελεύθερο άκρο δεσμού"></button>
-          <div id="bond-picker" class="puzzle-bond-picker" role="group" aria-labelledby="bond-picker-label" hidden>
-            <strong id="bond-picker-label">Διάλεξε δεσμό</strong>
-            <div class="puzzle-order-options">
-              <button type="button" data-bond-order="1" aria-label="Απλός δεσμός">— <span>Απλός</span></button>
-              <button type="button" data-bond-order="2" aria-label="Διπλός δεσμός">═ <span>Διπλός</span></button>
-              <button type="button" data-bond-order="3" aria-label="Τριπλός δεσμός">≡ <span>Τριπλός</span></button>
-              <button id="close-bond-picker" type="button" aria-label="Κλείσιμο επιλογής δεσμού">×</button>
-            </div>
-          </div>
           <p id="empty-board" class="puzzle-empty-board">Φέρε εδώ τα κομμάτια του μορίου</p>
         </div>
         </div>
@@ -86,9 +115,9 @@
           <summary>Χειρισμός της δομής</summary>
           <div class="helper-methods">
             <span class="helper-method"><strong>Προσθήκη:</strong> Κάνε κλικ σε ένα από τα διαθέσιμα κομμάτια ή πάτησε <kbd>Enter</kbd>/<kbd>Διάστημα</kbd> για να προσθέσεις μια ασύνδετη ομάδα στο πλαίσιο. Μπορείς επίσης να τη σύρεις στη θέση που θέλεις.</span>
-            <span class="helper-method" id="construction-instructions"><strong>Δεσμός:</strong> Κάνε κλικ σε μια ομάδα του σχεδίου ή πάτησε <kbd>Enter</kbd>/<kbd>Διάστημα</kbd> και διάλεξε απλό, διπλό ή τριπλό δεσμό μεταξύ ατόμων C. Σύρε μια συμβατή ομάδα κοντά στο ελεύθερο άκρο και άφησέ τη όταν φωτιστεί πράσινο για να κουμπώσει εκεί. Με πληκτρολόγιο, μετακίνησε μια ήδη τοποθετημένη ομάδα κοντά στο ελεύθερο άκρο με τα πλήκτρα με τα βέλη και πάτησε <kbd>Enter</kbd> για να επιβεβαιώσεις τη σύνδεση. Σύρε το ελεύθερο άκρο ή χρησιμοποίησε τα πλήκτρα με τα βέλη για οριζόντια ή κατακόρυφη κατεύθυνση, όπου υπάρχει ελεύθερος χώρος.</span>
-            <span class="helper-method"><strong>Μετακίνηση:</strong> Σύρε μια ομάδα στη θέση της ή επίλεξέ τη και χρησιμοποίησε τα πλήκτρα με τα βέλη. Αν είναι ήδη συνδεδεμένη, μετακινείται μόνο σε θέσεις που κρατούν όλους τους δεσμούς της οριζόντιους ή κατακόρυφους, με σταθερές τις γειτονικές ομάδες. Για όλη την κατασκευή μαζί, ενεργοποίησε το χεράκι και σύρε μέσα στο σχέδιο ή χρησιμοποίησε τα πλήκτρα με τα βέλη. Πάτησε ξανά το χεράκι για να επιστρέψεις στα κομμάτια.</span>
-            <span class="helper-method"><strong>Αφαίρεση:</strong> Σύρε μια ομάδα έξω από το πλαίσιο ή επίλεξε ομάδα ή δεσμό και πάτησε «Αφαίρεση» ή <kbd>Delete</kbd>. Η αφαίρεση μιας ομάδας αφαιρεί και τους δεσμούς της.</span>
+            <span class="helper-method"><strong>Δεσμός:</strong> Σύρε μία, δύο ή τρεις γραμμές από την εργαλειοθήκη ή πάτησέ τες για προσθήκη στο πλαίσιο. Μετακίνησε τον δεσμό ή σύρε ένα άκρο κοντά σε μια ομάδα για να συνδεθεί. Με πληκτρολόγιο, τα βέλη μετακινούν τον επιλεγμένο δεσμό ή άκρο, το <kbd>R</kbd> περιστρέφει και τα <kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd> αλλάζουν την πολλαπλότητα. Πάτησε «Έλεγχος» όταν ολοκληρώσεις.</span>
+            <span class="helper-method"><strong>Μετακίνηση:</strong> Σύρε μια ομάδα στη θέση της ή επίλεξέ τη και χρησιμοποίησε τα πλήκτρα με τα βέλη. Οι προσαρτημένοι δεσμοί ακολουθούν την ομάδα. Για όλη την κατασκευή μαζί, ενεργοποίησε το χεράκι και σύρε μέσα στο σχέδιο ή χρησιμοποίησε τα πλήκτρα με τα βέλη. Πάτησε ξανά το χεράκι για να επιστρέψεις στα κομμάτια.</span>
+            <span class="helper-method"><strong>Αφαίρεση:</strong> Σύρε μια ομάδα έξω από το πλαίσιο ή επίλεξε ομάδα ή δεσμό και πάτησε «Αφαίρεση» ή <kbd>Delete</kbd>. Αν αφαιρέσεις μια ομάδα, τα άκρα των δεσμών που συνδέονταν με αυτήν μένουν ελεύθερα.</span>
             <span class="helper-method"><strong>Αναίρεση:</strong> Πάτησε «Αναίρεση» για να επιστρέψεις στην προηγούμενη κατασκευή.</span>
           </div>
         </details>

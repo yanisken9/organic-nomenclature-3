@@ -12,19 +12,30 @@
     for (let index = 0; index < value.length; index++) result = Math.imul(result ^ value.charCodeAt(index), 16777619);
     return (result >>> 0).toString(36);
   }
+  function levelPolicy(source) {
+    const levels = global.NameleculeGameLevels;
+    assert(levels, "Detective level policy unavailable");
+    if (["monoalcohols", "other-alcohols"].includes(source)) {
+      assert(typeof levels.forSource === "function", "Detective alcohol policy unavailable");
+      return levels.forSource(source);
+    }
+    return levels;
+  }
   function levelContext(recipe, seed) {
-    const levels = global.NameleculeGameLevels, provider = global.NameleculeGeneratedRepairCheckpoint;
-    assert(levels && provider && provider.adapter, "Detective level policy unavailable");
+    const provider = global.NameleculeGeneratedRepairCheckpoint;
+    assert(provider && provider.adapter, "Detective level policy unavailable");
     provider.adapter.validate(recipe);
     assert(recipe.version === 2 && recipe.allowedLevels.includes(recipe.level), "A selected Detective level is required");
-    return levels.makeContext({ source: "enriched", level: recipe.level, seed });
+    const descriptor = provider.catalogDescriptor(recipe.catalogRevision);
+    const source = ["monoalcohols", "other-alcohols"].includes(descriptor.id) ? descriptor.id : "enriched";
+    return levelPolicy(source).makeContext({ source, level: recipe.level, seed });
   }
   function checkLevelInput(recipe, input) {
     const descriptor = global.NameleculeGeneratedRepairCheckpoint.catalogDescriptor(recipe.catalogRevision);
-    assert(input.catalog.catalogVersion === 2 && Array.isArray(input.catalog.molecules) && Array.isArray(input.analyses) &&
+    assert(input.catalog.catalogVersion === (["monoalcohols", "other-alcohols"].includes(descriptor.id) ? 1 : 2) && Array.isArray(input.catalog.molecules) && Array.isArray(input.analyses) &&
       JSON.stringify(input.catalog.molecules.map(molecule => molecule && molecule.id)) === JSON.stringify(descriptor.moleculeIds) &&
       JSON.stringify(input.analyses.map(analysis => analysis && analysis.moleculeId)) === JSON.stringify(descriptor.moleculeIds) &&
-      input.analyses.every(analysis => analysis.engineSHA256 === descriptor.engineSHA256), "Detective full14 source identity mismatch");
+      input.analyses.every(analysis => analysis.engineSHA256 === descriptor.engineSHA256), "Detective complete source identity mismatch");
   }
   function shuffle(values, seed) {
     let state = 2166136261;
@@ -44,14 +55,15 @@
     assert(input.catalog.revision === recipe.catalogRevision && input.catalog.engineSHA256 === recipe.engineSHA256,
       "Detective catalog does not match the required recipe");
     const context = recipe.version === 2 ? levelContext(recipe, seed) : null;
+    const levels = context && levelPolicy(context.source);
     if (context) checkLevelInput(recipe, input);
     const cache = practice ? optional : required;
-    const key = context ? JSON.stringify([recipe, global.NameleculeGameLevels.contextKey(context), input.catalog.revision, input.catalog.engineSHA256]) :
+    const key = context ? JSON.stringify([recipe, levels.contextKey(context), input.catalog.revision, input.catalog.engineSHA256]) :
       JSON.stringify([recipe.setId, recipe.catalogRevision, recipe.engineSHA256, seed]);
     if (cache.has(key)) return cache.get(key);
     const branched = recipe.setId === "alkanes-branched";
     const eligible = input.analyses.filter(a => recipe.version === 2
-      ? global.NameleculeGameLevels.poolFor(recipe.level).includes(a.moleculeId)
+      ? levels.poolFor(recipe.level).includes(a.moleculeId)
       : (a.branches.length > 0) === branched);
     const chosen = shuffle(eligible, JSON.stringify(["detective-v1", recipe.setId, recipe.catalogRevision, seed])).slice(0, 3);
     assert(chosen.length === 3 && new Set(chosen.map(a => a.moleculeId)).size === 3, "Three distinct Detective molecules unavailable");
@@ -59,7 +71,7 @@
     const rounds = chosen.map((analysis, index) => {
       const molecule = input.catalog.molecules.find(m => m.id === analysis.moleculeId);
       assert(molecule, "Missing Detective molecule");
-      const snapshot = engine().canonicalSnapshot(molecule, analysis);
+      const snapshot = engine().canonicalSnapshot(molecule, analysis, context && context.source);
       const available = engine().missions(snapshot).filter(m => recipe.version !== 2 || recipe.level === 1 || m.family !== "single-bonds");
       const missions = shuffle(available, JSON.stringify([recipe.version === 2 ? "mission-levels-v1" : "mission-v1", seed, index, analysis.moleculeId]));
       const minimum = Math.min(...missions.map(m => used.get(m.family) || 0));
@@ -125,9 +137,10 @@
     const random = new Uint32Array(4); global.crypto.getRandomValues(random);
     const session = Array.from(random, n => n.toString(36).padStart(7, "0")).join("");
     const wireContext = recipe.version === 2 ? levelContext(recipe, state.seed) : null;
+    const levels = wireContext && levelPolicy(wireContext.source);
     // Compact transport ID only; the complete separate context remains the
     // authority for every echoed response, so hash collisions grant no access.
-    const attemptId = "detective-" + recipe.setId + "-" + state.seed + (wireContext ? "-" + contextToken(global.NameleculeGameLevels.contextKey(wireContext)) : "");
+    const attemptId = "detective-" + recipe.setId + "-" + state.seed + (wireContext ? "-" + contextToken(levels.contextKey(wireContext)) : "");
     const ready = value => { if (!destroyed && typeof options.onSuccessActionsReady === "function") options.onSuccessActionsReady(value === true); };
     const progress = value => { if (!destroyed && typeof options.onProgress === "function") options.onProgress(value); };
     function publish() {
@@ -179,7 +192,7 @@
       [start, end].forEach(marker => { marker.setAttribute("aria-hidden", "true"); });
       stage.append(frame, start, end); host.replaceChildren(heading, stage); host.setAttribute("aria-busy", "true");
       active = { requestId: ++requestId, index, entry, stage, start, end, loaded: false, sent: false, stateRevision: -1 };
-      frame.src = new URL("games/molecular-detective.html?lessonSession=" + session + "&embedded=1&v=adaptive-dialog-20261118-r3" + (viewport ? "&viewport=1" : "") + "", global.document.baseURI).href;
+      frame.src = new URL("games/molecular-detective.html?lessonSession=" + session + "&embedded=1&v=optional-narrow-20261118-r2" + (viewport ? "&viewport=1" : "") + "", global.document.baseURI).href;
       if (viewport) viewportFrame = global.NameleculeGameViewport.fitFrame(frame, { stage, channel: CHANNEL, session,
         identity: () => active && ({ requestId: active.requestId, attemptId,
           moleculeId: active.entry.snapshot.moleculeId, missionId: active.entry.mission.id,
@@ -201,7 +214,7 @@
         return;
       }
       if (data.requestId !== context.requestId || data.attemptId !== attemptId || data.moleculeId !== context.entry.snapshot.moleculeId || data.missionId !== context.entry.mission.id) return;
-      if (wireContext) { try { if (global.NameleculeGameLevels.contextKey(data.context) !== global.NameleculeGameLevels.contextKey(wireContext)) return; } catch (_) { return; } }
+      if (wireContext) { try { if (levels.contextKey(data.context) !== levels.contextKey(wireContext)) return; } catch (_) { return; } }
       if (data.type === "layout-demand") { if (viewportFrame) viewportFrame.setDemand(data); return; }
       if (data.type === "error") { fail("Η αποστολή δεν μπόρεσε να επαληθευτεί. Η προσπάθεια διατηρήθηκε. Δοκίμασε ξανά."); return; }
       if (data.type === "exit") { if (typeof options.onClose === "function") options.onClose(); return; }

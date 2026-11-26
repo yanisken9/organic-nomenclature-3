@@ -12,6 +12,28 @@
     'butadiene_1_2', 'butadiene_1_3', 'ethanol', 'butanol_2',
     'propanal', 'propanone', 'pentanone_3', 'methanoicacid'
   ]);
+  // An explicit lesson source extends canonical construction without changing
+  // the standalone pool, its categories or its existing assignments.
+  var monoalcoholIds = Object.freeze([
+    'ethanol', 'propanol_1', 'butanol_1', 'butanol_2', 'methyl_4_pentanol_2',
+    'methyl_2_propanol_1', 'dimethyl_2_2_pentanol_3',
+    'isopropyl_4_dimethyl_3_5_heptanol_2', 'ethyl_2_butanol_1'
+  ]);
+  var otherAlcoholSignatures = Object.freeze({
+    propanediol_1_2: 'C(1C()1C(1O())1O())',
+    propanetriol: 'C(1C(1C(1O())1O())1O())',
+    methyl_2_propanediol_1_2: 'C(1C()1C()1C(1O())1O())',
+    butene_3_ol_2: 'C(1C()1C(2C())1O())',
+    penten_4_ol_2: 'C(1C()1C(1C(2C()))1O())',
+    penten_2_ol_1: 'C(1C()1C(2C(1C(1O()))))',
+    methyl_3_buten_3_ol_2: 'C(1C()1C(1C()1O())2C())',
+    methyl_3_pentyn_4_ol_2: 'C(1C()1C(1C()1C(3C()))1O())',
+    methyl_4_penten_4_yn_2_ol_1: 'C(1C()1C(3C(1C(1O())))2C())',
+    ethyl_3_methyl_4_hexen_3_yn_5_ol_2: 'C(1C()1C(1C(1C())2C(1C()1C(3C())))1O())'
+  });
+  var otherAlcoholIds = Object.freeze(Object.keys(otherAlcoholSignatures));
+  var componentModes = ['compNumber1', 'compSecondSub1', 'compNumber2', 'compSecondSub2',
+    'compBondPos', 'compCarbonsCount', 'compBondType', 'compEndNumber', 'compBondType2', 'compSuffix'];
   var profiles = {
     methane: profile('C', [], 1),
     ethane: profile('CC', [[1, 2, 1]], 2),
@@ -35,7 +57,14 @@
     butadiene_1_2: profile('CCCC', [[1, 2, 2], [2, 3, 2], [3, 4, 1]], 4, 0, 2),
     butadiene_1_3: profile('CCCC', [[1, 2, 2], [2, 3, 1], [3, 4, 2]], 4, 0, 2),
     ethanol: profile('CCO', [[1, 2, 1], [2, 3, 1]], 2, 0, 1, 'hydroxyl'),
+    propanol_1: profile('CCCO', [[1, 2, 1], [2, 3, 1], [3, 4, 1]], 3, 0, 1, 'hydroxyl'),
+    butanol_1: profile('CCCCO', [[1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 1]], 4, 0, 1, 'hydroxyl'),
     butanol_2: profile('CCCCO', [[1, 2, 1], [2, 3, 1], [3, 4, 1], [2, 5, 1]], 4, 0, 1, 'hydroxyl'),
+    methyl_4_pentanol_2: profile('CCCCCCO', [[1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 1], [4, 6, 1], [2, 7, 1]], 5, 1, 1, 'hydroxyl'),
+    methyl_2_propanol_1: profile('CCCCO', [[1, 2, 1], [2, 3, 1], [2, 4, 1], [1, 5, 1]], 3, 1, 1, 'hydroxyl'),
+    dimethyl_2_2_pentanol_3: profile('CCCCCCCO', [[1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 1], [2, 6, 1], [2, 7, 1], [3, 8, 1]], 5, 2, 1, 'hydroxyl'),
+    isopropyl_4_dimethyl_3_5_heptanol_2: profile('CCCCCCCCCCCCO', [[1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 1], [5, 6, 1], [6, 7, 1], [3, 8, 1], [5, 9, 1], [4, 10, 1], [10, 11, 1], [10, 12, 1], [2, 13, 1]], 7, { methyl: 2, isopropyl: 1 }, 1, 'hydroxyl'),
+    ethyl_2_butanol_1: profile('CCCCCCO', [[1, 2, 1], [2, 3, 1], [3, 4, 1], [2, 5, 1], [5, 6, 1], [1, 7, 1]], 4, { ethyl: 1 }, 1, 'hydroxyl'),
     propanal: profile('CCCO', [[1, 2, 1], [2, 3, 1], [1, 4, 2]], 3, 0, 1, 'aldehyde'),
     propanone: profile('CCCO', [[1, 2, 1], [2, 3, 1], [2, 4, 2]], 3, 0, 1, 'carbonyl'),
     pentanone_3: profile('CCCCCO', [[1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 1], [3, 6, 2]], 5, 0, 1, 'carbonyl'),
@@ -87,8 +116,9 @@
   }
 
   function inspect(snapshot) {
-    if (!snapshot || typeof snapshot !== 'object' || !Object.prototype.hasOwnProperty.call(profiles, snapshot.moleculeId)) {
-      throw error('unsupported-molecule', 'Το μόριο δεν ανήκει στο διαθέσιμο σύνολο των 27 μορίων.');
+    if (!snapshot || typeof snapshot !== 'object' || (!Object.prototype.hasOwnProperty.call(profiles, snapshot.moleculeId) &&
+        !Object.prototype.hasOwnProperty.call(otherAlcoholSignatures, snapshot.moleculeId))) {
+      throw error('unsupported-molecule', 'Το μόριο δεν ανήκει σε ένα διαθέσιμο επαληθευμένο σύνολο.');
     }
     if (typeof snapshot.correctName !== 'string' || !snapshot.correctName.trim() || snapshot.correctName.length > 300 ||
         !Array.isArray(snapshot.pieces) || !snapshot.pieces.length || snapshot.pieces.length > 30 ||
@@ -144,7 +174,7 @@
       adj.get(id).forEach(function (next) { if (!seen.has(next.id)) pending.push(next.id); });
     }
     if (seen.size !== snapshot.atoms.length) throw error('disconnected', 'Ο μοριακός γράφος δεν είναι ενιαίος.');
-    var chosen = profiles[snapshot.moleculeId];
+    var chosen = profiles[snapshot.moleculeId] || otherAlcoholProfile(snapshot, { byId: byId, adj: adj });
     if (signature(snapshot.atoms, snapshot.bonds) !== chosen.signature) {
       throw error('molecule-identity', 'Ο γράφος δεν αντιστοιχεί στο επιλεγμένο μόριο.');
     }
@@ -170,15 +200,18 @@
   // the analysis of those exact bytes by its pinned core54 Worker. This pure
   // adapter preserves the full MOL indexes; heavy-only indexes are different
   // for, among others, propane and butane, whose first atom is H.
-  function canonicalSnapshot(molecule, analysis) {
-    if (!molecule || starterIds.slice(0, 14).indexOf(molecule.id) < 0 ||
+  function canonicalSnapshot(molecule, analysis, sourceOrContext) {
+    var source = typeof sourceOrContext === 'object' && sourceOrContext ? sourceOrContext.source : sourceOrContext;
+    var otherAlcohol = source === 'other-alcohols', alcohol = source === 'monoalcohols' || otherAlcohol;
+    if ((source != null && ['legacy', 'enriched', 'monoalcohols', 'other-alcohols'].indexOf(source) < 0) ||
+        !molecule || (otherAlcohol ? otherAlcoholIds : alcohol ? monoalcoholIds : starterIds.slice(0, 14)).indexOf(molecule.id) < 0 ||
         typeof molecule.mol !== 'string' || molecule.mol.length > 100000 ||
         !/^[a-f0-9]{64}$/.test(molecule.sourceSHA256 || '') || !analysis ||
-        analysis.moleculeId !== molecule.id ||
+        analysis.moleculeId !== molecule.id || (otherAlcohol && analysis.source !== source) ||
         analysis.engineSHA256 !== '3f9382b45535ab101546fc70fe6c7264efcfe5ff4b6ea15deb9c4e80a38a5306' ||
         typeof analysis.name !== 'string' || !Array.isArray(analysis.parts) || analysis.parts.length !== 12 ||
-        !analysis.classification || analysis.classification.chemicalClass !== 'hydrocarbons' ||
-        analysis.classification.seriesKey !== 'alkanes') {
+        !analysis.classification || analysis.classification.chemicalClass !== (alcohol ? 'alcohols' : 'hydrocarbons') ||
+        analysis.classification.seriesKey !== (alcohol ? 'alcohol' : 'alkanes')) {
       throw error('canonical-input', 'Η επαληθευμένη πηγή και η ανάλυση του μαθήματος δεν συμφωνούν.');
     }
     var lines = molecule.mol.split(/\r?\n/), counts = lines[3] || '';
@@ -194,14 +227,13 @@
     var bonds = lines.slice(4 + atomCount, 4 + atomCount + bondCount).map(function (line, i) {
       return { id: i + 1, a: Number(line.slice(0, 3)), b: Number(line.slice(3, 6)), order: Number(line.slice(6, 9)) };
     });
-    var modes = ['compNumber1', 'compSecondSub1', 'compNumber2', 'compSecondSub2',
-      'compBondPos', 'compCarbonsCount', 'compBondType', 'compEndNumber', 'compBondType2', 'compSuffix'];
-    var pieces = [];
-    analysis.parts.forEach(function (part, slot) {
+    var modes = componentModes, pieces = [];
+    var parts = otherAlcohol ? displayProfiles().displayParts(analysis) : analysis.parts;
+    parts.forEach(function (part, slot) {
       if (part == null || part === '') return;
-      // The fourteen approved alkanes use the native, unsplit school boxes and
-      // have no word separator or Greek euphony boundary to transform.
-      if (typeof part !== 'string' || [0, 1, 2, 3, 5, 6, 9].indexOf(slot) < 0 || !part.trim()) {
+      // Preserve the original source boxes; the other-alcohol profile also
+      // applies native connecting vowels and retains distinct bond locants.
+      if (typeof part !== 'string' || (otherAlcohol ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] : alcohol ? [0, 1, 2, 3, 4, 5, 6, 9] : [0, 1, 2, 3, 5, 6, 9]).indexOf(slot) < 0 || !part.trim()) {
         throw error('canonical-pieces', 'Τα συνθετικά είναι εκτός του επαληθευμένου συνόλου του μαθήματος.');
       }
       pieces.push({ id: 'comp' + slot, text: part.normalize('NFC'), separatorBefore: '', mode: modes[slot] });
@@ -219,15 +251,42 @@
           return actual[field] !== expected[field];
         })) throw error('canonical-mismatch', 'Η προβολή δεν συμφωνεί με την επαληθευμένη αποστολή.');
     inspect(expected);
-    inspect(actual);
-    [['pieces', ['id', 'text', 'separatorBefore', 'mode']], ['atoms', ['id', 'element']],
+    if (!Array.isArray(actual.pieces) || !Array.isArray(actual.atoms) || !Array.isArray(actual.bonds)) {
+      throw error('canonical-mismatch', 'Τα δεδομένα της προβολής είναι ελλιπή.');
+    }
+    var pieces = actual.pieces.map(function (piece) {
+      if (!piece || typeof piece.id !== 'string' || typeof piece.text !== 'string' ||
+          typeof piece.separatorBefore !== 'string' || typeof piece.mode !== 'string') {
+        throw error('canonical-mismatch', 'Τα συνθετικά της προβολής δεν είναι έγκυρα.');
+      }
+      return { id: piece.id, text: piece.text.normalize('NFC'), separatorBefore: piece.separatorBefore, mode: piece.mode };
+    });
+    // The v57 viewer can render a fused alcohol suffix as two adjacent boxes:
+    // comp9loc/compSuffixLocants for the locant and comp9/compSuffix for the
+    // suffix. Accept only that precise, lossless rendering of canonical comp9.
+    var expectedSuffix = expected.pieces.find(function (piece) { return piece.id === 'comp9'; });
+    if (expectedSuffix && pieces.some(function (piece) { return piece.id === 'comp9loc'; })) {
+      var splitAt = pieces.findIndex(function (piece) { return piece.id === 'comp9loc'; });
+      var locant = pieces[splitAt], suffix = pieces[splitAt + 1];
+      if (locant.mode !== 'compSuffixLocants' || locant.separatorBefore !== '' || !suffix ||
+          suffix.id !== 'comp9' || suffix.mode !== 'compSuffix' || suffix.separatorBefore !== '' ||
+          !/^-[1-9]\d*(?:,[1-9]\d*)*-$/.test(locant.text) || !/^(?:όλη|διόλη|τριόλη)$/.test(suffix.text) ||
+          locant.text + suffix.text !== expectedSuffix.text) {
+        throw error('canonical-mismatch', 'Η διαίρεση της κατάληξης δεν αντιστοιχεί στο επαληθευμένο όνομα.');
+      }
+      pieces.splice(splitAt, 2, { id: 'comp9', text: locant.text + suffix.text,
+        separatorBefore: '', mode: 'compSuffix' });
+    }
+    [['pieces', ['id', 'text', 'separatorBefore', 'mode'], pieces], ['atoms', ['id', 'element'], actual.atoms],
       ['bonds', ['id', 'a', 'b', 'order']]].forEach(function (entry) {
-      var field = entry[0], keys = entry[1];
-      if (actual[field].length !== expected[field].length || expected[field].some(function (item, i) {
-        return keys.some(function (key) { return actual[field][i][key] !== item[key]; });
+      var field = entry[0], keys = entry[1], observed = entry[2] || actual[field];
+      if (!Array.isArray(observed) || observed.length !== expected[field].length || expected[field].some(function (item, i) {
+        return !observed[i] || keys.some(function (key) { return observed[i][key] !== item[key]; }) ||
+          field === 'atoms' && (observed[i].charge != null && observed[i].charge !== 0 ||
+            observed[i].isotope != null && observed[i].isotope !== 0);
       })) throw error('canonical-mismatch', 'Τα συνθετικά ή οι δείκτες της προβολής δεν συμφωνούν με την αποστολή.');
     });
-    return actual;
+    return expected;
   }
 
   function uniqueSets(sets) {
@@ -244,19 +303,19 @@
     var parentIds = new Set(parent), seen = new Set(), components = [];
     snapshot.atoms.forEach(function (atom) {
       if (atom.element !== 'C' || parentIds.has(atom.id) || seen.has(atom.id)) return;
-      var pending = [atom.id], ids = [], attachments = [];
+      var pending = [atom.id], ids = [], attachments = [], root = null;
       while (pending.length) {
         var id = pending.pop();
         if (seen.has(id)) continue;
         seen.add(id); ids.push(id);
         graph.adj.get(id).forEach(function (next) {
           if (graph.byId.get(next.id).element !== 'C') return;
-          if (parentIds.has(next.id)) attachments.push(parent.indexOf(next.id) + 1);
+          if (parentIds.has(next.id)) { attachments.push(parent.indexOf(next.id) + 1); root = id; }
           else if (!seen.has(next.id)) pending.push(next.id);
         });
       }
       if (attachments.length !== 1) throw error('branch-attachment', 'Η διακλάδωση δεν έχει μία σύνδεση με την κύρια αλυσίδα.');
-      components.push({ ids: sorted(ids), locant: attachments[0] });
+      components.push({ ids: sorted(ids), locant: attachments[0], root: root });
     });
     return components;
   }
@@ -268,12 +327,31 @@
     return left.length - right.length;
   }
 
+  function branchFamily(component, graph) {
+    if (component.ids.length === 1) return 'methyl';
+    if (component.ids.length === 2) return 'ethyl';
+    if (component.ids.length === 3 && graph.adj.get(component.root).filter(function (next) {
+      return component.ids.indexOf(next.id) >= 0;
+    }).length === 2) return 'isopropyl';
+    return null;
+  }
+
   function parentSets(snapshot, graph) {
+    if (graph.profile.otherAlcohol) return uniqueSets(otherAlcoholParentPaths(snapshot, graph));
     var carbons = snapshot.atoms.filter(function (atom) { return atom.element === 'C'; }).map(function (atom) { return atom.id; });
-    var paths = [], max = 0;
+    var paths = [], max = 0, hydroxylCarbon = null;
+    if (graph.profile.group === 'hydroxyl') {
+      var hydroxyl = literalGroups(snapshot, graph).hydroxyl;
+      if (hydroxyl.length !== 1) throw error('hydroxyl-parent', 'Απαιτείται μία υδροξυλομάδα για την κύρια αλυσίδα της αλκοόλης.');
+      hydroxylCarbon = graph.adj.get(hydroxyl[0][0]).find(function (next) { return graph.byId.get(next.id).element === 'C'; }).id;
+    }
     function walk(path) {
-      if (path.length > max) { max = path.length; paths = []; }
-      if (path.length === max) paths.push(path);
+      // Eligibility precedes length. A longer path that excludes the atom C
+      // bearing OH cannot be an alcohol parent (e.g. 2-ethylbutan-1-ol).
+      if (hydroxylCarbon === null || path.indexOf(hydroxylCarbon) >= 0) {
+        if (path.length > max) { max = path.length; paths = []; }
+        if (path.length === max) paths.push(path);
+      }
       graph.adj.get(path[path.length - 1]).forEach(function (next) {
         if (graph.byId.get(next.id).element === 'C' && path.indexOf(next.id) < 0) walk(path.concat(next.id));
       });
@@ -292,6 +370,25 @@
       candidates = candidates.filter(function (candidate) { return candidate.count === bestCount; });
       candidates.sort(function (a, b) { return compareVectors(a.locants, b.locants); });
       paths = candidates.filter(function (candidate) { return compareVectors(candidate.locants, candidates[0].locants) === 0; })
+        .map(function (candidate) { return candidate.path; });
+    } else if (hydroxylCarbon !== null) {
+      var alcoholCandidates = paths.map(function (path) {
+        var components = carbonBranches(snapshot, graph, path);
+        // Greek alphabetical order of the supported school substituent names:
+        // αιθυλο, ισοπροπυλο, μεθυλο. Ignore multiplicative prefixes.
+        var alphabetical = ['ethyl', 'isopropyl', 'methyl'].reduce(function (locants, family) {
+          return locants.concat(sorted(components.filter(function (component) {
+            return branchFamily(component, graph) === family;
+          }).map(function (component) { return component.locant; })));
+        }, []);
+        return { path: path, oh: path.indexOf(hydroxylCarbon) + 1, count: components.length,
+          locants: sorted(components.map(function (component) { return component.locant; })), alphabetical: alphabetical };
+      });
+      function compareAlcohol(left, right) {
+        return left.oh - right.oh || right.count - left.count || compareVectors(left.locants, right.locants) || compareVectors(left.alphabetical, right.alphabetical);
+      }
+      alcoholCandidates.sort(compareAlcohol);
+      paths = alcoholCandidates.filter(function (candidate) { return compareAlcohol(candidate, alcoholCandidates[0]) === 0; })
         .map(function (candidate) { return candidate.path; });
     }
     return uniqueSets(paths);
@@ -325,10 +422,182 @@
     return groups;
   }
 
+  function displayProfiles() {
+    var api = root.NameleculeGameProfiles;
+    if (!api || typeof api.componentInfo !== 'function' || typeof api.displayParts !== 'function') {
+      throw error('display-profile', 'Η αντιστοίχιση των συνθετικών του ονόματος δεν είναι διαθέσιμη.');
+    }
+    return api;
+  }
+
+  // The native viewer sends visible boxes and the complete graph, not Worker
+  // metadata. Reconstruct the same semantic adapter input from those facts.
+  // The bounded signatures above establish identity only; no atom target is
+  // stored in them, and every target below follows the actual graph indexes.
+  function otherAlcoholProfile(snapshot, graph) {
+    var parts = Array(12).fill(''), slots = new Map(), api = displayProfiles();
+    snapshot.pieces.forEach(function (piece) {
+      var match = /^comp(\d+)$/.exec(piece.id), slot = match ? Number(match[1]) : -1;
+      if (slot < 0 || slot >= componentModes.length || slots.has(slot) || piece.mode !== componentModes[slot]) {
+        throw error('canonical-pieces', 'Τα συνθετικά δεν αντιστοιχούν στα ορατά πλαίσια του ονόματος.');
+      }
+      parts[slot] = piece.text; slots.set(slot, piece);
+    });
+    var groups = literalGroups(snapshot, graph).hydroxyl;
+    var hydroxyls = groups.map(function (ids) {
+      return { oxygenAtomId: ids[0], hydrogenAtomId: ids[1], carbonAtomId: graph.adj.get(ids[0]).find(function (next) {
+        return graph.byId.get(next.id).element === 'C';
+      }).id };
+    });
+    var multipleBonds = snapshot.bonds.filter(function (bond) {
+      return bond.order > 1 && graph.byId.get(bond.a).element === 'C' && graph.byId.get(bond.b).element === 'C';
+    }).map(function (bond) { return { atomIds: [bond.a, bond.b], order: bond.order }; });
+    if (!groups.length || groups.length !== snapshot.atoms.filter(function (atom) { return atom.element === 'O'; }).length ||
+        hydroxyls.some(function (group) { return graph.adj.get(group.carbonAtomId).some(function (next) { return next.order > 1; }); })) {
+      throw error('hydroxyl-graph', 'Απαιτούνται υδροξυλομάδες με απλούς δεσμούς σε κορεσμένα άτομα C.');
+    }
+    var analysis = { source: 'other-alcohols', parts: parts, classification: { seriesKey: 'alcohol', chemicalClass: 'alcohols' },
+      hydroxyls: hydroxyls, multipleBonds: multipleBonds };
+    var roots = { μεθ: 1, αιθ: 2, προπ: 3, βουτ: 4, πεντ: 5, εξ: 6, επτ: 7 };
+    var rootMatch = /^(μεθ|αιθ|προπ|βουτ|πεντ|εξ|επτ)[αο]?$/.exec(textKey(parts[5]));
+    if (!rootMatch) throw error('root-text', 'Το συνθετικό της κύριας αλυσίδας δεν αναγνωρίζεται.');
+    var chosen = { otherAlcohol: true, signature: otherAlcoholSignatures[snapshot.moleculeId], group: 'hydroxyl',
+      parentLength: roots[rootMatch[1]], hydroxyls: hydroxyls, branches: {}, branchLocants: {},
+      hydroxylLocants: [], bondLocants: { 2: [], 3: [] }, infos: new Map() };
+    var suffixCount = 0;
+    snapshot.pieces.forEach(function (piece) {
+      var slot = Number(piece.id.slice(4)), info = api.componentInfo(analysis, slot), key = textKey(piece.text);
+      chosen.infos.set(piece.id, info);
+      if (info.role === 'branches') {
+        var match = /^(δι|τρι)?(μεθυλο|αιθυλο|ισοπροπυλο)$/.exec(key);
+        if (!match) throw error('branch-text', 'Η αλκυλομάδα δεν ανήκει στο υποστηριζόμενο σύνολο.');
+        var family = { μεθυλο: 'methyl', αιθυλο: 'ethyl', ισοπροπυλο: 'isopropyl' }[match[2]];
+        var count = { δι: 2, τρι: 3 }[match[1]] || 1;
+        var locants = api.componentInfo(analysis, slot - 1).locants || [];
+        if (chosen.branches[family] || locants.length !== count) throw error('branch-text', 'Οι θέσεις δεν συμφωνούν με την αλκυλομάδα.');
+        chosen.branches[family] = count; chosen.branchLocants[family] = sorted(locants);
+      } else if (info.role === 'hydroxyl-position' || info.role === 'hydroxyl-ending') {
+        chosen.hydroxylLocants = chosen.hydroxylLocants.concat(info.locants || []);
+      } else if (info.role === 'double-bond-position' || info.role === 'triple-bond-position') {
+        chosen.bondLocants[info.order] = chosen.bondLocants[info.order].concat(info.locants || []);
+      }
+      if (info.role === 'class' || info.role === 'hydroxyl-ending') {
+        var ending = /^(?:\d+(?:,\d+)*)?(δι|τρι)?ολη$/.exec(key);
+        if (!ending || (({ δι: 2, τρι: 3 }[ending[1]] || 1) !== hydroxyls.length)) {
+          throw error('functional-group', 'Η κατάληξη δεν συμφωνεί με το πλήθος των υδροξυλομάδων.');
+        }
+        suffixCount++;
+      }
+      if (info.role === 'bonds') {
+        var bondOrder = { αν: 1, ανο: 1, εν: 2, διεν: 2, ιν: 3 }[key];
+        var count = multipleBonds.filter(function (bond) { return bond.order === info.order; }).length;
+        if (bondOrder !== info.order || info.order > 1 && count !== (key === 'διεν' ? 2 : 1)) {
+          throw error('bond-text', 'Το συνθετικό δεν συμφωνεί με τους δεσμούς του μορίου.');
+        }
+      }
+    });
+    chosen.hydroxylLocants = sorted(chosen.hydroxylLocants);
+    [2, 3].forEach(function (order) {
+      chosen.bondLocants[order] = sorted(chosen.bondLocants[order]);
+      if (chosen.bondLocants[order].length !== multipleBonds.filter(function (bond) { return bond.order === order; }).length) {
+        throw error('bond-locants', 'Οι θέσεις δεν συμφωνούν με τους πολλαπλούς δεσμούς.');
+      }
+    });
+    if (suffixCount !== 1 || chosen.hydroxylLocants.length !== hydroxyls.length) {
+      throw error('hydroxyl-locants', 'Οι θέσεις και η κατάληξη δεν συμφωνούν με τις υδροξυλομάδες.');
+    }
+    return chosen;
+  }
+
+  function otherAlcoholParentPaths(snapshot, graph) {
+    var chosen = graph.profile, paths = [], max = 0;
+    var multiples = snapshot.bonds.filter(function (bond) { return bond.order > 1; });
+    function walk(path) {
+      // Cover every principal OH and every multiple bond before comparing
+      // length. This also excludes an ethyl side path that drops an enyne end.
+      if (chosen.hydroxyls.every(function (group) { return path.indexOf(group.carbonAtomId) >= 0; }) &&
+          multiples.every(function (bond) { return path.indexOf(bond.a) >= 0 && path.indexOf(bond.b) >= 0; })) {
+        if (path.length > max) { max = path.length; paths = []; }
+        if (path.length === max) paths.push(path);
+      }
+      graph.adj.get(path[path.length - 1]).forEach(function (next) {
+        if (graph.byId.get(next.id).element === 'C' && path.indexOf(next.id) < 0) walk(path.concat(next.id));
+      });
+    }
+    snapshot.atoms.filter(function (atom) { return atom.element === 'C'; }).forEach(function (atom) { walk([atom.id]); });
+    if (max !== chosen.parentLength) throw error('parent-length', 'Το όνομα δεν δηλώνει την πλήρη κύρια αλυσίδα της αλκοόλης.');
+    paths = paths.filter(function (path) {
+      if (compareVectors(sorted(chosen.hydroxyls.map(function (group) { return path.indexOf(group.carbonAtomId) + 1; })), chosen.hydroxylLocants)) return false;
+      if ([2, 3].some(function (order) {
+        return compareVectors(sorted(multiples.filter(function (bond) { return bond.order === order; }).map(function (bond) {
+          return Math.min(path.indexOf(bond.a), path.indexOf(bond.b)) + 1;
+        })), chosen.bondLocants[order]) !== 0;
+      })) return false;
+      var branches = carbonBranches(snapshot, graph, path), families = Object.keys(chosen.branches);
+      return branches.length === families.reduce(function (n, family) { return n + chosen.branches[family]; }, 0) && families.every(function (family) {
+        return compareVectors(sorted(branches.filter(function (branch) { return branchFamily(branch, graph) === family; })
+          .map(function (branch) { return branch.locant; })), chosen.branchLocants[family]) === 0;
+      });
+    });
+    if (!paths.length) throw error('parent-numbering', 'Η αρίθμηση και τα συνθετικά δεν συμφωνούν με τον μοριακό γράφο.');
+    return paths;
+  }
+
+  function otherAlcoholMissions(snapshot, graph) {
+    var chosen = graph.profile, paths = otherAlcoholParentPaths(snapshot, graph), output = [], families = new Set();
+    var branchNames = { μεθυλο: 'methyl', αιθυλο: 'ethyl', ισοπροπυλο: 'isopropyl' };
+    function add(piece, kind, family, accepted, prompt, explanation) {
+      accepted = uniqueSets(accepted);
+      if (!accepted.length || families.has(family)) throw error('mission-target', 'Ο στόχος του συνθετικού δεν είναι έγκυρος.');
+      families.add(family);
+      output.push({ id: snapshot.moleculeId + ':' + piece.id + ':' + family, pieceId: piece.id,
+        kind: kind, family: family, prompt: prompt, explanation: explanation, accepted: accepted });
+    }
+    snapshot.pieces.forEach(function (piece) {
+      var info = chosen.infos.get(piece.id), key = textKey(piece.text);
+      if (info.role === 'parent') {
+        add(piece, 'atoms', 'parent-chain', paths,
+          'Επίλεξε τα άτομα C της κύριας αλυσίδας που δηλώνει το τονισμένο συνθετικό.',
+          'Το συνθετικό δηλώνει τα ' + chosen.parentLength + ' άτομα C της κύριας αλυσίδας, που περιλαμβάνει όλες τις OH και τους πολλαπλούς δεσμούς.');
+      } else if (info.role === 'branches') {
+        var family = branchNames[key.replace(/^(δι|τρι)/, '')];
+        var targets = paths.map(function (path) { return carbonBranches(snapshot, graph, path).filter(function (branch) {
+          return branchFamily(branch, graph) === family;
+        }).reduce(function (ids, branch) { return ids.concat(branch.ids); }, []); });
+        add(piece, 'atoms', { methyl: 'branches', ethyl: 'ethyl-branches', isopropyl: 'isopropyl-branches' }[family], targets,
+          'Επίλεξε τα άτομα C της αλκυλομάδας που δηλώνει το τονισμένο συνθετικό.',
+          'Επιλέγουμε όλα τα άτομα C της αλκυλομάδας έξω από την κύρια αλυσίδα. Τα άτομα H και το άτομο C σύνδεσης της κύριας αλυσίδας μένουν έξω.');
+      } else if (info.role === 'bonds' || info.role === 'double-bond-position' || info.role === 'triple-bond-position') {
+        var order = info.order, position = info.role !== 'bonds';
+        var bonds = snapshot.bonds.filter(function (bond) { return bond.order === order &&
+          graph.byId.get(bond.a).element === 'C' && graph.byId.get(bond.b).element === 'C';
+        }).map(function (bond) { return bond.id; });
+        var label = { 1: 'απλούς', 2: 'διπλούς', 3: 'τριπλούς' }[order];
+        add(piece, 'bonds', { 1: 'single-bonds', 2: 'double-bonds', 3: 'triple-bonds' }[order] + (position ? '-position' : ''), [bonds],
+          'Επίλεξε τους ' + label + ' δεσμούς μεταξύ ατόμων C ' + (position ? 'των οποίων τη θέση δηλώνει' : 'που δηλώνει') + ' το τονισμένο συνθετικό.',
+          position ? 'Ο αριθμός θέσης είναι ο μικρότερος από τους αριθμούς των δύο γειτονικών ατόμων C του αντίστοιχου πολλαπλού δεσμού. Επιλέγουμε τον ίδιο τον δεσμό.' :
+            'Το συνθετικό δηλώνει τους ' + label + ' δεσμούς μεταξύ ατόμων C. Επιλέγουμε τους ίδιους τους δεσμούς.');
+      } else if (info.role === 'hydroxyl-position') {
+        add(piece, 'atoms', 'hydroxyl-position', [chosen.hydroxyls.map(function (group) { return group.carbonAtomId; })],
+          'Επίλεξε τα άτομα C που φέρουν τις OH στις θέσεις του τονισμένου συνθετικού.',
+          'Οι αριθμοί δηλώνουν τις θέσεις των OH στην κύρια αλυσίδα. Εδώ επιλέγουμε τα άτομα C που συνδέονται με τις OH.');
+      } else if (info.role === 'class' || info.role === 'hydroxyl-ending') {
+        var atoms = chosen.hydroxyls.reduce(function (ids, group) { return ids.concat(group.oxygenAtomId, group.hydrogenAtomId); }, []);
+        add(piece, 'atoms', 'hydroxyl', [atoms],
+          'Επίλεξε όλα τα άτομα O και H των υδροξυλομάδων που δηλώνει η τονισμένη κατάληξη.',
+          'Η κατάληξη δηλώνει ' + (chosen.hydroxyls.length === 1 ? 'μία υδροξυλομάδα' : chosen.hydroxyls.length + ' υδροξυλομάδες') + '. Κάθε OH περιλαμβάνει το άτομο O και το άτομο H που συνδέεται μαζί του.');
+      }
+    });
+    if (!families.has('parent-chain') || !families.has('hydroxyl')) throw error('missing-mission', 'Δεν αναγνωρίστηκαν όλα τα συνθετικά της αλκοόλης.');
+    return output;
+  }
+
   function missions(snapshot) {
-    var graph = inspect(snapshot), chosen = graph.profile, parents = parentSets(snapshot, graph);
+    var graph = inspect(snapshot);
+    if (graph.profile.otherAlcohol) return otherAlcoholMissions(snapshot, graph);
+    var chosen = graph.profile, parents = parentSets(snapshot, graph);
     var carbonIds = snapshot.atoms.filter(function (atom) { return atom.element === 'C'; }).map(function (atom) { return atom.id; });
-    var branchSizes = { methyl: 1, ethyl: 2 }, branchTargets = {};
+    var branchTargets = {};
     var branchFamilies = Object.keys(chosen.branches).filter(function (family) { return chosen.branches[family] > 0; });
     parents.forEach(function (parent) {
       var components = carbonBranches(snapshot, graph, parent);
@@ -336,8 +605,8 @@
         throw error('branch-target', 'Το πλήθος των διακλαδώσεων δεν συμφωνεί με το μόριο.');
       }
       branchFamilies.forEach(function (family) {
-        var matching = components.filter(function (component) { return component.ids.length === branchSizes[family]; });
-        if (!branchSizes[family] || matching.length !== chosen.branches[family]) {
+        var matching = components.filter(function (component) { return branchFamily(component, graph) === family; });
+        if (matching.length !== chosen.branches[family]) {
           throw error('branch-target', 'Οι διακλαδώσεις δεν είναι οι αναμενόμενες αλκυλομάδες.');
         }
         if (!branchTargets[family]) branchTargets[family] = [];
@@ -345,7 +614,8 @@
       });
     });
     var groups = literalGroups(snapshot, graph), output = [], families = new Set();
-    var roots = { μεθ: 1, αιθ: 2, προπ: 3, βουτ: 4, πεντ: 5, εξ: 6 };
+    var roots = { μεθ: 1, αιθ: 2, προπ: 3, βουτ: 4, πεντ: 5, εξ: 6, επτ: 7 };
+    var missionFamily = { methyl: 'branches', ethyl: 'ethyl-branches', isopropyl: 'isopropyl-branches' };
     function add(piece, kind, family, accepted, prompt, explanation) {
       accepted = uniqueSets(accepted);
       if (!accepted.length || families.has(family)) throw error('mission-target', 'Δεν βρέθηκε μοναδικός μη κενός στόχος για το συνθετικό.');
@@ -354,7 +624,7 @@
         kind: kind, family: family, prompt: prompt, explanation: explanation, accepted: accepted });
     }
     snapshot.pieces.forEach(function (piece) {
-      var key = textKey(piece.text), rootMatch = /^(μεθ|αιθ|προπ|βουτ|πεντ|εξ)[αο]?$/.exec(key);
+      var key = textKey(piece.text), rootMatch = /^(μεθ|αιθ|προπ|βουτ|πεντ|εξ|επτ)[αο]?$/.exec(key);
       if (piece.mode === 'compCarbonsCount' && rootMatch) {
         if (roots[rootMatch[1]] !== chosen.parentLength) throw error('root-text', 'Το συνθετικό δεν συμφωνεί με το πλήθος ατόμων C της κύριας αλυσίδας.');
         add(piece, 'atoms', 'parent-chain', parents,
@@ -379,17 +649,20 @@
           'Το συνθετικό δηλώνει τους ' + label + ' δεσμούς μεταξύ ατόμων C. Επιλέγουμε τους ίδιους τους δεσμούς.');
         return;
       }
-      var branchMatch = /^(δι)?(μεθυλο|αιθυλο)$/.exec(key);
+      var branchMatch = /^(δι)?(μεθυλο|αιθυλο|ισοπροπυλο)$/.exec(key);
       if (/^comp(SecondSub[12]|BranchSub\d+)$/.test(piece.mode) && branchMatch) {
-        var branchFamily = branchMatch[2] === 'μεθυλο' ? 'methyl' : 'ethyl';
+        var familyName = { μεθυλο: 'methyl', αιθυλο: 'ethyl', ισοπροπυλο: 'isopropyl' }[branchMatch[2]];
         var count = branchMatch[1] ? 2 : 1;
-        if (chosen.branches[branchFamily] !== count) throw error('branch-text', 'Το συνθετικό δεν συμφωνεί με τις αλκυλομάδες του μορίου.');
-        var groupWords = branchFamily === 'methyl' ? ['της μεθυλομάδας', 'των δύο μεθυλομάδων'] : ['της αιθυλομάδας', 'των δύο αιθυλομάδων'];
-        add(piece, 'atoms', branchFamily === 'methyl' ? 'branches' : 'ethyl-branches', branchTargets[branchFamily],
+        if (chosen.branches[familyName] !== count) throw error('branch-text', 'Το συνθετικό δεν συμφωνεί με τις αλκυλομάδες του μορίου.');
+        var groupWords = { methyl: ['της μεθυλομάδας', 'των δύο μεθυλομάδων'], ethyl: ['της αιθυλομάδας', 'των δύο αιθυλομάδων'],
+          isopropyl: ['της ισοπροπυλομάδας', 'των δύο ισοπροπυλομάδων'] }[familyName];
+        add(piece, 'atoms', missionFamily[familyName], branchTargets[familyName],
           'Επίλεξε τα άτομα C ' + groupWords[count - 1] + ' που δηλώνει το τονισμένο συνθετικό.',
-          branchFamily === 'methyl' ?
+          familyName === 'methyl' ?
             'Κάθε μεθυλομάδα έχει ένα άτομο C έξω από την κύρια αλυσίδα. Τα άτομα H και το άτομο C της κύριας αλυσίδας δεν ανήκουν στην επιλογή.' :
-            'Κάθε αιθυλομάδα έχει δύο συνδεδεμένα άτομα C έξω από την κύρια αλυσίδα. Τα άτομα H και το άτομο C της κύριας αλυσίδας δεν ανήκουν στην επιλογή.');
+            familyName === 'ethyl' ?
+              'Κάθε αιθυλομάδα έχει δύο συνδεδεμένα άτομα C έξω από την κύρια αλυσίδα. Τα άτομα H και το άτομο C της κύριας αλυσίδας δεν ανήκουν στην επιλογή.' :
+              'Κάθε ισοπροπυλομάδα έχει τρία άτομα C έξω από την κύρια αλυσίδα και συνδέεται με αυτήν μέσω του μεσαίου ατόμου C. Τα άτομα H και το άτομο C της κύριας αλυσίδας δεν ανήκουν στην επιλογή.');
         return;
       }
       // Native alcohol suffixes may occupy slot 8 / compBondType2. Literal text
@@ -407,7 +680,7 @@
     });
     var expected = 1 + branchFamilies.length + (chosen.group ? 1 : 0) + (carbonIds.length > 1 ? 1 : 0);
     if (output.length !== expected || !families.has('parent-chain') || branchFamilies.some(function (family) {
-      return !families.has(family === 'methyl' ? 'branches' : 'ethyl-branches');
+      return !families.has(missionFamily[family]);
     }) ||
         (chosen.group && !families.has(chosen.group))) {
       throw error('missing-mission', 'Δεν αναγνωρίστηκαν όλα τα αναμενόμενα συνθετικά του μορίου.');
@@ -435,7 +708,7 @@
     return { correct: exact, kind: exact ? 'exact' : 'incorrect' };
   }
 
-  var api = Object.freeze({ starterIds: starterIds, missions: missions, grade: grade, validateSnapshot: validateSnapshot,
+  var api = Object.freeze({ starterIds: starterIds, monoalcoholIds: monoalcoholIds, otherAlcoholIds: otherAlcoholIds, missions: missions, grade: grade, validateSnapshot: validateSnapshot,
     canonicalSnapshot: canonicalSnapshot, assertCanonicalSnapshot: assertCanonicalSnapshot });
   root.NameleculeMolecularDetectiveEngine = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

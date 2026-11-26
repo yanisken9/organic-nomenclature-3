@@ -130,8 +130,11 @@
     assert(!Object.prototype.hasOwnProperty.call(data, "rounds") && Array.isArray(data.sets) && data.sets.length === 2, "Expected two quiz sets");
     const setIds = new Set();
     const roundIds = new Set();
+    const otherAlcohols = data.sets.some(set => set && ["other-alcohols-polyols", "other-alcohols-unsaturation"].includes(set.id));
+    const alcohol = data.sets.some(function (set) { return set && ["monoalcohols-terminal", "monoalcohols-numbering"].includes(set.id); });
+    const allowedSets = otherAlcohols ? ["other-alcohols-polyols", "other-alcohols-unsaturation"] : alcohol ? ["monoalcohols-terminal", "monoalcohols-numbering"] : ["alkanes-unbranched", "alkanes-branched"];
     data.sets.forEach(function (set) {
-      assert(set && ["alkanes-unbranched", "alkanes-branched"].includes(set.id) && !setIds.has(set.id), "Invalid set id");
+      assert(set && allowedSets.includes(set.id) && !setIds.has(set.id), "Invalid set id");
       setIds.add(set.id);
       assert(text(set.title) && text(set.description) && Array.isArray(set.topics) && set.topics.length > 0 && set.topics.every(text), "Invalid set metadata");
       assert(Array.isArray(set.rounds) && set.rounds.length === 3, "Expected three quizzes per set");
@@ -218,7 +221,13 @@
     "parent-length": "Η αποστολή αφορά το πλήθος των ατόμων C της κύριας αλυσίδας.",
     "bond-type": "Η αποστολή αφορά το είδος των δεσμών μεταξύ ατόμων C.",
     "branch-locants": "Η αποστολή αφορά τις θέσεις σύνδεσης των διακλαδώσεων και τη φορά αρίθμησης.",
-    "branch-multiplier": "Η αποστολή αφορά το πλήθος των ίδιων διακλαδώσεων."
+    "branch-multiplier": "Η αποστολή αφορά το πλήθος των ίδιων διακλαδώσεων.",
+    "hydroxyl-position": "Η αποστολή αφορά τη θέση της OH στην κύρια αλυσίδα και τη φορά αρίθμησης.",
+    "hydroxyl-positions": "Η αποστολή αφορά τις θέσεις των OH στην κύρια αλυσίδα.",
+    "hydroxyl-count": "Η αποστολή αφορά το πλήθος των ομάδων OH.",
+    "double-bond-position": "Η αποστολή αφορά τη θέση του διπλού δεσμού μεταξύ ατόμων C.",
+    "triple-bond-position": "Η αποστολή αφορά τη θέση του τριπλού δεσμού μεταξύ ατόμων C.",
+    "class-suffix": "Η αποστολή αφορά την κατάληξη που δηλώνει την υδροξυλομάδα της αλκοόλης."
   });
   // Explicit compatibility metadata for the original authored questions.
   // Generated questions carry their own semantic fault.kind; never infer it from a part label.

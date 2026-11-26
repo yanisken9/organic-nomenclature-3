@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Χώρος εκπαιδευτικού — Namelecule</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #254c50;
+      --muted: #354d50;
+      --paper: #faf9f5;
+      --peach: #f7dfcf;
+      --line: #d8dfd9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.6 system-ui, -apple-system, sans-serif;
+    }
+    a { color: inherit; text-underline-offset: .2em; }
+    a:focus-visible, button:focus-visible, select:focus-visible, [tabindex="-1"]:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+    [hidden] { display: none !important; }
+    h1, h2, h3 { margin: 0; line-height: 1.2; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.65rem); letter-spacing: -.035em; }
+    h2 { font-size: clamp(1.3rem, 2.5vw, 1.65rem); letter-spacing: -.02em; }
+    h3 { font-size: 1.08rem; }
+    p { margin: .5rem 0 0; color: var(--muted); }
+    .wrap { max-width: 1380px; margin-inline: auto; padding-inline: clamp(16px, 3vw, 28px); }
+    .topbar { background: #fff; border-bottom: 1px solid var(--line); }
+    .topbar .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .25rem 1.5rem;
+      padding-block: .55rem;
+    }
+    .brand { display: block; width: min(220px, 100%); }
+    .brand img { display: block; width: 100%; height: auto; }
+    .back { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; }
+    .intro { padding-block: clamp(1.35rem, 4vw, 2.5rem) clamp(1rem, 3vw, 1.75rem); }
+    .intro p { font-size: .95rem; }
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 258px) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(1rem, 3vw, 2rem);
+      padding-block-end: 3rem;
+    }
+    .side-nav {
+      position: sticky;
+      top: 1rem;
+      display: grid;
+      gap: .25rem;
+      padding: .5rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+    }
+    .side-nav a {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      min-height: 44px;
+      padding: .4rem .7rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 650;
+    }
+    .side-nav a:hover { background: #faf1e9; }
+    .side-nav a[aria-current="location"] { background: var(--peach); }
+    .symbols { position: absolute; width: 0; height: 0; }
+    .icon {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .panel {
+      padding: clamp(1rem, 3vw, 1.7rem);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+    }
+    .panel + .panel { margin-block-start: 1rem; }
+    .choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-block-start: 1rem; }
+    .choice {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .65rem;
+      min-height: 136px;
+      padding: .9rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--choice-color, #fbf3ed);
+      text-decoration: none;
+      font-weight: 680;
+      line-height: 1.35;
+    }
+    .choice:nth-child(1) { --choice-color: #eaf3ee; }
+    .choice:nth-child(2) { --choice-color: #edf2f8; }
+    .choice:hover { border-color: #8ca3a0; }
+    .choice .icon { width: 56px; height: 56px; }
+    .choice { font-size: 1.1rem; }
+    .choice small {
+      display: block;
+      margin-top: .35rem;
+      color: var(--muted);
+      font-size: .85rem;
+      font-weight: 450;
+      line-height: 1.5;
+    }
+    .library-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .65rem 1rem;
+      margin-block-start: .9rem;
+    }
+    .library-filter label { display: grid; gap: .25rem; min-width: 0; font-weight: 650; }
+    .library-filter select {
+      min-height: 44px;
+      max-width: 100%;
+      padding: .35rem .6rem;
+      border: 1px solid #647f7f;
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 450;
+    }
+    .library-status { font-size: .95rem; }
+    .family-grid, .resources, .workshop { display: grid; gap: .75rem; margin-block-start: .75rem; }
+    .family-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .family-card {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      justify-items: start;
+      gap: .25rem;
+      width: 100%;
+      min-height: 124px;
+      padding: .8rem 1rem;
+      border: 1px solid #a4b8b6;
+      border-radius: 12px;
+      background: var(--paper);
+      color: var(--ink);
+      font: inherit;
+      text-align: start;
+      cursor: pointer;
+    }
+    .family-card[data-tone="mint"] { background: #eaf3ee; }
+    .family-card[data-tone="blue"] { background: #edf2f8; }
+    .family-card:hover { border-color: #647f7f; }
+    .motif { font-size: 1.25rem; font-weight: 680; line-height: 1.25; }
+    .family-name { align-self: center; font-size: .96rem; font-weight: 700; line-height: 1.3; overflow-wrap: break-word; }
+    .family-count { font-size: .86rem; color: var(--muted); }
+    .family-detail { margin-block-start: .8rem; }
+    .all-families {
+      min-height: 44px;
+      margin-block-start: .55rem;
+      padding: .3rem .7rem;
+      border: 1px solid #647f7f;
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--ink);
+      font: inherit;
+      cursor: pointer;
+    }
+    .all-families:hover { background: #faf1e9; }
+    .resources, .workshop { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .workshop .item { display: flex; flex-direction: column; align-items: flex-start; }
+    .workshop .item:first-child { background: #edf2f8; }
+    .workshop .item:last-child { background: #fbf3ed; }
+    .workshop .icon { width: 44px; height: 44px; margin-block-end: .55rem; }
+    .workshop p { margin-block-end: .65rem; }
+    .workshop .button { margin-block-start: auto; }
+    .item {
+      padding: .85rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--paper);
+    }
+    .item p { font-size: .93rem; }
+    .item h4 { margin: 0; font-size: 1rem; line-height: 1.35; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-block-start: .6rem;
+      padding: .45rem .85rem;
+      border-radius: 9px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 680;
+      text-decoration: none;
+    }
+    .button:hover { background: #306365; }
+    @media (max-width: 1050px) {
+      .family-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .choices { grid-template-columns: 1fr; grid-auto-rows: 1fr; }
+      .choice { flex-direction: row; align-items: center; min-height: 72px; }
+    }
+    @media (max-width: 690px) {
+      .workspace, .resources, .workshop { grid-template-columns: 1fr; }
+      .side-nav { position: static; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .side-nav a { justify-content: center; text-align: center; }
+      .side-nav a .icon { width: 16px; height: 16px; }
+    }
+    @media (max-width: 500px) {
+      .side-nav, .family-grid { grid-template-columns: 1fr; }
+      .side-nav a { justify-content: flex-start; text-align: left; }
+    }
+  </style>
+
+<script src="active-release.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="icon-home" viewBox="0 0 32 32"><path d="m3 15 13-11 13 11M7 13v14h18V13m-12 14v-8h6v8"/></symbol>
+    <symbol id="icon-book" viewBox="0 0 32 32"><path d="M16 9C12 6 7 6 3 7v19c5-1 9-1 13 2 4-3 8-3 13-2V7c-4-1-9-1-13 2v19M7 12h5m-5 5h5m8-5h5m-5 5h5"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 32 32"><path d="M18 5H6v23h20V16M15 19l2-6L26 4l4 4-9 9-6 2ZM24 6l4 4M10 23h10"/></symbol>
+    <symbol id="icon-new" viewBox="0 0 32 32"><path d="M19 4H6v24h20V11l-7-7Zm0 0v7h7M16 15v9m-4-4.5h8"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="welcome-proposal.html">
+        <img src="assets/namelecule-methane-v1.png" width="2172" height="724" alt="Namelecule — Υποδοχή">
+      </a>
+      <a class="back" href="welcome-proposal.html">Επιστροφή στην υποδοχή</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Χώρος εκπαιδευτικού</h1>
+      <p>Δημιουργώ · Διδάσκω · Συνεργάζομαι</p>
+    </div>
+    <div class="workspace">
+      <nav class="side-nav" aria-label="Ενότητες του Χώρου εκπαιδευτικού">
+        <a href="#overview"><svg class="icon" aria-hidden="true"><use href="#icon-home"/></svg>Επισκόπηση</a>
+        <a href="#library"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg>Εκπαιδευτική βιβλιοθήκη</a>
+        <a href="#workshop"><svg class="icon" aria-hidden="true"><use href="#icon-edit"/></svg>Εργαστήριο δημιουργίας</a>
+      </nav>
+      <div class="content">
+        <section id="overview" class="panel" aria-labelledby="overview-title">
+          <h2 id="overview-title" tabindex="-1">Τι θέλεις να κάνεις σήμερα;</h2>
+          <div class="choices">
+            <a class="choice" href="#library">
+              <svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg>
+              <span>Βρες εκπαιδευτικό υλικό<small>Άνοιξε ένα σενάριο ή το φύλλο εργασίας των Αλκανίων.</small></span>
+            </a>
+            <a class="choice" href="#adapt">
+              <svg class="icon" aria-hidden="true"><use href="#icon-edit"/></svg>
+              <span>Προσάρμοσε ένα μάθημα<small>Άνοιξε τα Αλκάνια στον συντάκτη και κράτησε δικό σου αντίγραφο.</small></span>
+            </a>
+            <a class="choice" href="#create">
+              <svg class="icon" aria-hidden="true"><use href="#icon-new"/></svg>
+              <span>Δημιούργησε ένα μάθημα<small>Ξεκίνα ένα κενό σενάριο στον συντάκτη της εφαρμογής.</small></span>
+            </a>
+          </div>
+        </section>
+        <section id="library" class="panel" aria-labelledby="library-title">
+          <h2 id="library-title" tabindex="-1">Εκπαιδευτική βιβλιοθήκη</h2>
+          <div class="library-filter" hidden>
+            <label for="family-filter">Οικογένεια οργανικών ενώσεων
+              <select id="family-filter" aria-controls="library-results">
+                <option value="all">Όλες οι οικογένειες</option>
+              </select>
+            </label>
+            <label for="material-type">Είδος εκπαιδευτικού υλικού
+              <select id="material-type" aria-controls="library-results">
+                <option value="all">Όλα</option>
+                <option value="scenario">Σενάρια</option>
+                <option value="worksheet">Φύλλο εργασίας και οδηγίες</option>
+              </select>
+            </label>
+          </div>
+          <p class="library-status" id="library-status" role="status"></p>
+          <div id="library-results"></div>
+          <p id="library-fallback" hidden><a href="theory-library.html">Άνοιξε τη Βιβλιοθήκη θεωρίας</a></p>
+          <p id="worksheet-fallback" hidden><a href="teacher-material-alkanes.html#activity">Άνοιξε το φύλλο και τις οδηγίες</a></p>
+          <noscript><p><a href="theory-library.html">Άνοιξε τη Βιβλιοθήκη θεωρίας</a> ή <a href="teacher-material-alkanes.html#activity">το φύλλο των Αλκανίων</a>.</p></noscript>
+        </section>
+        <section id="workshop" class="panel" aria-labelledby="workshop-title">
+          <h2 id="workshop-title" tabindex="-1">Εργαστήριο δημιουργίας</h2>
+          <div class="workshop">
+            <article id="adapt" class="item">
+              <svg class="icon" aria-hidden="true"><use href="#icon-edit"/></svg>
+              <h3 tabindex="-1">Προσάρμοσε ένα μάθημα</h3>
+              <p>Ο σύνδεσμος ανοίγει το βήμα 5 των Αλκανίων. Για επεξεργασία, άνοιξε «Σενάρια» και πάτησε <strong>Steps</strong> στην κάρτα «Αλκάνια». Με το <strong>Export</strong> κράτησε τις αλλαγές σε δικό σου αρχείο JSON.</p>
+              <a class="button" href="../mulermoc-nom-57.html?scenario=scenarios/alkanes-user-3.scenario.json#step=5" data-active-engine>Άνοιξε το σενάριο Αλκανίων</a>
+            </article>
+            <article id="create" class="item">
+              <svg class="icon" aria-hidden="true"><use href="#icon-new"/></svg>
+              <h3 tabindex="-1">Δημιούργησε ένα μάθημα</h3>
+              <p>Στην εφαρμογή, άνοιξε «Σενάρια» και πάτησε <strong>+ New</strong> για νέο κενό σενάριο.</p>
+              <a class="button" href="../mulermoc-nom-57.html" data-active-engine>Άνοιξε τον συντάκτη σεναρίων</a>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script>
+    const panels = document.querySelectorAll(".content > .panel");
+    const navLinks = document.querySelectorAll(".side-nav a");
+    const routes = new Map([
+      ["overview", "overview"], ["library", "library"], ["workshop", "workshop"],
+      ["adapt", "workshop"], ["create", "workshop"],
+    ]);
+    const theorySource = new URL("theory-library.html", location.href);
+    const worksheetSource = new URL("teacher-material-alkanes.html#activity", location.href);
+    const resultList = document.getElementById("library-results");
+    const libraryStatus = document.getElementById("library-status");
+    const materialType = document.getElementById("material-type");
+    const familyFilter = document.getElementById("family-filter");
+    // Presentation only. Family names, links and counts come from the live sources.
+    const familyMotifs = new Map([
+      ["alkanes-title", ["CₙH₂ₙ₊₂", "Γενικός τύπος των αλκανίων", "mint"]],
+      ["alkenes-title", ["C=C", "Διπλός δεσμός μεταξύ ατόμων C", "mint"]],
+      ["alkynes-title", ["C≡C", "Τριπλός δεσμός μεταξύ ατόμων C", "mint"]],
+      ["alkadienes-title", ["2 × (C=C)", "Δύο διπλοί δεσμοί μεταξύ ατόμων C", "mint"]],
+      ["enynes-title", ["C=C και C≡C", "Διπλός και τριπλός δεσμός μεταξύ ατόμων C", "mint"]],
+      ["alcohols-title", ["C(sp³)–OH", "Υδροξυλομάδα δεσμευμένη σε άτομο C που σχηματίζει μόνο απλούς δεσμούς", "blue"]],
+      ["monoethers-title", ["C–O–C", "Άτομο O μεταξύ δύο ατόμων C", "blue"]],
+      ["aldehydes-title", ["–C(=O)H", "Αλδεϋδική ομάδα", "blue"]],
+      ["ketones-title", ["C–C(=O)–C", "Καρβονυλική ομάδα ανάμεσα σε δύο άτομα C", "blue"]],
+      ["carboxylic-acids-title", ["–C(=O)OH", "Καρβοξυλική ομάδα", "blue"]],
+    ]);
+    let libraryStarted = false;
+    let families = [];
+    let unavailableSources = false;
+
+    async function readSource(url) {
+      const response = await fetch(url, { mode: "same-origin" });
+      if (!response.ok) throw new Error("Μη διαθέσιμη πηγή");
+      return new DOMParser().parseFromString(await response.text(), "text/html");
+    }
+
+    async function readLessons() {
+      const [source, active] = await Promise.all([readSource(theorySource), window.NameleculeRelease?.ready]);
+      const groups = [];
+      const seen = new Set();
+      for (const card of source.querySelectorAll(".lessons > article.lesson")) {
+        const label = card.querySelector(".illustration .formula")?.textContent.trim();
+        if (!label) continue;
+        const items = [];
+        for (const link of card.querySelectorAll("a.action[href]")) {
+          const href = new URL(link.getAttribute("href"), theorySource);
+          const scenario = href.searchParams.get("scenario");
+          if (href.origin !== theorySource.origin || href.searchParams.get("present") !== "1" ||
+              !scenario?.startsWith("scenarios/") || seen.has(scenario)) continue;
+          const part = link.closest(".lesson-part");
+          const title = (part ? part.querySelector("h3") : card.querySelector("h2"))?.textContent.trim();
+          if (!title) continue;
+          seen.add(scenario);
+          items.push({ title, href: (active?.runtimeURL(href) ?? href).href, type: "scenario" });
+        }
+        if (items.length) groups.push({ id: card.getAttribute("aria-labelledby"), label, items });
+      }
+      if (!groups.length) throw new Error("Δεν βρέθηκαν διαθέσιμα σενάρια");
+      return groups;
+    }
+
+    async function readWorksheet() {
+      const source = await readSource(worksheetSource);
+      const sheet = source.querySelector("#activity .worksheet h3");
+      const guide = source.querySelector("#activity details > summary");
+      if (!sheet || !guide) throw new Error("Δεν βρέθηκε το φύλλο εργασίας");
+      return {
+        title: sheet.textContent.trim(), description: guide.textContent.trim(),
+        href: worksheetSource.href, type: "worksheet",
+      };
+    }
+
+    function entryCount(count) {
+      return count === 1 ? "1 διαθέσιμη καταχώριση" : `${count} διαθέσιμες καταχωρίσεις`;
+    }
+
+    function renderFamilyCard(family, count) {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.id = `card-${family.id}`;
+      card.className = "family-card";
+      const motif = familyMotifs.get(family.id);
+      if (motif) {
+        const [formula, description, tone] = motif;
+        card.dataset.tone = tone;
+        const mark = document.createElement("span");
+        mark.className = "motif";
+        mark.setAttribute("role", "img");
+        mark.setAttribute("aria-label", description);
+        mark.textContent = formula;
+        card.append(mark);
+      }
+      const title = document.createElement("span");
+      title.className = "family-name";
+      title.textContent = family.label;
+      const total = document.createElement("span");
+      total.className = "family-count";
+      total.textContent = entryCount(count);
+      card.append(title, total);
+      card.addEventListener("click", () => {
+        familyFilter.value = family.id;
+        renderLibrary();
+        document.getElementById("family-title").focus();
+      });
+      return card;
+    }
+
+    function renderFamilyDetail(family, items) {
+      const detail = document.createElement("section");
+      detail.className = "family-detail";
+      detail.setAttribute("aria-labelledby", "family-title");
+      const back = document.createElement("button");
+      back.type = "button";
+      back.className = "all-families";
+      back.textContent = "Όλες οι οικογένειες";
+      back.addEventListener("click", () => {
+        familyFilter.value = "all";
+        renderLibrary();
+        (document.getElementById(`card-${family.id}`) || familyFilter).focus();
+      });
+      const title = document.createElement("h3");
+      title.id = "family-title";
+      title.tabIndex = -1;
+      title.textContent = family.label;
+      detail.append(title, back);
+      const entries = document.createElement("div");
+      entries.className = "resources";
+      for (const item of items) {
+        const entry = document.createElement("article");
+        entry.className = "item";
+        const heading = document.createElement("h4");
+        heading.textContent = item.title;
+        entry.append(heading);
+        if (item.description) {
+          const description = document.createElement("p");
+          description.textContent = item.description;
+          entry.append(description);
+        }
+        const link = document.createElement("a");
+        link.className = "button";
+        link.href = item.href;
+        link.textContent = item.type === "scenario" ? "Παρουσίασε το μάθημα" : "Άνοιξε το φύλλο και τις οδηγίες";
+        if (item.type === "scenario") {
+          link.setAttribute("aria-label", `Παρουσίασε το μάθημα «${item.title}» — ${family.label}`);
+        }
+        entry.append(link);
+        entries.append(entry);
+      }
+      detail.append(entries);
+      return detail;
+    }
+
+    function renderLibrary() {
+      const type = materialType.value;
+      const familyId = familyFilter.value;
+      const selected = families
+        .filter(family => familyId === "all" || family.id === familyId)
+        .map(family => ({ family, items: family.items.filter(item => type === "all" || item.type === type) }));
+      const count = selected.reduce((total, group) => total + group.items.length, 0);
+      if (familyId !== "all" && selected.length) {
+        const [{ family, items }] = selected;
+        resultList.replaceChildren(renderFamilyDetail(family, items));
+      } else {
+        const grid = document.createElement("div");
+        grid.className = "family-grid";
+        for (const { family, items } of selected) {
+          if (items.length) grid.append(renderFamilyCard(family, items.length));
+        }
+        resultList.replaceChildren(grid);
+      }
+      const countText = count ? `${entryCount(count)}.` : "Δεν υπάρχει υλικό για τα επιλεγμένα φίλτρα.";
+      libraryStatus.textContent = unavailableSources ? `${countText} Κάποιο υλικό δεν φορτώθηκε.` : countText;
+    }
+
+    async function loadLibrary() {
+      if (libraryStarted) return;
+      libraryStarted = true;
+      libraryStatus.textContent = "Φόρτωση διαθέσιμου υλικού…";
+      const [lessons, worksheet] = await Promise.allSettled([readLessons(), readWorksheet()]);
+      if (lessons.status === "fulfilled") families = lessons.value;
+      if (worksheet.status === "fulfilled") {
+        let alkanes = families.find(family => family.id === "alkanes-title");
+        if (!alkanes) {
+          alkanes = { id: "alkanes-title", label: "ΑΛΚΑΝΙΑ", items: [] };
+          families.unshift(alkanes);
+        }
+        alkanes.items.push(worksheet.value);
+      }
+      unavailableSources = lessons.status === "rejected" || worksheet.status === "rejected";
+      for (const family of families) familyFilter.add(new Option(family.label, family.id));
+      document.querySelector(".library-filter").hidden = !families.length;
+      document.getElementById("library-fallback").hidden = lessons.status === "fulfilled";
+      document.getElementById("worksheet-fallback").hidden = worksheet.status === "fulfilled";
+      renderLibrary();
+    }
+
+    materialType.addEventListener("change", renderLibrary);
+    familyFilter.addEventListener("change", renderLibrary);
+
+    function showSection(moveFocus) {
+      const fragment = location.hash.slice(1);
+      if (fragment === "activity") {
+        location.replace(worksheetSource.href);
+        return;
+      }
+      const section = routes.get(fragment) || "overview";
+      for (const panel of panels) panel.hidden = panel.id !== section;
+      for (const link of navLinks) {
+        if (link.hash === "#" + section) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
+      if (section === "library") loadLibrary();
+      if (moveFocus) {
+        const target = document.getElementById(routes.has(fragment) ? fragment : section);
+        target.querySelector("h2, h3").focus();
+      }
+    }
+
+    showSection(Boolean(location.hash));
+    window.addEventListener("hashchange", () => showSection(true));
+  </script>
+</body>
+</html>

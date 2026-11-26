@@ -1,0 +1,107 @@
+.matching-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .2em;
+  color: #254c50;
+  font-family: system-ui, sans-serif;
+  line-height: 1;
+}
+
+.matching-brand-molecule {
+  position: relative;
+  flex: none;
+  width: 1.7em;
+  aspect-ratio: 492 / 513;
+  overflow: hidden;
+}
+
+/* Show the motif at x=40, y=94 in the original 2172 × 724 artwork. */
+.matching-brand-molecule img,
+.nl-game-choice-card .matching-brand-molecule img,
+.card.two .game-action-logo .matching-brand-molecule img {
+  position: absolute;
+  left: -8.13%;
+  top: -18.32%;
+  width: 441.46%;
+  height: auto;
+  max-width: none;
+}
+
+.matching-brand-arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.06em;
+  height: .52em;
+  font-size: .83em;
+  filter: drop-shadow(0 .055em .015em #17454870);
+}
+.matching-brand-arrow::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(175deg, #93cfbf 0%, #519a8e 42%, #22646c 58%, #174d55 100%);
+  clip-path: polygon(0 50%, 3% 40%, 20% 7%, 25% 3%, 28% 10%, 28% 29%, 72% 29%, 72% 10%, 75% 3%, 80% 7%, 97% 40%, 100% 50%, 97% 60%, 80% 93%, 75% 97%, 72% 90%, 72% 71%, 28% 71%, 28% 90%, 25% 97%, 20% 93%, 3% 60%);
+}
+.matching-brand-letters {
+  flex: none;
+  display: flex;
+  gap: .07em;
+  padding: .08em .04em .1em;
+  letter-spacing: normal;
+}
+.matching-brand-letters span {
+  display: grid;
+  place-items: center;
+  width: 1.05em;
+  height: 1.12em;
+  border-radius: .26em;
+  color: #153f43;
+  font-size: .8em;
+  font-weight: 850;
+  box-shadow: inset 0 .055em .07em #ffffffb0, inset 0 -.07em .12em #38534e45, 0 .05em .08em #254c5040;
+}
+.matching-brand-letters span:first-child {
+  background: linear-gradient(145deg, #def6e9, #7cc3ad);
+  transform: translateY(.025em) rotate(-7deg);
+}
+.matching-brand-letters span:last-child {
+  background: linear-gradient(145deg, #ffebda, #eeb08b);
+  transform: translateY(-.025em) rotate(5deg);
+}
+
+.matching-identity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.55rem, 2vw, 1.125rem);
+  margin: .45rem 0 .5rem;
+}
+
+.matching-identity > .matching-brand {
+  flex: none;
+  font-size: clamp(1.125rem, 3.25vw, 2.25rem);
+}
+
+.matching-identity > .matching-title {
+  min-width: 0;
+  margin: 0;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.game-action-logo > .matching-brand {
+  font-size: 15px;
+}
+
+.nl-matching-choice-logo {
+  container-type: inline-size;
+  width: min(100%, 140px);
+  flex-shrink: 0;
+}
+
+.nl-matching-choice-logo > .matching-brand {
+  font-size: clamp(.75rem, 19cqw, 2.5rem);
+}

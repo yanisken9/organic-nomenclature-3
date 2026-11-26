@@ -11557,6 +11557,43 @@ function fPrepareFixedCCAlkanePrototype() {
         typeof fGetMoleculeClassification === "function" && fGetMoleculeClassification().seriesKey === "alkanes";
     } catch (_) { return false; }
   })();
+  // Curated monoalcohol additions share calibration by verified structure,
+  // without extending historical molecule-ID lists or moving native anchors.
+  const registeredMonoalcoholScale = (() => {
+    try {
+      const entry = typeof nameExamples !== "undefined" && nameExamples[selectedMol];
+      if (mode2D !== "expanded" || entry?.displayPolicy !== "namelecule-monoalcohol-20261118" ||
+          typeof fParseMolV2000 !== "function" || !Array.isArray(allAtomsTypeList) ||
+          allAtomsTypeList.length < 6 || allAtomsTypeList.length > 40 ||
+          !allAtomsTypeList.every(type => ["C", "H", "O"].includes(type))) return false;
+      const source = fParseMolV2000(entry.structure2D_Expanded);
+      if (!source || source.atoms.length !== allAtomsTypeList.length || source.bonds.length !== bondList.length ||
+          source.properties.length || source.atoms.some((atom, i) => atom.el !== allAtomsTypeList[i] ||
+            atom.charge || atom.radical || atom.isotope || atom.massDifference || atom.parity)) return false;
+      const adjacency = allAtomsTypeList.map(() => []), seen = new Set();
+      for (const [a, b, order] of bondList) {
+        if (!Number.isInteger(a) || !Number.isInteger(b) || a < 1 || b < 1 ||
+            a > adjacency.length || b > adjacency.length || a === b || order !== 1) return false;
+        const key = [Math.min(a, b), Math.max(a, b)].join("-");
+        if (seen.has(key)) return false;
+        seen.add(key); adjacency[a - 1].push(b - 1); adjacency[b - 1].push(a - 1);
+      }
+      if (source.bonds.some(([a, b, order]) => order !== 1 || !seen.has([Math.min(a, b), Math.max(a, b)].join("-"))) ||
+          bondList.length !== allAtomsTypeList.length - 1 ||
+          allAtomsTypeList.filter(type => type === "O").length !== 1 ||
+          adjacency.some((neighbors, i) => neighbors.length !== ({C: 4, H: 1, O: 2})[allAtomsTypeList[i]])) return false;
+      const oxygen = allAtomsTypeList.indexOf("O");
+      if (adjacency[oxygen].map(i => allAtomsTypeList[i]).sort().join("") !== "CH") return false;
+      const reached = new Set(), todo = [0];
+      while (todo.length) {
+        const atom = todo.pop();
+        if (reached.has(atom)) continue;
+        reached.add(atom); todo.push(...adjacency[atom]);
+      }
+      return reached.size === allAtomsTypeList.length &&
+        typeof fGetMoleculeClassification === "function" && fGetMoleculeClassification().seriesKey === "alcohol";
+    } catch (_) { return false; }
+  })();
   const esterScale = ["ethanoic_methyl_ester", "propanoic_methyl_ester", "methyl_methanoate", "isopropyl_ethanoate", "sec_butyl_ethanoate", "butyl_propanoate", "tert_butyl_methanoate", "isobutyl_2_methylpropanoate", "isopropyl_2_3_dimethylbutanoate"].includes(selectedMol);
   const carbonylScale = ["ethanal", "butanal", "propanal", "propynal", "pentanal", "methanal", "methyl_2_propanal", "dimethyl_2_3_butanal", "ethyl_2_methyl_3_pentanal", "ethyl_4_isopropyl_3_methyl_2_hexanal", "propenal", "methyl_2_propenal", "propanedial", "methyl_3_penten_2_dial", "ethyl_4_penten_4_yn_2_al", "isopropyl_2_buten_2_dial", "ethyl_2_methyl_3_hexen_2_yn_4_dial", "penten_1_one_3", "pentanone_2", "pentyn_4_one_2", "butanone", "propanone", "pentanone_3", "dimethyl_2_4_pentanone_3", "trimethyl_3_4_4_pentanone_2", "diethyl_4_5_dimethyl_2_6_heptanone_3", "penten_1_yn_4_one_3", "dimethyl_4_5_hexen_5_yn_1_one_3", "methyl_6_hepten_3_dione_2_5", "ethyl_3_methyl_4_octen_3_yn_5_dione_2_7", "isopropyl_4_dimethyl_3_6_octen_3_yn_7_dione_2_5", "methanoicacid", "propionicacid", "butanoic_acid", "propenoic_acid", "propanedioic_acid", "hydroxypropanoic_acid_2", "Oxopropanoic_acid", "aminobutanoic_acid_3", "pentanoic_acid", "oxobutanoic_acid", "dihydroxybutanedioic_acid_2_3", "methyl_2_propanoic_acid", "dimethyl_2_2_propanoic_acid", "ethyl_2_methyl_3_pentanoic_acid", "ethyl_3_isopropyl_2_dimethyl_4_5_hexanoic_acid", "methyl_2_propenoic_acid", "ethyl_2_methyl_3_penten_2_yn_4_oic_acid", "ethyl_3_isopropyl_2_dimethyl_4_5_hexadien_2_4_dioic_acid", "ethyl_2_isopropyl_3_dimethyl_6_6_hepten_2_yn_4_dioic_acid", "penten_2_yn_4_oic_acid", "hexen_2_yn_4_dioic_acid"].includes(selectedMol);
   const etherScale = ["dimethylether", "ethyl_methyl_ether", "diethyl_ether",
@@ -11564,7 +11601,7 @@ function fPrepareFixedCCAlkanePrototype() {
     "ethyl_isopropyl_ether", "butyl_methyl_ether", "ethyl_sec_butyl_ether",
     "isobutyl_isopropyl_ether", "tert_butyl_isopropyl_ether"].includes(selectedMol);
   if (mode2D !== "expanded" ||
-      (!registeredAlkaneScale && !etherScale && !carbonylScale && !esterScale && !["methane", "ethane", "propane", "butane", "pentane",
+      (!registeredAlkaneScale && !registeredMonoalcoholScale && !etherScale && !carbonylScale && !esterScale && !["methane", "ethane", "propane", "butane", "pentane",
         "methyl_2_pentane", "dimethyl_2_3_butane", "ethyl_3_dimethyl_2_5_hexane",
         "ethene", "propene", "butene_1", "butene_2", "methyl_2_propene",
         "methyl_3_butene_1", "ethyl_3_dimethyl_2_5_hexene_2",
@@ -11640,7 +11677,7 @@ function fPrepareFixedCCAlkanePrototype() {
     // Normalized drawings share the same heavy-bond unit. C-O includes
     // C=O, so methanal and methanoic acid also calibrate without any C-C.
     if (!(first === "C" && second === "C") &&
-        !((etherScale || carbonylScale || esterScale) &&
+        !((etherScale || carbonylScale || esterScale || registeredMonoalcoholScale) &&
           ((first === "C" && second === "O") || (first === "O" && second === "C"))) &&
         !(carbonylScale &&
           ((first === "C" && second === "N") || (first === "N" && second === "C")))) continue;
