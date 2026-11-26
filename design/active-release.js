@@ -30,7 +30,10 @@
     return Object.freeze({
       runtimeURL(href) {
         const url = new URL(href, document.baseURI);
-        if (url.origin === legacyEngine.origin && url.pathname === legacyEngine.pathname) url.pathname = engine.pathname;
+        if (url.origin === legacyEngine.origin && url.pathname === legacyEngine.pathname) {
+          url.pathname = engine.pathname;
+          url.searchParams.set("v", "education-completion-20261126");
+        }
         return url;
       },
       label: "Namelecule v" + release.engineVersion + " — " + release.interfaceName +

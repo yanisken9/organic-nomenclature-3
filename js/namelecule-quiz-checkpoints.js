@@ -540,7 +540,7 @@
     try {
       const spec = validateCheckpoint(context.spec);
       const adapter = types[spec.type];
-      const viewport = !!global.NameleculeGameViewport && ["alkane-game-choice-set", "monoalcohol-game-choice-set", "other-alcohol-game-choice-set"].includes(spec.type);
+      const viewport = !!global.NameleculeGameViewport && ["alkane-game-choice-set", "monoalcohol-game-choice-set", "other-alcohol-game-choice-set", "catalog-game-choice-set"].includes(spec.type);
       dialog.classList.toggle("nl-vp-dialog", viewport);
       if (adaptiveLayout) adaptiveLayout.enable(viewport);
       const optional = context.practice && supportsPractice(adapter) && isComplete(context.scenario, context.index);

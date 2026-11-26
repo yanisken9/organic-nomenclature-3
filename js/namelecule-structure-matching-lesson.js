@@ -40,6 +40,13 @@
   }
 
   function details(analysis) {
+    const family = global.NameleculeCheckpointBanks?.get(analysis.source);
+    if (family?.puzzle?.elementProfile === "acyclic-oxygen") {
+      const reason = family.series === "ether" ? "Το άτομο O συνδέει δύο ανθρακικές ομάδες." :
+        "Παρατήρησε το πλήθος και τη θέση των χαρακτηριστικών ομάδων.";
+      return { id: analysis.moleculeId, name: analysis.name.normalize("NFC"), reason,
+        hint: "Σύγκρινε την ονομασία με την ανεπτυγμένη δομή." };
+    }
     const groups = analysis.hydroxyls || (analysis.hydroxyl ? [analysis.hydroxyl] : []);
     const positions = groups.map(group => group.locant).sort((a, b) => a - b);
     const branches = analysis.branches.slice().sort((a, b) => a.locant - b.locant).map(branch =>
@@ -52,7 +59,7 @@
     if (bonds.length) reason.push("Στην κύρια αλυσίδα " + (bonds.length === 1 ? "υπάρχει " : "υπάρχουν ") +
       bonds.join(" και ") + " μεταξύ ατόμων C.");
     if (branches.length) reason.push((branches.length === 1 ? "Υπάρχει " : "Υπάρχουν ") + branches.join(" και ") + ".");
-    const hint = bonds.length ? "Έλεγξε τις θέσεις των OH και τους πολλαπλούς δεσμούς." :
+    const hint = bonds.length ? (positions.length ? "Έλεγξε τις θέσεις των OH και τους πολλαπλούς δεσμούς." : "Έλεγξε την κύρια αλυσίδα, τους πολλαπλούς δεσμούς και τις διακλαδώσεις.") :
       positions.length ? "Έλεγξε την κύρια αλυσίδα και τις θέσεις των OH." :
       branches.length ? "Έλεγξε το μήκος της κύριας αλυσίδας, το είδος και τη θέση των διακλαδώσεων." :
         "Μέτρησε τα άτομα C της κύριας αλυσίδας.";

@@ -31,7 +31,8 @@
     if (reference === undefined || reference === null) return CATALOGS.legacy;
     const value = typeof reference === "object" ? reference.revision : reference;
     const profiles = [alcoholProfile(), alcoholProfile("other-alcohols")].filter(Boolean);
-    const descriptor = Object.values(CATALOGS).concat(profiles.map(profile => profile.catalog)).find(entry => entry.id === value || entry.revision === value);
+    const bank = global.NameleculeCheckpointBanks?.get(value);
+    const descriptor = bank?.catalog || Object.values(CATALOGS).concat(profiles.map(profile => profile.catalog)).find(entry => entry.id === value || entry.revision === value);
     assert(descriptor, "Unsupported chemistry catalog revision");
     if (reference && typeof reference === "object") {
       ["id", "file", "count", "revision", "engineSHA256", "sha256"].forEach(field => {
@@ -67,6 +68,8 @@
     return alcoholSource(id) ? id : "enriched";
   }
   function validateLevelRecipe(recipe) {
+    const bank = global.NameleculeCheckpointBanks?.get(recipe.catalogRevision);
+    if (bank) return global.NameleculeCheckpointBanks.validate(recipe, bank, levelRecipeKeys);
     const source = recipeSource(recipe), levels = levelAPI(source), alcohol = alcoholSource(source);
     const descriptor = alcohol ? alcoholProfile(source).catalog : CATALOGS.enriched;
     const setIds = alcohol ? alcoholProfile(source).setIds : ["alkanes-unbranched", "alkanes-branched"];
@@ -109,6 +112,11 @@
     return JSON.stringify([recipe.setId, recipe.difficulty, recipe.generatorVersion, recipe.catalogRevision, recipe.engineSHA256, seed]);
   }
   function roundRecipe(baseRecipe, value) {
+    const bank = global.NameleculeCheckpointBanks?.get(baseRecipe.catalogRevision);
+    if (bank) {
+      const context = global.NameleculeGameLevels.forSource(bank.catalog.revision).validateContext(value);
+      return validate(Object.assign({}, baseRecipe, { level: context.level }));
+    }
     const levels = levelAPI(value && value.source), context = levels.validateContext(value);
     validate(baseRecipe);
     const source = recipeSource(baseRecipe);
@@ -245,11 +253,13 @@
     const timer = global.setTimeout(() => { timedOut = true; abort(); }, 45000);
     try {
       const loading = (async () => {
-        const input = await loadSource(controller.signal, descriptor);
+        const bank = global.NameleculeCheckpointBanks?.get(descriptor.revision);
+        const input = bank ? await global.NameleculeCheckpointBanks.load(bank, controller.signal) :
+          await loadSource(controller.signal, descriptor);
         checkSignal(controller.signal);
         // The pinned generator validates names, all twelve parts, vocabulary and
         // the numbered parent/branch graph against each unchanged source MOL.
-        global.NameleculeRepairEngine.validateGameData(global.NameleculeRepairGenerator.createGame(
+        if (!bank) global.NameleculeRepairEngine.validateGameData(global.NameleculeRepairGenerator.createGame(
           input.catalog, input.analyses, { seed: "0", difficulty: "basic" }));
         checkSignal(controller.signal);
         const verified = freeze(input);
@@ -275,6 +285,8 @@
     cache.set(cacheKey, set);
   }
   function buildSet(recipe, seed, canonicalInput) {
+    const bank = global.NameleculeCheckpointBanks?.get(recipe.catalogRevision);
+    if (bank) return global.NameleculeCheckpointBanks.repairSet(bank, recipe.level, seed, canonicalInput);
     const source = recipe.version === 2 ? recipeSource(recipe) : "legacy";
     const input = recipe.version === 2 ? levelAPI(source).createGenerationInput(canonicalInput, recipe.level) : canonicalInput;
     const game = global.NameleculeRepairEngine.validateGameData(global.NameleculeRepairGenerator.createGame(input.catalog, input.analyses,

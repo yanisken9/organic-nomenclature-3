@@ -1,15 +1,15 @@
 {
-  "scenarioVersion": 1,
+  "scenarioVersion": 2,
   "app": "mulermoc-nom-48",
-  "scenario": "Αλκένια-Ονοματολογία και διακλαδώσεις",
+  "scenario": "Αλκένια-Ονοματολογία και διακλαδώσεις — προσχέδιο 26/11/2026 — πιλότος στάσεων",
   "title": "Αλκένια-Ονοματολογία και διακλαδώσεις",
   "showStepNumbers": false,
   "reserveTitleSpace": true,
   "steps": [
     {
       "n": 1,
-      "title": "Πώς ονομάζεται ένα αλκένιο;",
-      "note": "Θα σχηματίσουμε το όνομα του αιθενίου από τρία συνθετικά. Το αιθένιο είναι το απλούστερο αλκένιο, αφού αποτελείται από δύο άτομα άνθρακα που συνδέονται με διπλό δεσμό και έχει μοριακό τύπο C<sub>2</sub>H<sub>4</sub>.",
+      "title": "Αναγνώρισε τον διπλό δεσμό",
+      "note": "Στο αιθένιο δείξε τα δύο άτομα C του C=C. Οι δύο γραμμές δηλώνουν έναν διπλό δεσμό. Ο μοριακός τύπος είναι C₂H₄.",
       "mode2D": "condensed",
       "mainChainMode": "algorithmic",
       "chainIdx": 0,
@@ -83,90 +83,13 @@
         "text": true,
         "nameClick": false
       },
-      "selectedMol": "ethene"
+      "selectedMol": "ethene",
+      "noteFormat": "text"
     },
     {
       "n": 2,
-      "title": "Πρώτο Συνθετικό",
-      "note": "Το <b>1<sup>ο</sup> συνθετικό</b> δείχνει τον αριθμό των ατόμων άνθρακα της <b>κύριας</b> ανθρακικής αλυσίδας. Στο αιθένιο η αλυσίδα έχει <b>δύο άτομα άνθρακα</b>, επομένως το πρώτο συνθετικό είναι <b>αιθ-</b>.\nΚάνε κλικ στο <b>Κανόνας συνθετικού ανθρακικής αλυσίδας</b>, για να δεις τα συνθετικά και για άλλο αριθμό ατόμων C.",
-      "mode2D": "condensed",
-      "mainChainMode": "algorithmic",
-      "chainIdx": 0,
-      "etherNamingMode": "iupac",
-      "nameAnalysisMode": "compCarbonsCount",
-      "selectedRule": null,
-      "style2D": {
-        "atomColors": true,
-        "colorMode": "atom",
-        "zigzag": false,
-        "zoom": 2
-      },
-      "styleName": {
-        "box": true,
-        "cross": true,
-        "etherNaming": "iupac",
-        "panelOpen": true,
-        "hidden": [
-          "comp6",
-          "comp9"
-        ]
-      },
-      "styleHighlight": {
-        "bondAtoms": false,
-        "numberingAtoms": true,
-        "numberingBonds": true
-      },
-      "styleText": {
-        "fontSizePx": null,
-        "textWidthPx": null,
-        "columns": null
-      },
-      "audio": {
-        "narrate": false
-      },
-      "menuSubset": [],
-      "menuGroups": [
-        "molecules"
-      ],
-      "view3D": {
-        "style": "ballnstick",
-        "spin": false,
-        "showH": true,
-        "atomSymbols": true,
-        "moveto": null
-      },
-      "show": {
-        "menu": false,
-        "viewerButtons": false,
-        "viewerSettings": false,
-        "viewers": {
-          "2D": true,
-          "3D": false
-        },
-        "viewerMaxHeight": null,
-        "viewerBothHeight": null,
-        "controls": {
-          "2D": false,
-          "3D": false
-        },
-        "save": {
-          "2D": false,
-          "3D": false
-        },
-        "naming": true,
-        "nameSettings": false,
-        "nameEye": false,
-        "audio": false,
-        "rule": true,
-        "text": true,
-        "nameClick": false
-      },
-      "selectedMol": "ethene"
-    },
-    {
-      "n": 3,
-      "title": "Δεύτερο Συνθετικό",
-      "note": "Το <b>2<sup>ο</sup> συνθετικό</b> δείχνει το είδος των δεσμών μεταξύ των ατόμων άνθρακα. Στο αιθένιο υπάρχει <b>ένας διπλός δεσμός C=C</b>, επομένως χρησιμοποιούμε το συνθετικό <b>-εν-</b>.\nΤα άκυκλα αλκένια με έναν διπλό δεσμό έχουν γενικό μοριακό τύπο C<sub>ν</sub>H<sub>2ν</sub>, με ν ≥ 2.\nΚάνε κλικ στον <b>Κανόνας συνθετικού τύπου δεσμών</b>, για να δεις τα συνθετικά και σε άλλες περιπτώσεις δεσμών μεταξύ ατόμων C.",
+      "title": "Από τη δομή στα συνθετικά του ονόματος",
+      "note": "Το αιθ- δηλώνει δύο άτομα C της κύριας αλυσίδας, το -εν- δηλώνει τον διπλό δεσμό μεταξύ ατόμων C και το -ιο ολοκληρώνει το όνομα.",
       "mode2D": "condensed",
       "mainChainMode": "algorithmic",
       "chainIdx": 0,
@@ -238,87 +161,13 @@
         "text": true,
         "nameClick": false
       },
-      "selectedMol": "ethene"
+      "selectedMol": "ethene",
+      "noteFormat": "text"
     },
     {
-      "n": 4,
-      "title": "Τρίτο Συνθετικό",
-      "note": "Το <b>3<sup>ο</sup> συνθετικό</b> δηλώνει την χημική τάξη της ένωσης. Το αιθένιο περιέχει μόνο άνθρακα και υδρογόνο, άρα είναι <b>υδρογονάνθρακας</b> και η κατάληξη είναι <b>-ιο</b>. \nΚάνε κλικ στο <b>Κανόνας συνθετικού χημικής τάξης</b>, για να δεις τις καταλήξεις και άλλων χημικών τάξεων.",
-      "mode2D": "condensed",
-      "mainChainMode": "algorithmic",
-      "chainIdx": 0,
-      "etherNamingMode": "iupac",
-      "nameAnalysisMode": "compSuffix",
-      "selectedRule": null,
-      "style2D": {
-        "atomColors": true,
-        "colorMode": "atom",
-        "zigzag": false,
-        "zoom": 2
-      },
-      "styleName": {
-        "box": true,
-        "cross": true,
-        "etherNaming": "iupac",
-        "panelOpen": true,
-        "hidden": []
-      },
-      "styleHighlight": {
-        "bondAtoms": false,
-        "numberingAtoms": true,
-        "numberingBonds": true
-      },
-      "styleText": {
-        "fontSizePx": null,
-        "textWidthPx": null,
-        "columns": null
-      },
-      "audio": {
-        "narrate": false
-      },
-      "menuSubset": [],
-      "menuGroups": [
-        "molecules"
-      ],
-      "view3D": {
-        "style": "ballnstick",
-        "spin": false,
-        "showH": true,
-        "atomSymbols": true,
-        "moveto": null
-      },
-      "show": {
-        "menu": false,
-        "viewerButtons": false,
-        "viewerSettings": false,
-        "viewers": {
-          "2D": true,
-          "3D": false
-        },
-        "viewerMaxHeight": null,
-        "viewerBothHeight": null,
-        "controls": {
-          "2D": false,
-          "3D": false
-        },
-        "save": {
-          "2D": false,
-          "3D": false
-        },
-        "naming": true,
-        "nameSettings": false,
-        "nameEye": false,
-        "audio": false,
-        "rule": true,
-        "text": true,
-        "nameClick": false
-      },
-      "selectedMol": "ethene"
-    },
-    {
-      "n": 5,
-      "title": "Διαφορετικές 2D Αναπαραστάσεις Μορίων",
-      "note": "Ένα μόριο μπορεί να αναπαρίσταται με διαφορετικές μορφές 2D συντακτικών τύπων·\n<b>α) συνεπτυγμένη</b>\n<b>β) ανεπτυγμένη</b>\n<b>γ) σκελετική μορφή</b>\nΕπίλεξε τις διαφορετικές αναπαραστάσεις για το αιθένιο. Εντόπισε τον διπλό δεσμό σε καθεμία και επίλεξε κάθε συνθετικό της ονομασίας, για να δεις σε ποιο χαρακτηριστικό του μορίου αντιστοιχεί.",
+      "n": 3,
+      "title": "Το ίδιο αιθένιο σε τρεις μορφές",
+      "note": "Βρες τον ίδιο C=C στον συνεπτυγμένο, στον ανεπτυγμένο και στον σκελετικό τύπο. Εξήγησε ποιες πληροφορίες για τα H χρειάζεται να συμπεράνεις στον σκελετό.",
       "mode2D": "condensed",
       "mainChainMode": "algorithmic",
       "chainIdx": 0,
@@ -364,7 +213,7 @@
       },
       "show": {
         "menu": false,
-        "viewerButtons": false,
+        "viewerButtons": true,
         "viewerSettings": false,
         "viewers": {
           "2D": true,
@@ -388,12 +237,13 @@
         "text": true,
         "nameClick": true
       },
-      "selectedMol": "ethene"
+      "selectedMol": "ethene",
+      "noteFormat": "text"
     },
     {
-      "n": 6,
-      "title": "Θέση διπλού δεσμού",
-      "note": "Σύγκρινε τα δύο βουτένια από το μενού, τα οποία έχουν τέσσερα άτομα άνθρακα, αλλά διαφορετική θέση διπλού δεσμού. \nΑριθμούμε από το άκρο που του δίνει τον μικρότερο αριθμό. \nΗ θέση του διπλού δεσμού είναι ο μικρότερος αριθμός από τα δύο άτομα C που τον σχηματίζουν, οπότε προκύπτουν τα ονόματα <b>1-βουτένιο</b> ή <b>2-βουτένιο</b>.",
+      "n": 4,
+      "title": "Η θέση του C=C",
+      "note": "Στο 1-βουτένιο ο μικρότερος αριθμός των δύο ατόμων C του διπλού δεσμού είναι 1. Σύγκρινε νοερά τις θέσεις 1 και 3 από τα αντίθετα άκρα. Από το μενού σύγκρινε το αιθένιο, το προπένιο και το 1-βουτένιο πριν συνεχίσεις.",
       "mode2D": "condensed",
       "mainChainMode": "algorithmic",
       "chainIdx": 0,
@@ -427,8 +277,9 @@
         "narrate": false
       },
       "menuSubset": [
-        "butene_1",
-        "butene_2"
+        "ethene",
+        "propene",
+        "butene_1"
       ],
       "menuGroups": [
         "molecules"
@@ -466,17 +317,194 @@
         "text": true,
         "nameClick": true
       },
-      "selectedMol": "butene_1"
+      "selectedMol": "butene_1",
+      "noteFormat": "text"
+    },
+    {
+      "n": 5,
+      "title": "Στάση εξάσκησης 1",
+      "note": "Διάλεξε παιχνίδι. Ολοκλήρωσε τρία διαφορετικά μόρια σε κάθε υποχρεωτικό επίπεδο.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "none",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": true,
+        "viewerButtons": true,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": null,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "butene_1",
+      "noteFormat": "text",
+      "checkpoint": {
+        "id": "alkenes-foundations",
+        "type": "catalog-game-choice-set",
+        "version": 1,
+        "round": {
+          "version": 2,
+          "setId": "alkenes-foundations",
+          "difficulty": "basic",
+          "roundCount": 3,
+          "generatorVersion": "1.0.0",
+          "catalogRevision": "83fb31b42110175c31c385b2c0a54380381290a3f931a41970def19b53b80464",
+          "engineSHA256": "3f9382b45535ab101546fc70fe6c7264efcfe5ff4b6ea15deb9c4e80a38a5306",
+          "policyVersion": "alkenes-levels-v1",
+          "allowedLevels": [
+            1
+          ],
+          "requiredLevels": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "n": 6,
+      "title": "Η κύρια αλυσίδα περιλαμβάνει τον C=C",
+      "note": "Στο 2-μεθυλοπροπένιο μέτρησε τρία άτομα C στην κύρια αλυσίδα και τέσσερα συνολικά. Εντόπισε το άτομο C που φέρει τη μεθυλομάδα.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compCarbonsCount",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": [
+          "comp0",
+          "comp1"
+        ]
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": null,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": false,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "methyl_2_propene",
+      "noteFormat": "text"
     },
     {
       "n": 7,
-      "title": "Διακλαδισμένο αλκένιο",
-      "note": "Ξεκινάμε με το απλούστερο παράδειγμα. Για αυτά τα αλκένια επιλέγουμε τη <b>μεγαλύτερη ανθρακική αλυσίδα που περιλαμβάνει τον διπλό δεσμό</b>. Εδώ η κύρια αλυσίδα έχει <b>τρία άτομα άνθρακα</b>, γι’ αυτό το πρώτο συνθετικό είναι <b>προπ-</b>. Το μόριο έχει συνολικά τέσσερις άνθρακες, αλλά ο ένας ανήκει σε διακλάδωση.",
+      "title": "Δύο πληροφορίες σε ένα πρόθεμα",
+      "note": "Στο 2-μεθυλο- το 2 δηλώνει το σημείο σύνδεσης και το μεθυλο- το είδος της διακλάδωσης. Εξήγησε γιατί ο κύριος διπλός δεσμός έχει τη μοναδική δυνατή θέση.",
       "mode2D": "condensed",
       "mainChainMode": "algorithmic",
       "chainIdx": 0,
       "etherNamingMode": "iupac",
-      "nameAnalysisMode": "compCarbonsCount",
+      "nameAnalysisMode": "compSecondSub1",
       "selectedRule": null,
       "style2D": {
         "atomColors": true,
@@ -489,10 +517,7 @@
         "cross": false,
         "etherNaming": "iupac",
         "panelOpen": false,
-        "hidden": [
-          "comp0",
-          "comp1"
-        ]
+        "hidden": []
       },
       "styleHighlight": {
         "bondAtoms": false,
@@ -540,21 +565,22 @@
         "nameSettings": false,
         "nameEye": false,
         "audio": false,
-        "rule": false,
+        "rule": true,
         "text": true,
         "nameClick": true
       },
-      "selectedMol": "methyl_2_propene"
+      "selectedMol": "methyl_2_propene",
+      "noteFormat": "text"
     },
     {
       "n": 8,
-      "title": "Θέση διακλάδωσης",
-      "note": "Αριθμούμε την κύρια αλυσίδα ξεκινώντας από το άκρο που βρίσκεται πιο κοντά στον διπλό δεσμό. Η διακλάδωση συνδέεται με τον <b>άνθρακα 2</b>. Ο αριθμός <b>2-</b> μπροστά από το όνομά της δηλώνει αυτή τη θέση.",
+      "title": "Πρώτα η θέση του διπλού",
+      "note": "Στο 3-μεθυλο-1-βουτένιο σύγκρινε τη θέση 1 του C=C με τη θέση 3 στην αντίθετη αρίθμηση. Η μικρότερη θέση του C=C προηγείται από τη θέση του μεθυλίου.",
       "mode2D": "condensed",
       "mainChainMode": "algorithmic",
       "chainIdx": 0,
       "etherNamingMode": "iupac",
-      "nameAnalysisMode": "compNumber1",
+      "nameAnalysisMode": "compBondPos",
       "selectedRule": null,
       "style2D": {
         "atomColors": true,
@@ -568,6 +594,7 @@
         "etherNaming": "iupac",
         "panelOpen": false,
         "hidden": [
+          "comp0",
           "comp1"
         ]
       },
@@ -621,17 +648,18 @@
         "text": true,
         "nameClick": true
       },
-      "selectedMol": "methyl_2_propene"
+      "selectedMol": "methyl_3_butene_1",
+      "noteFormat": "text"
     },
     {
       "n": 9,
-      "title": "Πρόθεμα διακλάδωσης",
-      "note": "Η επισημασμένη διακλάδωση έχει <b>έναν άνθρακα</b> και είναι μεθυλομάδα, <b>–CH₃</b>. Στο όνομα χρησιμοποιούμε το πρόθεμα <b>μεθυλο-</b>. Η θέση και ο τύπος της γράφονται μαζί ως <b>2-μεθυλο-</b>.\nΚάνε κλικ στο <b>Ονόματα αλκυλίων και προθέματα</b>, για να δεις και τα προθέματα των άλλων αλκυλίων, που συνήθως εμφανίζονται σε οργανικά μόρια.",
-      "mode2D": "condensed",
+      "title": "Σύνδεσε όνομα και σκελετό",
+      "note": "Στον σκελετικό τύπο δείξε χωριστά το C=C και το μεθύλιο. Στον συνεπτυγμένο τύπο βρες τα ίδια σημεία και εξήγησε τι σημαίνει κάθε αριθμός.",
+      "mode2D": "skeletal",
       "mainChainMode": "algorithmic",
       "chainIdx": 0,
       "etherNamingMode": "iupac",
-      "nameAnalysisMode": "compSecondSub1",
+      "nameAnalysisMode": "none",
       "selectedRule": null,
       "style2D": {
         "atomColors": true,
@@ -672,7 +700,7 @@
       },
       "show": {
         "menu": false,
-        "viewerButtons": false,
+        "viewerButtons": true,
         "viewerSettings": false,
         "viewers": {
           "2D": true,
@@ -692,21 +720,22 @@
         "nameSettings": false,
         "nameEye": false,
         "audio": false,
-        "rule": true,
+        "rule": false,
         "text": true,
         "nameClick": true
       },
-      "selectedMol": "methyl_2_propene"
+      "selectedMol": "methyl_3_butene_1",
+      "noteFormat": "text"
     },
     {
       "n": 10,
-      "title": "Ολοκλήρωση ονόματος",
-      "note": "Συνδυάζουμε τη θέση και το όνομα της διακλάδωσης με το όνομα της κύριας αλυσίδας και έτσι προκύπτει το όνομα <b>2-μεθυλοπροπένιο</b>. Για το προπένιο δεν χρειάζεται να γράψουμε αριθμό θέσης διπλού δεσμού, επειδή στην αλυσίδα των τριών ατόμων C η θέση του προσδιορίζεται χωρίς αμφιβολία. Επίλεξε τα συνθετικά για να δεις την αντιστοίχισή τους.",
+      "title": "Διάλεξε αλυσίδα στο μεγαλύτερο μόριο",
+      "note": "Ακολούθησε την επισημασμένη αλυσίδα που περιέχει τον C=C. Μέτρησε τα έξι άτομα C και εντόπισε τη θέση 2 του διπλού δεσμού.",
       "mode2D": "condensed",
       "mainChainMode": "algorithmic",
-      "chainIdx": 0,
+      "chainIdx": 1,
       "etherNamingMode": "iupac",
-      "nameAnalysisMode": "none",
+      "nameAnalysisMode": "compBondPos",
       "selectedRule": null,
       "style2D": {
         "atomColors": true,
@@ -719,7 +748,12 @@
         "cross": false,
         "etherNaming": "iupac",
         "panelOpen": false,
-        "hidden": []
+        "hidden": [
+          "comp0",
+          "comp1",
+          "comp2",
+          "comp3"
+        ]
       },
       "styleHighlight": {
         "bondAtoms": false,
@@ -771,639 +805,13 @@
         "text": true,
         "nameClick": true
       },
-      "selectedMol": "methyl_2_propene"
+      "selectedMol": "ethyl_3_dimethyl_2_5_hexene_2",
+      "noteFormat": "text"
     },
     {
       "n": 11,
-      "title": "Επιλογή κύριας αλυσίδας",
-      "note": "Στο επόμενο μόριο επιλέγουμε την κύρια αλυσίδα που περιέχει τον διπλό δεσμό. Έχει <b>τέσσερα άτομα άνθρακα</b>, άρα το πρώτο συνθετικό είναι <b>βουτ-</b>. Ο πέμπτος άνθρακας ανήκει στη μεθυλομάδα.",
-      "mode2D": "condensed",
-      "mainChainMode": "algorithmic",
-      "chainIdx": 0,
-      "etherNamingMode": "iupac",
-      "nameAnalysisMode": "compCarbonsCount",
-      "selectedRule": null,
-      "style2D": {
-        "atomColors": true,
-        "colorMode": "atom",
-        "zigzag": false,
-        "zoom": 2
-      },
-      "styleName": {
-        "box": true,
-        "cross": false,
-        "etherNaming": "iupac",
-        "panelOpen": false,
-        "hidden": [
-          "comp0",
-          "comp1",
-          "comp4"
-        ]
-      },
-      "styleHighlight": {
-        "bondAtoms": false,
-        "numberingAtoms": true,
-        "numberingBonds": true
-      },
-      "styleText": {
-        "fontSizePx": null,
-        "textWidthPx": null,
-        "columns": null
-      },
-      "audio": {
-        "narrate": false
-      },
-      "menuSubset": [],
-      "menuGroups": [
-        "molecules"
-      ],
-      "view3D": {
-        "style": "ballnstick",
-        "spin": false,
-        "showH": true,
-        "atomSymbols": true,
-        "moveto": null
-      },
-      "show": {
-        "menu": false,
-        "viewerButtons": false,
-        "viewerSettings": false,
-        "viewers": {
-          "2D": true,
-          "3D": false
-        },
-        "viewerMaxHeight": null,
-        "viewerBothHeight": null,
-        "controls": {
-          "2D": true,
-          "3D": false
-        },
-        "save": {
-          "2D": false,
-          "3D": false
-        },
-        "naming": true,
-        "nameSettings": false,
-        "nameEye": false,
-        "audio": false,
-        "rule": false,
-        "text": true,
-        "nameClick": true
-      },
-      "selectedMol": "methyl_3_butene_1"
-    },
-    {
-      "n": 12,
-      "title": "Αρίθμηση κύριας αλυσίδας",
-      "note": "Η σωστή φορά αρίθμησης δίνει στον διπλό δεσμό τη θέση <b>1</b>. Αν ξεκινούσαμε από το αντίθετο άκρο, θα έπαιρνε τη θέση 3. Η θέση του διπλού δεσμού προηγείται της προτίμησης για μικρότερη θέση διακλάδωσης, οπότε δεν αντιστρέφουμε την αρίθμηση για να πάρει η μεθυλομάδα τη θέση 2.",
-      "mode2D": "condensed",
-      "mainChainMode": "algorithmic",
-      "chainIdx": 0,
-      "etherNamingMode": "iupac",
-      "nameAnalysisMode": "compBondPos",
-      "selectedRule": null,
-      "style2D": {
-        "atomColors": true,
-        "colorMode": "atom",
-        "zigzag": false,
-        "zoom": 2
-      },
-      "styleName": {
-        "box": true,
-        "cross": false,
-        "etherNaming": "iupac",
-        "panelOpen": false,
-        "hidden": [
-          "comp0",
-          "comp1"
-        ]
-      },
-      "styleHighlight": {
-        "bondAtoms": false,
-        "numberingAtoms": true,
-        "numberingBonds": true
-      },
-      "styleText": {
-        "fontSizePx": null,
-        "textWidthPx": null,
-        "columns": null
-      },
-      "audio": {
-        "narrate": false
-      },
-      "menuSubset": [],
-      "menuGroups": [
-        "molecules"
-      ],
-      "view3D": {
-        "style": "ballnstick",
-        "spin": false,
-        "showH": true,
-        "atomSymbols": true,
-        "moveto": null
-      },
-      "show": {
-        "menu": false,
-        "viewerButtons": false,
-        "viewerSettings": false,
-        "viewers": {
-          "2D": true,
-          "3D": false
-        },
-        "viewerMaxHeight": null,
-        "viewerBothHeight": null,
-        "controls": {
-          "2D": true,
-          "3D": false
-        },
-        "save": {
-          "2D": false,
-          "3D": false
-        },
-        "naming": true,
-        "nameSettings": false,
-        "nameEye": false,
-        "audio": false,
-        "rule": false,
-        "text": true,
-        "nameClick": true
-      },
-      "selectedMol": "methyl_3_butene_1"
-    },
-    {
-      "n": 13,
-      "title": "Θέση διακλάδωσης και πλήρες όνομα",
-      "note": "Με την αρίθμηση που ήδη επιλέξαμε, η μεθυλομάδα συνδέεται με τον <b>άνθρακα 3</b>. Ο αριθμός <b>3-</b> αφορά τη μεθυλομάδα, ενώ το <b>-1-</b> αφορά τον διπλό δεσμό. Οι δύο αριθμοί περιγράφουν διαφορετικά χαρακτηριστικά.\nΤο πλήρες όνομα είναι <b>3-μεθυλο-1-βουτένιο</b>· μεθυλομάδα στη θέση 3, που σημαίνει κύρια αλυσίδα τεσσάρων C και διπλός δεσμός στη θέση 1. \nΕπίλεξε χωριστά τα <b>3-</b>, <b>μεθυλο</b> και <b>-1-</b> και παρατήρησε τι επισημαίνεται.",
-      "mode2D": "condensed",
-      "mainChainMode": "algorithmic",
-      "chainIdx": 0,
-      "etherNamingMode": "iupac",
-      "nameAnalysisMode": "none",
-      "selectedRule": null,
-      "style2D": {
-        "atomColors": true,
-        "colorMode": "atom",
-        "zigzag": false,
-        "zoom": 2
-      },
-      "styleName": {
-        "box": true,
-        "cross": false,
-        "etherNaming": "iupac",
-        "panelOpen": false,
-        "hidden": []
-      },
-      "styleHighlight": {
-        "bondAtoms": false,
-        "numberingAtoms": true,
-        "numberingBonds": true
-      },
-      "styleText": {
-        "fontSizePx": null,
-        "textWidthPx": null,
-        "columns": null
-      },
-      "audio": {
-        "narrate": false
-      },
-      "menuSubset": [],
-      "menuGroups": [
-        "molecules"
-      ],
-      "view3D": {
-        "style": "ballnstick",
-        "spin": false,
-        "showH": true,
-        "atomSymbols": true,
-        "moveto": null
-      },
-      "show": {
-        "menu": false,
-        "viewerButtons": false,
-        "viewerSettings": false,
-        "viewers": {
-          "2D": true,
-          "3D": false
-        },
-        "viewerMaxHeight": null,
-        "viewerBothHeight": null,
-        "controls": {
-          "2D": true,
-          "3D": false
-        },
-        "save": {
-          "2D": false,
-          "3D": false
-        },
-        "naming": true,
-        "nameSettings": false,
-        "nameEye": false,
-        "audio": false,
-        "rule": false,
-        "text": true,
-        "nameClick": true
-      },
-      "selectedMol": "methyl_3_butene_1"
-    },
-    {
-      "n": 14,
-      "title": "Περισσότερες διακλαδώσεις",
-      "note": "Το μεγάλο μόριο έχει συνολικά <b>δέκα άτομα άνθρακα</b>. Η μεγαλύτερη ανθρακική αλυσίδα που περιλαμβάνει τον διπλό δεσμό έχει όμως <b>έξι</b>, άρα χρησιμοποιούμε το συνθετικό <b>εξ-</b>. Οι υπόλοιποι τέσσερις άνθρακες ανήκουν στις διακλαδώσεις. Ακολούθησε τους έξι αριθμημένους άνθρακες.",
-      "mode2D": "condensed",
-      "mainChainMode": "algorithmic",
-      "chainIdx": 1,
-      "etherNamingMode": "iupac",
-      "nameAnalysisMode": "compCarbonsCount",
-      "selectedRule": null,
-      "style2D": {
-        "atomColors": true,
-        "colorMode": "atom",
-        "zigzag": false,
-        "zoom": 2
-      },
-      "styleName": {
-        "box": true,
-        "cross": false,
-        "etherNaming": "iupac",
-        "panelOpen": false,
-        "hidden": [
-          "comp0",
-          "comp1",
-          "comp2",
-          "comp3",
-          "comp4"
-        ]
-      },
-      "styleHighlight": {
-        "bondAtoms": false,
-        "numberingAtoms": true,
-        "numberingBonds": true
-      },
-      "styleText": {
-        "fontSizePx": null,
-        "textWidthPx": null,
-        "columns": null
-      },
-      "audio": {
-        "narrate": false
-      },
-      "menuSubset": [],
-      "menuGroups": [
-        "molecules"
-      ],
-      "view3D": {
-        "style": "ballnstick",
-        "spin": false,
-        "showH": true,
-        "atomSymbols": true,
-        "moveto": null
-      },
-      "show": {
-        "menu": false,
-        "viewerButtons": false,
-        "viewerSettings": false,
-        "viewers": {
-          "2D": true,
-          "3D": false
-        },
-        "viewerMaxHeight": null,
-        "viewerBothHeight": null,
-        "controls": {
-          "2D": true,
-          "3D": false
-        },
-        "save": {
-          "2D": false,
-          "3D": false
-        },
-        "naming": true,
-        "nameSettings": false,
-        "nameEye": false,
-        "audio": false,
-        "rule": false,
-        "text": true,
-        "nameClick": true
-      },
-      "selectedMol": "ethyl_3_dimethyl_2_5_hexene_2"
-    },
-    {
-      "n": 15,
-      "title": "Αρίθμηση κύριας αλυσίδας",
-      "note": "Η μία φορά αρίθμησης δίνει στον διπλό δεσμό τη θέση <b>2</b>, ενώ η αντίθετη τη θέση 4. Επιλέγουμε τη θέση <b>2</b> και κρατάμε αυτή την αρίθμηση για όλες τις διακλαδώσεις. Η κύρια αλυσίδα ονομάζεται <b>2-εξένιο</b>.",
-      "mode2D": "condensed",
-      "mainChainMode": "algorithmic",
-      "chainIdx": 1,
-      "etherNamingMode": "iupac",
-      "nameAnalysisMode": "compBondPos",
-      "selectedRule": null,
-      "style2D": {
-        "atomColors": true,
-        "colorMode": "atom",
-        "zigzag": false,
-        "zoom": 2
-      },
-      "styleName": {
-        "box": true,
-        "cross": false,
-        "etherNaming": "iupac",
-        "panelOpen": false,
-        "hidden": [
-          "comp0",
-          "comp1",
-          "comp2",
-          "comp3"
-        ]
-      },
-      "styleHighlight": {
-        "bondAtoms": false,
-        "numberingAtoms": true,
-        "numberingBonds": true
-      },
-      "styleText": {
-        "fontSizePx": null,
-        "textWidthPx": null,
-        "columns": null
-      },
-      "audio": {
-        "narrate": false
-      },
-      "menuSubset": [],
-      "menuGroups": [
-        "molecules"
-      ],
-      "view3D": {
-        "style": "ballnstick",
-        "spin": false,
-        "showH": true,
-        "atomSymbols": true,
-        "moveto": null
-      },
-      "show": {
-        "menu": false,
-        "viewerButtons": false,
-        "viewerSettings": false,
-        "viewers": {
-          "2D": true,
-          "3D": false
-        },
-        "viewerMaxHeight": null,
-        "viewerBothHeight": null,
-        "controls": {
-          "2D": true,
-          "3D": false
-        },
-        "save": {
-          "2D": false,
-          "3D": false
-        },
-        "naming": true,
-        "nameSettings": false,
-        "nameEye": false,
-        "audio": false,
-        "rule": false,
-        "text": true,
-        "nameClick": true
-      },
-      "selectedMol": "ethyl_3_dimethyl_2_5_hexene_2"
-    },
-    {
-      "n": 16,
-      "title": "Θέση διακλάδωσης",
-      "note": "Στον <b>άνθρακα 3</b> συνδέεται μία διακλάδωση με δύο άνθρακες. Ο αριθμός <b>3-</b> δηλώνει τη θέση σύνδεσής της με την κύρια αλυσίδα. Μην τον συγχέεις με τη θέση 2 του διπλού δεσμού.",
-      "mode2D": "condensed",
-      "mainChainMode": "algorithmic",
-      "chainIdx": 1,
-      "etherNamingMode": "iupac",
-      "nameAnalysisMode": "compNumber1",
-      "selectedRule": null,
-      "style2D": {
-        "atomColors": true,
-        "colorMode": "atom",
-        "zigzag": false,
-        "zoom": 2
-      },
-      "styleName": {
-        "box": true,
-        "cross": false,
-        "etherNaming": "iupac",
-        "panelOpen": false,
-        "hidden": [
-          "comp1",
-          "comp2",
-          "comp3"
-        ]
-      },
-      "styleHighlight": {
-        "bondAtoms": false,
-        "numberingAtoms": true,
-        "numberingBonds": true
-      },
-      "styleText": {
-        "fontSizePx": null,
-        "textWidthPx": null,
-        "columns": null
-      },
-      "audio": {
-        "narrate": false
-      },
-      "menuSubset": [],
-      "menuGroups": [
-        "molecules"
-      ],
-      "view3D": {
-        "style": "ballnstick",
-        "spin": false,
-        "showH": true,
-        "atomSymbols": true,
-        "moveto": null
-      },
-      "show": {
-        "menu": false,
-        "viewerButtons": false,
-        "viewerSettings": false,
-        "viewers": {
-          "2D": true,
-          "3D": false
-        },
-        "viewerMaxHeight": null,
-        "viewerBothHeight": null,
-        "controls": {
-          "2D": true,
-          "3D": false
-        },
-        "save": {
-          "2D": false,
-          "3D": false
-        },
-        "naming": true,
-        "nameSettings": false,
-        "nameEye": false,
-        "audio": false,
-        "rule": false,
-        "text": true,
-        "nameClick": true
-      },
-      "selectedMol": "ethyl_3_dimethyl_2_5_hexene_2"
-    },
-    {
-      "n": 17,
-      "title": "Πρόθεμα διακλάδωσης",
-      "note": "Η επισημασμένη ομάδα είναι <b>–CH₂–CH₃</b>, που περιέχει δύο άτομα C και λέγεται αιθυλομάδα. Γράφουμε <b>3-αιθυλο-</b>. Οι δύο άνθρακές της δεν προστίθενται στο <b>εξ-</b>, που μετρά μόνο τους άνθρακες της κύριας αλυσίδας.\nΚάνε κλικ στο <b>Ονόματα αλκυλίων και προθέματα</b>, για να δεις και τα προθέματα των άλλων αλκυλίων, που συνήθως εμφανίζονται σε οργανικά μόρια.",
-      "mode2D": "condensed",
-      "mainChainMode": "algorithmic",
-      "chainIdx": 0,
-      "etherNamingMode": "iupac",
-      "nameAnalysisMode": "compSecondSub1",
-      "selectedRule": null,
-      "style2D": {
-        "atomColors": true,
-        "colorMode": "atom",
-        "zigzag": false,
-        "zoom": 2
-      },
-      "styleName": {
-        "box": true,
-        "cross": false,
-        "etherNaming": "iupac",
-        "panelOpen": false,
-        "hidden": [
-          "comp2",
-          "comp3"
-        ]
-      },
-      "styleHighlight": {
-        "bondAtoms": false,
-        "numberingAtoms": true,
-        "numberingBonds": true
-      },
-      "styleText": {
-        "fontSizePx": null,
-        "textWidthPx": null,
-        "columns": null
-      },
-      "audio": {
-        "narrate": false
-      },
-      "menuSubset": [],
-      "menuGroups": [
-        "molecules"
-      ],
-      "view3D": {
-        "style": "ballnstick",
-        "spin": false,
-        "showH": true,
-        "atomSymbols": true,
-        "moveto": null
-      },
-      "show": {
-        "menu": false,
-        "viewerButtons": false,
-        "viewerSettings": false,
-        "viewers": {
-          "2D": true,
-          "3D": false
-        },
-        "viewerMaxHeight": null,
-        "viewerBothHeight": null,
-        "controls": {
-          "2D": true,
-          "3D": false
-        },
-        "save": {
-          "2D": false,
-          "3D": false
-        },
-        "naming": true,
-        "nameSettings": false,
-        "nameEye": false,
-        "audio": false,
-        "rule": true,
-        "text": true,
-        "nameClick": true
-      },
-      "selectedMol": "ethyl_3_dimethyl_2_5_hexene_2"
-    },
-    {
-      "n": 18,
-      "title": "Θέσεις διακλαδώσεων",
-      "note": "Υπάρχουν ακόμη δύο διακλαδώσεις <b>–CH₃</b> που είναι συνδεδεμένες με τα άτομα άνθρακα <b>2</b> και <b>5</b>. Γράφουμε και τις δύο θέσεις, χωρισμένες με κόμμα ως <b>2,5-</b>. \nΤο <b>2,5</b> δεν είναι φυσικά δεκαδικός αριθμός.",
-      "mode2D": "condensed",
-      "mainChainMode": "algorithmic",
-      "chainIdx": 0,
-      "etherNamingMode": "iupac",
-      "nameAnalysisMode": "compNumber2",
-      "selectedRule": null,
-      "style2D": {
-        "atomColors": true,
-        "colorMode": "atom",
-        "zigzag": false,
-        "zoom": 2
-      },
-      "styleName": {
-        "box": true,
-        "cross": false,
-        "etherNaming": "iupac",
-        "panelOpen": false,
-        "hidden": [
-          "comp3"
-        ]
-      },
-      "styleHighlight": {
-        "bondAtoms": false,
-        "numberingAtoms": true,
-        "numberingBonds": true
-      },
-      "styleText": {
-        "fontSizePx": null,
-        "textWidthPx": null,
-        "columns": null
-      },
-      "audio": {
-        "narrate": false
-      },
-      "menuSubset": [],
-      "menuGroups": [
-        "molecules"
-      ],
-      "view3D": {
-        "style": "ballnstick",
-        "spin": false,
-        "showH": true,
-        "atomSymbols": true,
-        "moveto": null
-      },
-      "show": {
-        "menu": false,
-        "viewerButtons": false,
-        "viewerSettings": false,
-        "viewers": {
-          "2D": true,
-          "3D": false
-        },
-        "viewerMaxHeight": null,
-        "viewerBothHeight": null,
-        "controls": {
-          "2D": true,
-          "3D": false
-        },
-        "save": {
-          "2D": false,
-          "3D": false
-        },
-        "naming": true,
-        "nameSettings": false,
-        "nameEye": false,
-        "audio": false,
-        "rule": false,
-        "text": true,
-        "nameClick": true
-      },
-      "selectedMol": "ethyl_3_dimethyl_2_5_hexene_2"
-    },
-    {
-      "n": 19,
-      "title": "Δήλωση όμοιων διακλαδώσεων",
-      "note": "Επειδή οι μεθυλομάδες είναι <b>δύο και ίδιες</b>, χρησιμοποιούμε το πολλαπλασιαστικό πρόθεμα <b>δι-</b> οπότε προκύπτει το <b>2,5-διμεθυλο-</b>. \nΣτον ανεπτυγμένο τύπο επισημαίνονται οι δύο μεθυλομάδες με τα Η τους. \nΕπίλεξε και το <b>αιθυλο</b> για να συγκρίνεις τις ομάδες.",
+      "title": "Θέσεις και πλήθος διακλαδώσεων",
+      "note": "Ξεχώρισε το αιθύλιο στη θέση 3 από τα δύο μεθύλια στις θέσεις 2 και 5. Στον ανεπτυγμένο τύπο αντιστοίχισε κάθε κλάδο σε έναν αριθμό.",
       "mode2D": "expanded",
       "mainChainMode": "algorithmic",
       "chainIdx": 0,
@@ -1449,6 +857,92 @@
       },
       "show": {
         "menu": false,
+        "viewerButtons": true,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": null,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": false,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "ethyl_3_dimethyl_2_5_hexene_2",
+      "noteFormat": "text"
+    },
+    {
+      "n": 12,
+      "title": "Σύνθεση του πλήρους ονόματος",
+      "note": "Το αιθυλο- προηγείται αλφαβητικά του μεθυλο-. Το δι- δηλώνει πλήθος και δεν αλλάζει τη σειρά. Διάβασε το όνομα με βάση τις θέσεις που εντόπισες. Για το επίπεδο 2, σύγκρινε από το μενού το 2-βουτένιο, το 2-μεθυλοπροπένιο και το 3-μεθυλο-1-βουτένιο. Το 2-μεθυλο-1-βουτένιο και το 2-αιθυλο-1-βουτένιο ανήκουν στην προαιρετική προχωρημένη εξάσκηση.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "none",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "ethene",
+        "propene",
+        "butene_1",
+        "butene_2",
+        "methyl_2_propene",
+        "methyl_3_butene_1",
+        "methyl_2_butene_1",
+        "ethyl_2_butene_1",
+        "ethyl_3_dimethyl_2_5_hexene_2"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": true,
         "viewerButtons": false,
         "viewerSettings": false,
         "viewers": {
@@ -1473,15 +967,16 @@
         "text": true,
         "nameClick": true
       },
-      "selectedMol": "ethyl_3_dimethyl_2_5_hexene_2"
+      "selectedMol": "ethyl_3_dimethyl_2_5_hexene_2",
+      "noteFormat": "text"
     },
     {
-      "n": 20,
-      "title": "Αλφαβητική σειρά και πλήρες όνομα",
-      "note": "Γράφουμε τις διαφορετικές διακλαδώσεις σε αλφαβητική σειρά, που σημαίνει ότι γράφουμε το <b>αιθυλο-</b> πριν από το <b>μεθυλο-</b>. Το πολλαπλασιαστικό <b>δι-</b> δεν λαμβάνεται υπόψη σε αυτή τη σειρά. \nΤο πλήρες όνομα είναι <b>3-αιθυλο-2,5-διμεθυλο-2-εξένιο</b>. \nΧρησιμοποιούμε κόμματα ανάμεσα σε αριθμούς και παύλες ανάμεσα σε αριθμούς και λέξεις.",
+      "n": 13,
+      "title": "Στάση εξάσκησης 2",
+      "note": "Διάλεξε παιχνίδι. Ολοκλήρωσε τρία διαφορετικά μόρια σε κάθε υποχρεωτικό επίπεδο.",
       "mode2D": "condensed",
       "mainChainMode": "algorithmic",
-      "chainIdx": 0,
+      "chainIdx": 1,
       "etherNamingMode": "iupac",
       "nameAnalysisMode": "none",
       "selectedRule": null,
@@ -1524,7 +1019,7 @@
       },
       "show": {
         "menu": false,
-        "viewerButtons": false,
+        "viewerButtons": true,
         "viewerSettings": false,
         "viewers": {
           "2D": true,
@@ -1548,12 +1043,121 @@
         "text": true,
         "nameClick": true
       },
-      "selectedMol": "ethyl_3_dimethyl_2_5_hexene_2"
+      "selectedMol": "ethyl_3_dimethyl_2_5_hexene_2",
+      "noteFormat": "text",
+      "checkpoint": {
+        "id": "alkenes-application",
+        "type": "catalog-game-choice-set",
+        "version": 1,
+        "round": {
+          "version": 2,
+          "setId": "alkenes-application",
+          "difficulty": "basic",
+          "roundCount": 3,
+          "generatorVersion": "1.0.0",
+          "catalogRevision": "83fb31b42110175c31c385b2c0a54380381290a3f931a41970def19b53b80464",
+          "engineSHA256": "3f9382b45535ab101546fc70fe6c7264efcfe5ff4b6ea15deb9c4e80a38a5306",
+          "policyVersion": "alkenes-levels-v1",
+          "allowedLevels": [
+            1,
+            2,
+            3
+          ],
+          "requiredLevels": [
+            1,
+            2
+          ]
+        }
+      }
     },
     {
-      "n": 21,
-      "title": "Σύνθεση της ονοματολογίας σε 2D",
-      "note": "Στο μεγάλο αλκένιο ο διπλός δεσμός παίρνει τη θέση <b>2 αντί 4</b>. Η ίδια αρίθμηση δίνει αιθυλομάδα στη θέση 3 και μεθυλομάδες στις θέσεις 2 και 5. Το αιθυλο- γράφεται πριν από το μεθυλο-.\nΕπίλεξε τα μέρη του ονόματος και παρατήρησε τη σύνδεσή τους με την κύρια αλυσίδα, τις θέσεις των δεσμών και τις διακλαδώσεις. Οι αριθμοί δηλώνουν θέσεις, ενώ τα συνθετικά δηλώνουν το μέγεθος της αλυσίδας, το είδος δεσμών και τις ομάδες.",
+      "n": 14,
+      "title": "Εφάρμοσε τον κανόνα σε άλλο αλκένιο",
+      "note": "Διάλεξε από το μενού 1-βουτένιο ή 2-βουτένιο. Σύγκρινε θέση C=C, μήκος αλυσίδας και σημασία του αριθμού πριν ανοίξεις την επισήμανση.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "none",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "ethene",
+        "butene_1",
+        "butene_2",
+        "methyl_2_propene",
+        "methyl_3_butene_1",
+        "ethyl_3_dimethyl_2_5_hexene_2",
+        "propene"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": true,
+        "viewerButtons": true,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": null,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "ethyl_3_dimethyl_2_5_hexene_2",
+      "noteFormat": "text"
+    },
+    {
+      "n": 15,
+      "title": "Προαιρετικά. Ο ίδιος δεσμός σε 3D",
+      "note": "Περίστρεψε το μοντέλο και αντιστοίχισε τα ίδια άτομα C στις δύο προβολές. Στήριξε την ονομασία στη συνδεσμολογία.",
       "mode2D": "condensed",
       "mainChainMode": "algorithmic",
       "chainIdx": 0,
@@ -1607,90 +1211,7 @@
       },
       "show": {
         "menu": true,
-        "viewerButtons": false,
-        "viewerSettings": false,
-        "viewers": {
-          "2D": true,
-          "3D": false
-        },
-        "viewerMaxHeight": null,
-        "viewerBothHeight": null,
-        "controls": {
-          "2D": true,
-          "3D": false
-        },
-        "save": {
-          "2D": false,
-          "3D": false
-        },
-        "naming": true,
-        "nameSettings": true,
-        "nameEye": false,
-        "audio": false,
-        "rule": false,
-        "text": true,
-        "nameClick": true
-      },
-      "selectedMol": "ethyl_3_dimethyl_2_5_hexene_2"
-    },
-    {
-      "n": 22,
-      "title": "Προαιρετική παρατήρηση σε 3D",
-      "note": "Η ονοματολογία έχει ολοκληρωθεί. <b>Αυτό το τελευταίο βήμα είναι προαιρετικό.</b>\nΠαρατήρησε το ίδιο μόριο σε 2D και 3D και περίστρεψε το 3D μοντέλο με το ποντίκι. Η συνδεσμολογία παραμένει ίδια, ενώ ο 2D συντακτικός τύπος δεν αποδίδει όλες τις γωνίες στον χώρο.\nΕπίλεξε εναλλάξ τα αιθυλο και διμεθυλο στο όνομα και παρατήρησε τις αντίστοιχες ομάδες στις δύο αναπαραστάσεις.",
-      "mode2D": "condensed",
-      "mainChainMode": "algorithmic",
-      "chainIdx": 0,
-      "etherNamingMode": "iupac",
-      "nameAnalysisMode": "none",
-      "selectedRule": null,
-      "style2D": {
-        "atomColors": true,
-        "colorMode": "atom",
-        "zigzag": false,
-        "zoom": 2
-      },
-      "styleName": {
-        "box": true,
-        "cross": false,
-        "etherNaming": "iupac",
-        "panelOpen": false,
-        "hidden": []
-      },
-      "styleHighlight": {
-        "bondAtoms": false,
-        "numberingAtoms": true,
-        "numberingBonds": true
-      },
-      "styleText": {
-        "fontSizePx": null,
-        "textWidthPx": null,
-        "columns": null
-      },
-      "audio": {
-        "narrate": false
-      },
-      "menuSubset": [
-        "ethene",
-        "propene",
-        "butene_1",
-        "butene_2",
-        "methyl_2_propene",
-        "methyl_3_butene_1",
-        "ethyl_3_dimethyl_2_5_hexene_2"
-      ],
-      "menuGroups": [
-        "molecules"
-      ],
-      "view3D": {
-        "style": "ballnstick",
-        "spin": false,
-        "showH": true,
-        "atomSymbols": true,
-        "moveto": null
-      },
-      "show": {
-        "menu": true,
-        "viewerButtons": false,
+        "viewerButtons": true,
         "viewerSettings": false,
         "viewers": {
           "2D": true,
@@ -1714,7 +1235,8 @@
         "text": true,
         "nameClick": true
       },
-      "selectedMol": "ethyl_3_dimethyl_2_5_hexene_2"
+      "selectedMol": "ethyl_3_dimethyl_2_5_hexene_2",
+      "noteFormat": "text"
     }
   ]
 }

@@ -7,6 +7,7 @@
   const ui = Object.fromEntries(['molecule-viewer', 'viewer-wrap', 'viewer-mask', 'viewer-message', 'game-status', 'game-levels', 'mission-name', 'mission-prompt', 'selection-kind', 'selection-status', 'check-answer', 'clear-selection', 'next-mission', 'zoom-in', 'zoom-out', 'retry-load', 'feedback'].map(id => [id, $(id)]));
   const levels = window.NameleculeGameLevels;
   function contextPolicy(context) {
+    if (window.NameleculeCheckpointBanks?.get(context?.source)) return levels.forSource(context.source);
     if (['monoalcohols', 'other-alcohols'].includes(context?.source)) {
       if (!levels?.forSource) throw new Error('Η πολιτική των αλκοολών δεν φορτώθηκε.');
       return levels.forSource(context.source);
@@ -456,7 +457,8 @@
     clearFeedback(); busy('Φορτώνουμε τον ανεπτυγμένο τύπο.');
     status('Ετοιμάζουμε την πρώτη αποστολή.');
     ui['retry-load'].hidden = true;
-    ui['molecule-viewer'].src = 'molecular-detective-viewer.html?v=monoalcohols-20261118-r1&session=' + state.session + nativeFormulaQuery();
+    ui['molecule-viewer'].src = (lesson && params.get("bankViewer") === "1" ?
+      "molecular-detective-bank-viewer.html" : "molecular-detective-viewer.html") + '?v=monoalcohols-20261118-r1&session=' + state.session + nativeFormulaQuery();
     watch('Η προβολή του μορίου δεν ξεκίνησε. Δοκίμασε ξανά.', 45000);
   }
   function stop() {

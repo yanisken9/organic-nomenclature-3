@@ -17,13 +17,19 @@
   const moduleURL = global.document?.currentScript?.src || null;
   const matchingScript = global.document?.querySelector?.("script[data-lesson-matching]");
   const scripts = new Map();
+  const releaseHashes = Object.freeze({
+        "namelecule-molecular-gps-engine.js": "e920c6dcb48aa892e4ef36725ac362aef01448bd498a087cc742119526c311ad",
+        "namelecule-molecular-gps-lesson.js": "f5399a4d5540f354f2c318fc9932357ac8ac866488bb28604e2b10766cd8dd81",
+        "namelecule-molecular-detective-engine.js": "e27a495bb2c7e063808eeae8a068f916333d00fb588094414de48c449c343f19",
+        "namelecule-molecular-detective-lesson.js": "e360d04a725ad714db4cce7f8ddb6e94a8dc538471b5528d2af49b761d726446",
+  });
   function loadScript(file, api) {
     if (global[api]) return Promise.resolve();
     if (scripts.has(file)) return scripts.get(file);
     const promise = new Promise((resolve, reject) => {
       const script = global.document.createElement("script");
       const base = moduleURL || new URL("js/namelecule-game-choice-checkpoint.js", global.document.baseURI).href;
-      const cache = file === "namelecule-molecular-gps-engine.js" ? "a60c946c292b7129c10b8d49096490ac1f387256558d939f0c5a2d47e8c08ba6" : file === "namelecule-molecular-gps-lesson.js" ? "f5399a4d5540f354f2c318fc9932357ac8ac866488bb28604e2b10766cd8dd81" : "other-alcohols-20261118-r1";
+      const cache = releaseHashes[file] || "education-completion-20261126";
       script.src = file === "namelecule-structure-matching-lesson.js" && matchingScript ?
         matchingScript.src : new URL(file + "?v=" + cache, base).href;
       const timer = global.setTimeout(() => finish(new Error("Detective dependency timed out")), 45000);
@@ -119,12 +125,14 @@
       otherAlcoholsCheckpoint(recipe);
   }
   function levelGames(recipe) {
+    const bank = global.NameleculeCheckpointBanks?.get(recipe.catalogRevision);
+    if (bank) return LEVEL_GAMES.concat([GPS_GAME, MATCHING_GAME]).filter(([id]) => bank.games.includes(id));
     if (sixGameCheckpoint(recipe)) return LEVEL_GAMES.concat([GPS_GAME, MATCHING_GAME]);
     return otherAlcoholsCheckpoint(recipe) ? LEVEL_GAMES.concat([GPS_GAME]) : LEVEL_GAMES;
   }
   function validLevelGame(recipe, value) { return levelGames(recipe).some(([game]) => game === value); }
   function levels(recipe) { assert(global.NameleculeGameLevels, "Level policy unavailable");
-    return global.NameleculeGameLevels.forSource(sourceFor(recipe)); }
+    return global.NameleculeGameLevels.forSource(global.NameleculeCheckpointBanks?.get(recipe.catalogRevision) ? recipe.catalogRevision : sourceFor(recipe)); }
   function alcoholRecipe(recipe) { return ["monoalcohols", "other-alcohols"].includes(sourceFor(recipe)); }
   const REQUIRED = new Map();
   const PRACTICE = new Map();
@@ -158,6 +166,19 @@
     const root = analysis.parts[5];
     const bond = analysis.parts[6];
     const main = "Το «" + root + "» δηλώνει " + (count === 1 ? "το ένα άτομο C" : "τα " + count + " άτομα C") + " της κύριας αλυσίδας.";
+    const family = global.NameleculeCheckpointBanks?.get(analysis.source);
+    if (family?.puzzle?.elementProfile === "acyclic-oxygen") {
+      if (family.series === "ether") return "Στη συστηματική ονομασία ο αιθέρας ονομάζεται ως αλκοξυαλκάνιο. Έλεγξε τις δύο ομάδες που συνδέονται μέσω του O.";
+      return main + " Παρατήρησε τους δεσμούς C=O και έλεγξε το συνθετικό της χαρακτηριστικής ομάδας.";
+    }
+    if (family) {
+      const multiple = analysis.multipleBonds.map(bond =>
+        (bond.order === 2 ? "διπλός" : "τριπλός") + " δεσμός στη θέση " + bond.locant);
+      const branches = analysis.branches.map(branch => branch.name + " στη θέση " + branch.locant);
+      return main + " Δεσμοί μεταξύ ατόμων C: " + multiple.join(", ") + ". " +
+        "Σύγκρινε πρώτα τις θέσεις των πολλαπλών δεσμών και έπειτα των διακλαδώσεων." +
+        (branches.length ? " Διακλαδώσεις στη δομή: " + branches.join(", ") + "." : " Η αλυσίδα δεν έχει διακλαδώσεις.");
+    }
     if (analysis.source === "other-alcohols") {
       const positions = analysis.hydroxyls.map(group => group.locant).sort((a,b) => a-b);
       const multiple = analysis.multipleBonds.map(bond => (bond.order === 2 ? "διπλός" : "τριπλός") + " δεσμός στη θέση " + bond.locant);
@@ -186,16 +207,17 @@
     if (cache.has(cacheKey)) return cache.get(cacheKey);
     if (!canonical || !seed) return null;
     const branched = recipe.setId === "alkanes-branched";
-    const eligible = canonical.analyses.filter(analysis => recipe.version === 2 ? levels(recipe).levelFor(analysis.moleculeId) === recipe.level : (analysis.branches.length > 0) === branched);
+    const eligible = canonical.analyses.filter(analysis => recipe.version === 2 ? levels(recipe).poolFor(recipe.level).includes(analysis.moleculeId) : (analysis.branches.length > 0) === branched);
     const chosen = shuffled(eligible, JSON.stringify(["builder-v1", recipe.setId, recipe.catalogRevision, seed])).slice(0, 3);
     assert(chosen.length === 3 && new Set(chosen.map(a => a.moleculeId)).size === 3, "Three distinct structures unavailable");
     const rounds = chosen.map((analysis, index) => {
       const roundId = "lesson-builder-" + recipe.setId + "-" + seed + "-" + index + (recipe.version === 2 ? "-" + hash(key(recipe, seed)).toString(36) : "");
-      const visibleParts = analysis.source === "other-alcohols" ? global.NameleculeGameProfiles.displayParts(analysis) : analysis.parts;
+      const bank = global.NameleculeCheckpointBanks?.get(analysis.source);
+      const visibleParts = bank ? global.NameleculeGameProfiles.displayParts(analysis) : analysis.source === "other-alcohols" ? global.NameleculeGameProfiles.displayParts(analysis) : analysis.parts;
       const pieces = visibleParts.map((text, slot) => text ? { text: text.normalize("NFC"), separatorBefore: "", role: "slot-" + slot } : null).filter(Boolean);
       const round = builder.validateRound({ roundId, moleculeId: analysis.moleculeId, correctName: analysis.name.normalize("NFC"),
         series: analysis.classification.seriesKey, parentLength: analysis.chain.length, pieces,
-        vocabulary: { roots: analysis.rootVocabulary.slice(0, recipe.version === 2 ? (sourceFor(recipe) === "other-alcohols" ? [0,4,5,6][recipe.level] : alcoholRecipe(recipe) ? 7 : recipe.level === 3 ? 6 : 5) : (branched ? 6 : 5)).map(text => text.normalize("NFC")) },
+        vocabulary: { roots: analysis.rootVocabulary.slice(0, bank ? analysis.rootVocabulary.length : recipe.version === 2 ? (sourceFor(recipe) === "other-alcohols" ? [0,4,5,6][recipe.level] : alcoholRecipe(recipe) ? 7 : recipe.level === 3 ? 6 : 5) : (branched ? 6 : 5)).map(text => text.normalize("NFC")) },
         representations: analysis.moleculeId === "methane" ? ["condensed", "expanded", "3d"] : ["condensed", "expanded", "skeletal", "3d"] });
       const bankSeed = roundId + ":bank";
       return { round, bankSeed, bank: builder.createBank(round, { seed: bankSeed }), explanation: explanation(analysis) };
@@ -244,13 +266,13 @@
     if (cache.has(cacheKey)) return cache.get(cacheKey);
     if (!canonical || !seed) return null;
     const branched = recipe.setId === "alkanes-branched";
-    const eligible = canonical.analyses.filter(analysis => recipe.version === 2 ? levels(recipe).levelFor(analysis.moleculeId) === recipe.level : (analysis.branches.length > 0) === branched);
+    const eligible = canonical.analyses.filter(analysis => recipe.version === 2 ? levels(recipe).poolFor(recipe.level).includes(analysis.moleculeId) : (analysis.branches.length > 0) === branched);
     const chosen = shuffled(eligible, JSON.stringify(["puzzle-v1", recipe.setId, recipe.catalogRevision, seed])).slice(0, 3);
     assert(chosen.length === 3 && new Set(chosen.map(analysis => analysis.moleculeId)).size === 3, "Three distinct puzzle structures unavailable");
     const rounds = chosen.map(analysis => {
       const source = canonical.catalog.molecules.find(molecule => molecule.id === analysis.moleculeId);
       assert(source, "Puzzle source unavailable");
-      return { moleculeId: analysis.moleculeId, name: analysis.name.normalize("NFC"), source: sourceFor(recipe), target: puzzle.parseMol(source.mol, alcoholRecipe(recipe) ? sourceFor(recipe) : undefined), explanation: explanation(analysis) };
+      return { moleculeId: analysis.moleculeId, name: analysis.name.normalize("NFC"), source: sourceFor(recipe), target: puzzle.parseMol(source.mol, global.NameleculeCheckpointBanks?.get(recipe.catalogRevision)?.puzzle ? recipe.catalogRevision : alcoholRecipe(recipe) ? sourceFor(recipe) : undefined), explanation: explanation(analysis) };
     });
     const set = { rounds };
     if (practice && cache.size >= 2) cache.delete(cache.keys().next().value);
@@ -261,6 +283,7 @@
   function puzzleSnapshot(entry, raw, source) {
     const alcoholSource = source || entry && entry.source;
     const alcohol = ["monoalcohols", "other-alcohols"].includes(alcoholSource);
+    const oxygen = global.NameleculeCheckpointBanks?.get(alcoholSource)?.puzzle?.elementProfile === "acyclic-oxygen";
     const blank = { graph: { nodes: [], bonds: [] }, attempts: 0, submitted: false, solved: false };
     if (!raw || typeof raw !== "object" || !raw.graph || !Array.isArray(raw.graph.nodes) || !Array.isArray(raw.graph.bonds) ||
       raw.graph.nodes.length > 32 || raw.graph.bonds.length > 64) return blank;
@@ -268,7 +291,7 @@
     const ids = new Set();
     for (const value of nodes) {
       if (!value || typeof value.id !== "string" || !value.id.length || value.id.length > 128 || ids.has(value.id) ||
-        (value.element !== undefined && (!alcohol || value.element !== "O")) ||
+        (value.element !== undefined && (!alcohol && !oxygen || value.element !== "O")) ||
         !Number.isInteger(value.hydrogens) || value.hydrogens < 0 || value.hydrogens > 4 ||
         !Number.isFinite(value.x) || value.x < 0 || value.x > 720 || !Number.isFinite(value.y) || value.y < 0 || value.y > 360) return blank;
       ids.add(value.id);
@@ -281,11 +304,11 @@
       if (edges.has(edge)) return blank;
       edges.add(edge);
     }
-    const graph = { nodes: nodes.map(value => ({ id: value.id, hydrogens: value.hydrogens, ...(alcohol && value.element === "O" ? { element: "O" } : {}), x: value.x, y: value.y })),
+    const graph = { nodes: nodes.map(value => ({ id: value.id, hydrogens: value.hydrogens, ...((alcohol || oxygen) && value.element === "O" ? { element: "O" } : {}), x: value.x, y: value.y })),
       bonds: bonds.map(value => ({ a: value.a, b: value.b, order: value.order })) };
     const attempts = Number.isSafeInteger(raw.attempts) && raw.attempts >= 0 ? raw.attempts : 0;
     const submitted = raw.submitted === true && attempts > 0 && nodes.length > 0;
-    const value = { graph, attempts, submitted, solved: !!entry && submitted && puzzle.grade(graph, entry.target, alcohol ? alcoholSource : undefined).correct === true };
+    const value = { graph, attempts, submitted, solved: !!entry && submitted && puzzle.grade(graph, entry.target, global.NameleculeCheckpointBanks?.get(entry.source)?.puzzle ? entry.source : alcohol ? alcoholSource : undefined).correct === true };
     const construction = raw.construction;
     const pending = construction && typeof construction === "object" && !Array.isArray(construction) && construction.version === 1 && construction.pendingBond;
     // Construction aids are optional UI state, never extra atoms/bonds or proof
@@ -417,19 +440,29 @@
     ["puzzle", "Μοριακό παζλ", "Διάβασε το όνομα και σύνδεσε τα κομμάτια του μορίου.", "molecular-puzzle/molecular-puzzle-logo-flat-v7.png"],
     ["detective", "Μοριακός ντεντέκτιβ", "Βρες στη δομή όσα δηλώνει το συνθετικό.", "molecular-detective/molecular-detective-logo-molecule-v2.png"]
   ];
-  function attemptRecipe(recipe, context) { return generated.roundRecipe(recipe, context); }
+  function evidenceRecipe(recipe, context, game) {
+    const bank = global.NameleculeCheckpointBanks?.get(recipe.catalogRevision);
+    if (bank?.previousRevision && context.catalogRevision === bank.previousRevision) {
+      assert(["builder","matching"].includes(game), "Unknown historical evaluator");
+      return { ...recipe, catalogRevision:bank.previousRevision };
+    }
+    return recipe;
+  }
+  function attemptRecipe(recipe, context, game) {
+    return generated.roundRecipe(evidenceRecipe(recipe, context, game), context);
+  }
   function restoreAttempt(recipe, game, value, practice, expectedSlot) {
     assert(value && typeof value === "object" && value.context && value.progress, "Invalid saved level attempt");
-    const context = levels(recipe).validateContext(value.context);
+    const context = levels(evidenceRecipe(recipe, value.context, game)).validateContext(value.context);
     assert(context.seed && context.seed === value.progress.seed, "Attempt seed/context mismatch");
     assert(expectedSlot === "legacy" ? context.source === "legacy" && validGame(game) :
       context.source === sourceFor(recipe) && context.level === Number(expectedSlot), "Attempt level/source mismatch");
-    const progress = restoreGame(attemptRecipe(recipe, context), game, value.progress, practice);
+    const progress = restoreGame(attemptRecipe(recipe, context, game), game, value.progress, practice);
     assert(progress.seed === context.seed, "Attempt source cannot be restored");
     return { context, progress, practice: practice === true };
   }
   function legacyAttempt(recipe, game, progress, practice) {
-    if (alcoholRecipe(recipe) || !progress || !seedValue(progress.seed)) return null;
+    if (global.NameleculeCheckpointBanks?.get(recipe.catalogRevision) || alcoholRecipe(recipe) || !progress || !seedValue(progress.seed)) return null;
     return restoreAttempt(recipe, game, { context: levels(recipe).makeContext({ source: "legacy", level: null, seed: progress.seed }), progress }, practice, "legacy");
   }
   function restoreLevels(recipe, previous, practice) {
@@ -506,7 +539,7 @@
     const state = restoreLevels(recipe, previous, practice), signal = options && options.signal;
     const jobs = [], seen = new Set();
     for (const { game, attempt, practice: optional } of levelEvidence(recipe, state)) {
-      const round = attemptRecipe(recipe, attempt.context), identity = game + ":" + levels(recipe).contextKey(attempt.context) + ":" + optional;
+      const round = attemptRecipe(recipe, attempt.context, game), identity = game + ":" + levels(round).contextKey(attempt.context) + ":" + optional;
       if (seen.has(identity)) continue; seen.add(identity);
       if (game === "repair") {
         const prepareRound = optional ? repair.preparePractice : repair.prepare;
@@ -678,7 +711,7 @@
         toolbar.append(switcher, levelHost); host.replaceChildren(toolbar, status, gameHost);
       } else host.replaceChildren(switcher, status, levelHost, gameHost);
       const requirements = Object.fromEntries(recipe.allowedLevels.map(level => [level, recipe.requiredLevels.includes(level) ? "required" : "optional"]));
-      selector = levels(recipe).mount(levelHost, { availableIds: levels(recipe).poolFor(1).concat(levels(recipe).poolFor(2), levels(recipe).poolFor(3)), allowedLevels: recipe.allowedLevels,
+      selector = levels(recipe).mount(levelHost, { availableIds: [...new Set([1, 2, 3].flatMap(level => levels(recipe).poolFor(level)))], allowedLevels: recipe.allowedLevels,
         compact: viewport, selectionRequired: state.selectedLevel !== "legacy", compactLabel: state.selectedLevel === "legacy" ? "Προηγούμενη προσπάθεια" : undefined,
         selectedLevel: Number.isInteger(state.selectedLevel) ? state.selectedLevel : null, requirements, completedLevels: completed(),
         onSelect: value => { if (value.category === "alkanes" && value.level !== null) selectLevel(value.level, false); } });
@@ -692,7 +725,7 @@
       const abort = new AbortController(); current = { destroy() { abort.abort(); } }; publish();
       function start() {
         if (destroyed || token !== activeToken || abort.signal.aborted) return;
-        const attempt = state.games[game][slot], context = clone(attempt.context), round = attemptRecipe(recipe, context);
+        const attempt = state.games[game][slot], context = clone(attempt.context), round = attemptRecipe(recipe, context, game);
         const innerPractice = practice || attempt.practice === true;
         function accept(raw) {
           if (destroyed || token !== activeToken || raw.seed !== context.seed) return;
@@ -906,7 +939,7 @@
       [startMarker, endMarker].forEach(marker => { marker.setAttribute("aria-hidden", "true"); marker.style.cssText = "position:absolute;width:1px;height:1px;pointer-events:none;left:0;top:0"; });
       stage.append(frame, startMarker, endMarker); host.replaceChildren(title, stage); host.setAttribute("aria-busy", "true");
       active = { requestId: ++requestId, index, entry, stage, startMarker, endMarker, loaded: false };
-      frame.src = new URL("games/name-builder.html?lessonSession=" + session + "&v=other-alcohols-20261118-r2" + (viewport ? "&viewport=1" : "") + "", global.document.baseURI).href;
+      frame.src = new URL("games/name-builder.html?lessonSession=" + session + "&v=other-alcohols-20261118-r2" + (global.NameleculeCheckpointBanks?.get(recipe.catalogRevision) ? "&bankViewer=1" : "") + (viewport ? "&viewport=1" : "") + "", global.document.baseURI).href;
       if (viewport) viewportFrame = global.NameleculeGameViewport.fitFrame(frame, { stage, channel: CHANNEL, session,
         identity: () => active && ({ requestId: active.requestId, attemptId, moleculeId: active.entry.round.moleculeId,
           ...(wireContext ? { context: wireContext } : {}) }) });
@@ -1131,7 +1164,38 @@
   global.NameleculeGameChoicePresentation = Object.freeze({ renderLessonNote });
   const adapter = Object.freeze({ validate, restore, prepare, mount: (host, options) => mountComposite(host, options, false),
     createPractice, restorePractice, mountPractice: (host, options) => mountComposite(host, options, true), otherGame, practiceGame, labels, migrateRecord });
-  global.NameleculeQuizCheckpoints.registerType("alkane-game-choice-set", adapter);
-  global.NameleculeQuizCheckpoints.registerType("monoalcohol-game-choice-set", adapter);
-  global.NameleculeQuizCheckpoints.registerType("other-alcohol-game-choice-set", adapter);
+  if (global.NameleculeCheckpointBanks) {
+    global.NameleculeQuizCheckpoints.registerType("catalog-game-choice-set", Object.freeze({
+      ...adapter,
+      migrateRecord(scenario, options) {
+        const bank = global.NameleculeCheckpointBanks?.get(scenario.steps.find(s=>s.checkpoint)?.checkpoint?.round.catalogRevision);
+        if (!bank?.previousRevision) return null;
+        const originalNotes = {"4": "Διάλεξε «Χτίσε το όνομα» ή «Κάνε την αντιστοίχιση». Ολοκλήρωσε τρία διαφορετικά μόρια σε κάθε υποχρεωτικό επίπεδο.", "12": "Διάλεξε «Χτίσε το όνομα» ή «Κάνε την αντιστοίχιση». Ολοκλήρωσε τρία διαφορετικά μόρια σε κάθε υποχρεωτικό επίπεδο."};
+        const stations = scenario.steps.flatMap((step,index)=>step.checkpoint ? [[index,step]] : []);
+        if (stations.length !== Object.keys(originalNotes).length ||
+            !stations.every(([index,step])=>Object.hasOwn(originalNotes,index) &&
+              step.checkpoint.type === "catalog-game-choice-set" && step.checkpoint.round.catalogRevision === bank.catalog.revision))
+          return null;
+        const projected = clone(scenario);
+        for (const [index] of stations) {
+          const step = projected.steps[index];
+          step.note = originalNotes[index];
+          step.checkpoint.round.catalogRevision = bank.previousRevision;
+          validate(step.checkpoint.round);
+        }
+        return options.read(projected);
+      },
+      validate(recipe) {
+        assert(global.NameleculeCheckpointBanks.get(recipe.catalogRevision), "Unknown exercise bank");
+        return validate(recipe);
+      }
+    }));
+  }
+  const historicalAdapter = Object.freeze({ ...adapter, validate(recipe) {
+    assert(!global.NameleculeCheckpointBanks?.get(recipe.catalogRevision), "Exercise bank requires catalog-game-choice-set");
+    return validate(recipe);
+  } });
+  global.NameleculeQuizCheckpoints.registerType("alkane-game-choice-set", historicalAdapter);
+  global.NameleculeQuizCheckpoints.registerType("monoalcohol-game-choice-set", historicalAdapter);
+  global.NameleculeQuizCheckpoints.registerType("other-alcohol-game-choice-set", historicalAdapter);
 })(typeof window !== "undefined" ? window : globalThis);

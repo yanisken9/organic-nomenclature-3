@@ -70,7 +70,7 @@
     const provider = global.NameleculeGeneratedRepairCheckpoint;
     assert(provider && typeof provider.catalogDescriptor === "function", "Δεν είναι διαθέσιμη η επαληθευμένη δεξαμενή μορίων.");
     const value = provider.catalogDescriptor(recipe && recipe.catalogRevision);
-    assert(Object.hasOwn(ASSET_PATHS, value.id) && value.revision === recipe.catalogRevision, "Η δεξαμενή του μαθήματος δεν υποστηρίζεται από το Μοριακό GPS.");
+    assert((global.NameleculeCheckpointBanks?.get(recipe.catalogRevision)?.games.includes("gps") || Object.hasOwn(ASSET_PATHS, value.id)) && value.revision === recipe.catalogRevision, "Η δεξαμενή του μαθήματος δεν υποστηρίζεται από το Μοριακό GPS.");
     return value;
   }
   function validateRecipe(recipe) {
@@ -138,6 +138,18 @@
     return path;
   }
   function makeEntry(input, analysis, sourceId) {
+    const bank = global.NameleculeCheckpointBanks?.get(input.catalog.revision);
+    if (bank?.games.includes("gps")) {
+      const structure = input.structures.find(row => row.id === analysis.moleculeId);
+      assert(structure, "Λείπει ο επαληθευμένος γράφος GPS.");
+      const graph = bondMap(structure);
+      return { moleculeId:structure.id, name:analysis.name.normalize("NFC"), sourceId,
+        asset:structure.resource.asset, svgSHA256:structure.resource.sha256, snapshot:structure,
+        sourceSHA256:structure.sourceSHA256, carbonIds:[...graph.adj.keys()], adjacency:graph.adj,
+        acceptedPaths:structure.acceptedPaths, numberedChains:structure.numberedChains,
+        cycleBank:bank.catalog.revision, hydroxylCount:0, multipleBonds:analysis.multipleBonds,
+        branches:analysis.branches };
+    }
     const molecule = moleculeEntry(input, analysis.moleculeId);
     const file = sourceId === "enriched" ? molecule?.id + ".svg" : molecule?.id + "-expanded.svg";
     assert(molecule && typeof molecule.asset === "string" && ASSET_PATHS[sourceId].test(molecule.asset) &&
@@ -218,7 +230,7 @@
     out.submitted = raw.submitted === true && out.attempts > 0 && out.path.length > 0;
     // Preserve a previously submitted round by rechecking it with the rules
     // in effect when it was played. Every new submission explicitly sends 2.
-    out.numbering = out.submitted && (raw.numbering === undefined || raw.numbering === 1) ? 1 : 2;
+    out.numbering = !entry?.cycleBank && out.submitted && (raw.numbering === undefined || raw.numbering === 1) ? 1 : 2;
     out.solved = !!(entry && out.submitted && (out.numbering === 1
       ? validPath(entry, out.path) && entry.acceptedPaths.some(target =>
         samePath(out.path, target) || samePath(out.path, target.slice().reverse()))
@@ -256,7 +268,8 @@
     const cacheKey = entry.moleculeId + ":" + entry.svgSHA256;
     if (svgCache.has(cacheKey)) return global.document.importNode(svgCache.get(cacheKey), true);
     const path = entry.asset;
-    assert(ASSET_PATHS[entry.sourceId]?.test(path), "Μη έγκυρη διαδρομή μοριακού σχεδίου.");
+    const bank = global.NameleculeCheckpointBanks?.get(entry.cycleBank);
+    assert((bank?.structures[entry.moleculeId]?.asset === path && /^assets\/[a-z0-9_/-]+\.svg$/.test(path)) || ASSET_PATHS[entry.sourceId]?.test(path), "Μη έγκυρη διαδρομή μοριακού σχεδίου.");
     const url = moduleURL ? new URL("../games/" + path, moduleURL).href : new URL(path, global.document.baseURI).href;
     const response = await global.fetch(url, { cache: "no-cache", signal: options.signal });
     assert(response.ok, "Το ανεπτυγμένο σχέδιο δεν φορτώθηκε.");

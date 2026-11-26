@@ -15,6 +15,7 @@
   function levelPolicy(source) {
     const levels = global.NameleculeGameLevels;
     assert(levels, "Detective level policy unavailable");
+    if (global.NameleculeCheckpointBanks?.get(source)) return levels.forSource(source);
     if (["monoalcohols", "other-alcohols"].includes(source)) {
       assert(typeof levels.forSource === "function", "Detective alcohol policy unavailable");
       return levels.forSource(source);
@@ -27,12 +28,12 @@
     provider.adapter.validate(recipe);
     assert(recipe.version === 2 && recipe.allowedLevels.includes(recipe.level), "A selected Detective level is required");
     const descriptor = provider.catalogDescriptor(recipe.catalogRevision);
-    const source = ["monoalcohols", "other-alcohols"].includes(descriptor.id) ? descriptor.id : "enriched";
+    const source = global.NameleculeCheckpointBanks?.get(descriptor.id) || ["monoalcohols", "other-alcohols"].includes(descriptor.id) ? descriptor.id : "enriched";
     return levelPolicy(source).makeContext({ source, level: recipe.level, seed });
   }
   function checkLevelInput(recipe, input) {
     const descriptor = global.NameleculeGeneratedRepairCheckpoint.catalogDescriptor(recipe.catalogRevision);
-    assert(input.catalog.catalogVersion === (["monoalcohols", "other-alcohols"].includes(descriptor.id) ? 1 : 2) && Array.isArray(input.catalog.molecules) && Array.isArray(input.analyses) &&
+    assert(input.catalog.catalogVersion === (global.NameleculeCheckpointBanks?.get(descriptor.id) || ["monoalcohols", "other-alcohols"].includes(descriptor.id) ? 1 : 2) && Array.isArray(input.catalog.molecules) && Array.isArray(input.analyses) &&
       JSON.stringify(input.catalog.molecules.map(molecule => molecule && molecule.id)) === JSON.stringify(descriptor.moleculeIds) &&
       JSON.stringify(input.analyses.map(analysis => analysis && analysis.moleculeId)) === JSON.stringify(descriptor.moleculeIds) &&
       input.analyses.every(analysis => analysis.engineSHA256 === descriptor.engineSHA256), "Detective complete source identity mismatch");
@@ -192,7 +193,7 @@
       [start, end].forEach(marker => { marker.setAttribute("aria-hidden", "true"); });
       stage.append(frame, start, end); host.replaceChildren(heading, stage); host.setAttribute("aria-busy", "true");
       active = { requestId: ++requestId, index, entry, stage, start, end, loaded: false, sent: false, stateRevision: -1 };
-      frame.src = new URL("games/molecular-detective.html?lessonSession=" + session + "&embedded=1&v=optional-narrow-20261118-r2" + (viewport ? "&viewport=1" : "") + "", global.document.baseURI).href;
+      frame.src = new URL("games/molecular-detective.html?lessonSession=" + session + (global.NameleculeCheckpointBanks?.get(recipe.catalogRevision) ? "&bankViewer=1" : "") + "&embedded=1&v=optional-narrow-20261118-r2" + (viewport ? "&viewport=1" : "") + "", global.document.baseURI).href;
       if (viewport) viewportFrame = global.NameleculeGameViewport.fitFrame(frame, { stage, channel: CHANNEL, session,
         identity: () => active && ({ requestId: active.requestId, attemptId,
           moleculeId: active.entry.snapshot.moleculeId, missionId: active.entry.mission.id,

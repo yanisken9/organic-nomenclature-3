@@ -26,13 +26,21 @@
       (profile.source === 'other-alcohols' || profile.id === 'other-alcohols');
   }
 
+  function isBankHydrocarbon(profile) {
+    return root.NameleculeCheckpointBanks?.get(profile)?.puzzle?.elementProfile === "acyclic-carbon";
+  }
+  function isBankOxygen(profile) {
+    return root.NameleculeCheckpointBanks?.get(profile)?.puzzle?.elementProfile === "acyclic-oxygen";
+  }
   function element(node) { return node.element === undefined ? 'C' : node.element; }
   function valence(node) { return element(node) === 'O' ? 2 : 4; }
 
   function inspect(graph, profile) {
     var monoalcohol = isMonoalcohol(profile);
     var otherAlcohol = isOtherAlcohol(profile);
+    var oxygen = isBankOxygen(profile);
     var alcohol = monoalcohol || otherAlcohol;
+    var multiple = otherAlcohol || isBankHydrocarbon(profile) || oxygen;
     if (!graph || !Array.isArray(graph.nodes) || !Array.isArray(graph.bonds)) {
       return { error: fail('malformed', 'Η κατασκευή δεν μπορεί να ελεγχθεί. Δοκίμασε ξανά.') };
     }
@@ -53,7 +61,7 @@
           !Number.isInteger(node.hydrogens) || node.hydrogens < 0 || node.hydrogens > 4) {
         return { error: fail('node', 'Κάποιο κομμάτι δεν είναι έγκυρη ομάδα CH₄, CH₃, CH₂, CH ή C.') };
       }
-      if (element(node) !== 'C' && !(alcohol && element(node) === 'O' && node.hydrogens === 1)) {
+      if (element(node) !== 'C' && !(element(node) === 'O' && (alcohol && node.hydrogens === 1 || oxygen && node.hydrogens <= 1))) {
         return { error: fail('element', otherAlcohol ?
           'Χρησιμοποίησε ομάδες CH₄, CH₃, CH₂, CH και C και ομάδες OH.' : monoalcohol ?
           'Χρησιμοποίησε ομάδες CH₄, CH₃, CH₂, CH και C και μία ομάδα OH.' :
@@ -87,8 +95,14 @@
       if (bond.a === bond.b) {
         return { error: fail('self-bond', alcohol ? 'Ένας δεσμός χρειάζεται δύο διαφορετικά άτομα.' : 'Ένας δεσμός χρειάζεται δύο διαφορετικά άτομα C.') };
       }
-      if (otherAlcohol ? !Number.isInteger(bond.order) || bond.order < 1 || bond.order > 3 : bond.order !== 1) {
+      if (multiple ? !Number.isInteger(bond.order) || bond.order < 1 || bond.order > 3 : bond.order !== 1) {
         return { error: fail('bond-order', otherAlcohol ? 'Χρησιμοποίησε απλούς, διπλούς ή τριπλούς δεσμούς μεταξύ ατόμων C.' : monoalcohol ? 'Στις κορεσμένες μονοσθενείς αλκοόλες χρησιμοποιούμε μόνο απλούς δεσμούς.' : 'Στα αλκάνια χρησιμοποιούμε μόνο απλούς δεσμούς μεταξύ ατόμων C.') };
+      }
+      if (oxygen) {
+        var elements = [element(byId.get(bond.a)), element(byId.get(bond.b))].sort().join('');
+        if (elements === 'OO' || elements === 'CO' && bond.order > 2) {
+          return { error: fail('oxygen-bond', 'Στις ενώσεις αυτής της άσκησης το άτομο O συνδέεται με άτομο C με απλό ή διπλό δεσμό.') };
+        }
       }
       if (otherAlcohol && (element(byId.get(bond.a)) === 'O' || element(byId.get(bond.b)) === 'O') &&
           (bond.order !== 1 || element(byId.get(bond.a)) === element(byId.get(bond.b)))) {
@@ -111,7 +125,7 @@
     for (var k = 0; k < graph.nodes.length; k += 1) {
       var current = graph.nodes[k];
       if (current.hydrogens + weights.get(current.id) > valence(current)) {
-        return { error: fail('overvalence', alcohol ? 'Έλεγξε τις ομάδες και τις συνδέσεις τους. Κάθε άτομο C σχηματίζει τέσσερις δεσμούς και το άτομο O δύο.' : 'Κάποιο άτομο C έχει περισσότερους από τέσσερις δεσμούς. Έλεγξε τις ομάδες και τις συνδέσεις τους.') };
+        return { error: fail('overvalence', alcohol || oxygen ? 'Έλεγξε τις ομάδες και τις συνδέσεις τους. Κάθε άτομο C σχηματίζει τέσσερις δεσμούς και το άτομο O δύο.' : 'Κάποιο άτομο C έχει περισσότερους από τέσσερις δεσμούς. Έλεγξε τις ομάδες και τις συνδέσεις τους.') };
       }
     }
 
@@ -129,12 +143,12 @@
       return { error: fail('disconnected', 'Υπάρχουν κομμάτια που δεν συνδέονται με την υπόλοιπη δομή.') };
     }
     if (graph.bonds.length !== graph.nodes.length - 1) {
-      return { error: fail('cycle', otherAlcohol ? 'Η κατασκευή σχηματίζει δακτύλιο. Εδώ χτίζουμε αλκοόλες ανοικτής αλυσίδας.' : monoalcohol ? 'Η κατασκευή σχηματίζει δακτύλιο. Εδώ χτίζουμε κορεσμένες μονοσθενείς αλκοόλες ανοικτής αλυσίδας.' : 'Η κατασκευή σχηματίζει δακτύλιο. Εδώ χτίζουμε αλκάνια με ανοικτή αλυσίδα.') };
+      return { error: fail('cycle', isBankHydrocarbon(profile) ? 'Η κατασκευή σχηματίζει δακτύλιο. Εδώ χτίζουμε άκυκλους υδρογονάνθρακες.' : otherAlcohol ? 'Η κατασκευή σχηματίζει δακτύλιο. Εδώ χτίζουμε αλκοόλες ανοικτής αλυσίδας.' : monoalcohol ? 'Η κατασκευή σχηματίζει δακτύλιο. Εδώ χτίζουμε κορεσμένες μονοσθενείς αλκοόλες ανοικτής αλυσίδας.' : 'Η κατασκευή σχηματίζει δακτύλιο. Εδώ χτίζουμε αλκάνια με ανοικτή αλυσίδα.') };
     }
     for (var n = 0; n < graph.nodes.length; n += 1) {
       var atom = graph.nodes[n];
       if (atom.hydrogens + weights.get(atom.id) !== valence(atom)) {
-        return { error: fail('hydrogens', alcohol ? 'Οι ομάδες πρέπει να συμφωνούν με τους δεσμούς τους. Κάθε άτομο C σχηματίζει τέσσερις δεσμούς και η ομάδα OH συνδέεται με ένα άτομο C.' : 'Οι ομάδες CH₄, CH₃, CH₂, CH και C πρέπει να συμφωνούν με τους δεσμούς τους. Κάθε άτομο C σχηματίζει συνολικά τέσσερις δεσμούς.') };
+        return { error: fail('hydrogens', oxygen ? 'Έλεγξε τους δεσμούς των κομματιών. Το άτομο C έχει σθένος τέσσερα και το άτομο O δύο.' : alcohol ? 'Οι ομάδες πρέπει να συμφωνούν με τους δεσμούς τους. Κάθε άτομο C σχηματίζει τέσσερις δεσμούς και η ομάδα OH συνδέεται με ένα άτομο C.' : 'Οι ομάδες CH₄, CH₃, CH₂, CH και C πρέπει να συμφωνούν με τους δεσμούς τους. Κάθε άτομο C σχηματίζει συνολικά τέσσερις δεσμούς.') };
       }
       if (otherAlcohol && element(atom) === 'O') {
         var attached = neighbours.get(atom.id)[0];
@@ -148,7 +162,7 @@
 
   function validate(graph, profile) {
     var checked = inspect(graph, profile);
-    return checked.error || result(true, 'valid', isOtherAlcohol(profile) ? 'Η κατασκευή είναι έγκυρη αλκοόλη ανοικτής αλυσίδας.' : isMonoalcohol(profile) ? 'Η κατασκευή είναι έγκυρη κορεσμένη μονοσθενής αλκοόλη ανοικτής αλυσίδας.' : 'Η κατασκευή είναι έγκυρο αλκάνιο ανοικτής αλυσίδας.');
+    return checked.error || result(true, 'valid', isBankOxygen(profile) ? 'Η κατασκευή είναι έγκυρη δομή ανοικτής αλυσίδας.' : isBankHydrocarbon(profile) ? 'Η κατασκευή είναι έγκυρος άκυκλος υδρογονάνθρακας.' : isOtherAlcohol(profile) ? 'Η κατασκευή είναι έγκυρη αλκοόλη ανοικτής αλυσίδας.' : isMonoalcohol(profile) ? 'Η κατασκευή είναι έγκυρη κορεσμένη μονοσθενής αλκοόλη ανοικτής αλυσίδας.' : 'Η κατασκευή είναι έγκυρο αλκάνιο ανοικτής αλυσίδας.');
   }
 
   function canonical(graph, profile) {
@@ -165,10 +179,10 @@
       var children = checked.neighbours.get(id).filter(function (child) {
         return child !== parent;
       }).map(function (child) {
-        return (checked.otherAlcohol ? checked.orders.get(id).get(child) + ':' : '') + encode(child, id);
+        return ((checked.otherAlcohol || isBankHydrocarbon(profile) || isBankOxygen(profile)) ? checked.orders.get(id).get(child) + ':' : '') + encode(child, id);
       }).sort();
       var node = checked.byId.get(id);
-      return '(' + (checked.monoalcohol || checked.otherAlcohol ? element(node) : '') + node.hydrogens + ':' + children.join('') + ')';
+      return '(' + (checked.monoalcohol || checked.otherAlcohol || isBankOxygen(profile) ? element(node) : '') + node.hydrogens + ':' + children.join('') + ')';
     }
     return graph.nodes.map(function (node) { return encode(node.id, null); }).sort()[0];
   }
@@ -188,7 +202,7 @@
     return {
       correct: false,
       code: 'mismatch',
-      message: isOtherAlcohol(profile) ? 'Η δομή σου δεν αντιστοιχεί ακόμη στο όνομα. Έλεγξε την κύρια αλυσίδα, το πλήθος και τις θέσεις των ομάδων OH, τους πολλαπλούς δεσμούς και τις διακλαδώσεις και δοκίμασε ξανά.' : isMonoalcohol(profile) ? 'Η δομή σου δεν αντιστοιχεί ακόμη στο όνομα. Έλεγξε την κύρια αλυσίδα και τις θέσεις της ομάδας OH και των διακλαδώσεων και δοκίμασε ξανά.' : 'Η δομή σου δεν αντιστοιχεί ακόμη στο όνομα. Έλεγξε την κύρια αλυσίδα και τις θέσεις των διακλαδώσεων και δοκίμασε ξανά.'
+      message: isBankOxygen(profile) ? 'Σύγκρινε τις χαρακτηριστικές ομάδες, τη συνδεσμολογία και τις τάξεις των δεσμών.' : isBankHydrocarbon(profile) ? 'Η δομή σου δεν αντιστοιχεί ακόμη στο όνομα. Έλεγξε την κύρια αλυσίδα, το είδος και τις θέσεις των πολλαπλών δεσμών και τις διακλαδώσεις και δοκίμασε ξανά.' : isOtherAlcohol(profile) ? 'Η δομή σου δεν αντιστοιχεί ακόμη στο όνομα. Έλεγξε την κύρια αλυσίδα, το πλήθος και τις θέσεις των ομάδων OH, τους πολλαπλούς δεσμούς και τις διακλαδώσεις και δοκίμασε ξανά.' : isMonoalcohol(profile) ? 'Η δομή σου δεν αντιστοιχεί ακόμη στο όνομα. Έλεγξε την κύρια αλυσίδα και τις θέσεις της ομάδας OH και των διακλαδώσεων και δοκίμασε ξανά.' : 'Η δομή σου δεν αντιστοιχεί ακόμη στο όνομα. Έλεγξε την κύρια αλυσίδα και τις θέσεις των διακλαδώσεων και δοκίμασε ξανά.'
     };
   }
 
@@ -208,7 +222,9 @@
   function parseMol(mol, profile) {
     var monoalcohol = isMonoalcohol(profile);
     var otherAlcohol = isOtherAlcohol(profile);
+    var oxygen = isBankOxygen(profile);
     var alcohol = monoalcohol || otherAlcohol;
+    var multiple = otherAlcohol || isBankHydrocarbon(profile) || oxygen;
     if (typeof mol !== 'string' || mol.length > 100000) {
       throw sourceError('Δεν δόθηκε έγκυρο αρχείο MOL.');
     }
@@ -222,7 +238,7 @@
         lines.length < 4 + atomCount + bondCount + 1) {
       throw sourceError('Το μέγεθος ή οι εγγραφές του MOL δεν είναι έγκυρα.');
     }
-    if (otherAlcohol) {
+    if (multiple) {
       for (var field = 6; field < 30; field += 3) {
         if (integerField(lines[3], field, 3, false) !== 0) {
           throw sourceError('Δεν υποστηρίζονται πρόσθετα πεδία ή στερεοχημικοί δείκτες στο MOL.');
@@ -234,7 +250,7 @@
       var line = lines[4 + i];
       var symbol = line.slice(31, 34).trim();
       var coordinates = [line.slice(0, 10), line.slice(10, 20), line.slice(20, 30)];
-      if ((symbol !== 'C' && symbol !== 'H' && !(alcohol && symbol === 'O')) || coordinates.some(function (value) {
+      if ((symbol !== 'C' && symbol !== 'H' && !((alcohol || oxygen) && symbol === 'O')) || coordinates.some(function (value) {
         return !value.trim() || !Number.isFinite(Number(value));
       })) {
         throw sourceError(alcohol ? 'Το MOL πρέπει να περιέχει μόνο άτομα C, H και O με έγκυρες συντεταγμένες.' : 'Το MOL πρέπει να περιέχει μόνο άτομα C και H με έγκυρες συντεταγμένες.');
@@ -248,7 +264,7 @@
       if (integerField(line, 36, 3, false) !== 0 || integerField(line, 42, 3, false) !== 0) {
         throw sourceError('Απαιτούνται ουδέτερα άτομα με ρητά άτομα H στο MOL.');
       }
-      if (otherAlcohol) {
+      if (multiple) {
         for (var atomField = 39; atomField <= 66; atomField += 3) {
           if (integerField(line, atomField, 3, false) !== 0) {
             throw sourceError('Απαιτούνται ουδέτερα, μη ισοτοπικά άτομα χωρίς πρόσθετες ιδιότητες ή στερεοχημικούς δείκτες.');
@@ -265,10 +281,11 @@
       var b = integerField(bondLine, 3, 3, true) - 1;
       var order = integerField(bondLine, 6, 3, true);
       if (a < 0 || b < 0 || a >= atomCount || b >= atomCount || a === b ||
-          (otherAlcohol ? order < 1 || order > 3 : order !== 1)) {
-        throw sourceError(otherAlcohol ? 'Το MOL περιέχει μη έγκυρο δεσμό.' : 'Το MOL περιέχει μη έγκυρο ή μη απλό δεσμό.');
+          (multiple ? order < 1 || order > 3 : order !== 1)) {
+        throw sourceError(multiple ? 'Το MOL περιέχει μη έγκυρο δεσμό.' : 'Το MOL περιέχει μη έγκυρο ή μη απλό δεσμό.');
       }
-      if (otherAlcohol && order !== 1 && (atoms[a].symbol !== 'C' || atoms[b].symbol !== 'C')) {
+      var elements = [atoms[a].symbol, atoms[b].symbol].sort().join('');
+      if (multiple && order !== 1 && elements !== 'CC' && !(oxygen && elements === 'CO' && order === 2)) {
         throw sourceError('Μόνο δεσμοί μεταξύ ατόμων C μπορούν να είναι διπλοί ή τριπλοί.');
       }
       if (otherAlcohol) {
@@ -305,14 +322,14 @@
     var graph = { nodes: [], bonds: [] };
     atoms.forEach(function (atom, index) {
       if (atom.symbol === 'H') {
-        if (atom.neighbours.length !== 1 || atom.weight !== 1 || (atoms[atom.neighbours[0]].symbol !== 'C' && !(alcohol && atoms[atom.neighbours[0]].symbol === 'O'))) {
+        if (atom.neighbours.length !== 1 || atom.weight !== 1 || (atoms[atom.neighbours[0]].symbol !== 'C' && !((alcohol || oxygen) && atoms[atom.neighbours[0]].symbol === 'O'))) {
           throw sourceError(alcohol ? 'Κάθε άτομο H πρέπει να συνδέεται με ένα άτομο C ή O.' : 'Κάθε άτομο H πρέπει να συνδέεται με ένα άτομο C.');
         }
         return;
       }
       if (atom.weight !== (atom.symbol === 'O' ? 2 : 4)) {
         throw sourceError(atom.symbol === 'O' ? 'Το άτομο O στο MOL πρέπει να έχει δύο ρητούς απλούς δεσμούς.' :
-          otherAlcohol ? 'Κάθε άτομο C στο MOL πρέπει να έχει συνολικό σθένος τέσσερα με ρητά άτομα H.' :
+          multiple ? 'Κάθε άτομο C στο MOL πρέπει να έχει συνολικό σθένος τέσσερα με ρητά άτομα H.' :
           'Κάθε άτομο C στο MOL πρέπει να έχει τέσσερις ρητούς απλούς δεσμούς.');
       }
       var hydrogens = atom.neighbours.filter(function (other) { return atoms[other].symbol === 'H'; }).length;

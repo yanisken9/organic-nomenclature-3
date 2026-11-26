@@ -38,9 +38,12 @@
   let catalogDescriptor = lesson ? LEGACY_CATALOG : CURRENT_CATALOG;
   const isMonoalcohol = () => catalogDescriptor.source === 'monoalcohols';
   const isOtherAlcohol = () => catalogDescriptor.source === 'other-alcohols';
-  const hasHydroxylPieces = () => isMonoalcohol() || isOtherAlcohol();
+  const hasBankOxygen = () => catalogDescriptor.bank?.puzzle?.elementProfile === "acyclic-oxygen";
+  const hasHydroxylPieces = () => isMonoalcohol() || isOtherAlcohol() || hasBankOxygen();
   function sourceLevels(context) { return Levels?.forSource ? Levels.forSource(context.source) : Levels; }
   function descriptorFor(context) {
+    const bank = window.NameleculeCheckpointBanks?.get(context?.catalogRevision);
+    if (bank?.puzzle) return { ...bank.catalog, bank, source:bank.catalog.revision };
     if (context?.source === 'monoalcohols' || context?.source === 'other-alcohols') {
       const profile = Profiles?.get(context);
       if (!profile?.catalog) throw new Error(context.source === 'other-alcohols' ? 'Δεν φορτώθηκε ο κατάλογος των άλλων αλκοολών.' : 'Δεν φορτώθηκε ο κατάλογος των μονοσθενών αλκοολών.');
@@ -69,10 +72,11 @@
   let attempts = 0, submitted = false, stopped = false;
   let pieces = [], bondSerial = 0, panning = false, restoredDraftSubmitted = false;
   const clone = value => JSON.parse(JSON.stringify(value));
-  const label = (n, element = 'C') => element === 'O' ? 'OH' : n === 0 ? 'C' : 'CH' + (n === 1 ? '' : ['₀', '₁', '₂', '₃', '₄'][n]);
+  const label = (n, element = 'C') => element === 'O' ? (n ? 'OH' : 'O') : n === 0 ? 'C' : 'CH' + (n === 1 ? '' : ['₀', '₁', '₂', '₃', '₄'][n]);
   const orderName = order => ['Απλός', 'Διπλός', 'Τριπλός'][order - 1];
   function updateConstructionInstructions() {
     $('piece-oh').hidden = !hasHydroxylPieces();
+    $('piece-o').hidden = !hasBankOxygen();
     $('piece-bank').classList.toggle('has-oh', hasHydroxylPieces());
     $('construction-intro').textContent = 'Από το όνομα στη δομή, με ομάδες ατόμων και δεσμούς.';
   }
@@ -784,7 +788,7 @@
     const node = selected && selected.kind === 'node' && graph.nodes.find(n => n.id === selected.id);
     $('selection-label').textContent = node ? label(node.hydrogens, node.element) :
       selected ? 'δεσμός' : 'κανένα';
-    document.querySelectorAll('[data-hydrogens]').forEach(b => { b.disabled = busy || solved || graph.nodes.length >= E.MAX_NODES || b.dataset.element === 'O' && !hasHydroxylPieces(); });
+    document.querySelectorAll('[data-hydrogens]').forEach(b => { b.disabled = busy || solved || graph.nodes.length >= E.MAX_NODES || b.dataset.element === 'O' && !(b.dataset.hydrogens === '0' ? hasBankOxygen() : hasHydroxylPieces()); });
     board.classList.toggle('is-panning', panning);
     board.classList.toggle('is-pan-dragging', !!drag?.whole && drag.active);
     board.setAttribute('aria-busy', String(busy));
@@ -852,7 +856,7 @@
 
   function canAddGroup(hydrogens, element) {
     return !busy && !solved && graph.nodes.length < E.MAX_NODES &&
-      (element === 'C' || hasHydroxylPieces() && element === 'O' && hydrogens === 1);
+      (element === 'C' || element === 'O' && (hydrogens === 1 && hasHydroxylPieces() || hydrogens === 0 && hasBankOxygen()));
   }
   function createGroup(hydrogens, element, point) {
     let id; do { id = 'piece-' + (++serial); } while (graph.nodes.some(n => n.id === id));
@@ -1371,7 +1375,7 @@
     for (const n of raw.nodes) {
       if (!n || typeof n.id !== 'string' || !n.id || n.id.length > 128 || ids.has(n.id) ||
           !Number.isInteger(n.hydrogens) || n.hydrogens < 0 || n.hydrogens > 4 ||
-          n.element !== undefined && n.element !== 'C' && !(hasHydroxylPieces() && n.element === 'O' && n.hydrogens === 1) ||
+          n.element !== undefined && n.element !== 'C' && !(n.element === 'O' && (n.hydrogens === 1 && hasHydroxylPieces() || n.hydrogens === 0 && hasBankOxygen())) ||
           !Number.isFinite(n.x) || n.x < 0 || n.x > W || !Number.isFinite(n.y) || n.y < 0 || n.y > H) return blank;
       ids.add(n.id);
     }
@@ -1464,6 +1468,13 @@
     $('game-status').textContent = 'Ετοιμάζουμε τα ονόματα και τα κομμάτια του παζλ.';
     try {
       let ready = verifiedCatalogs.get(descriptor.sha256);
+      if (!ready && descriptor.bank) {
+        const verified = await window.NameleculeCheckpointBanks.load(descriptor.bank, signal);
+        ready = verified.catalog.molecules.map((m,i)=>({ id:m.id, name:verified.analyses[i].name,
+          target:E.parseMol(m.mol, descriptor.source) }));
+        if (signal.aborted || request !== loadingSerial) return false;
+        verifiedCatalogs.set(descriptor.sha256, ready);
+      }
       if (!ready) {
         const response = await fetch(new URL(descriptor.file, location.href), { cache: 'no-cache', signal });
         if (!response.ok) throw new Error('Δεν φορτώθηκαν τα δεδομένα των μορίων.');

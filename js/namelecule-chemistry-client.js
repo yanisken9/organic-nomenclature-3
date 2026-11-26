@@ -67,6 +67,8 @@
     });
   }
 
+  var checkpointFamilies = Object.freeze({"alkadienes-completion-v1":{"bonds":[2,2],"series":"alkadienes"},"alkenes-pilot-v1":{"bonds":[2],"series":"alkenes"},"alkynes-completion-v1":{"bonds":[3],"series":"alkynes"},"enynes-completion-v1":{"bonds":[2,3],"series":"enynes"},"monoether-completion-v1":{"oxygen":true,"saturatedMono":true,"series":"ether"},"other-aldehyde-completion-v1":{"oxygen":true,"saturatedMono":false,"series":"aldehyde"},"other-carboxylic-acid-completion-v1":{"oxygen":true,"saturatedMono":false,"series":"carboxylicAcid"},"other-ketone-completion-v1":{"oxygen":true,"saturatedMono":false,"series":"ketone"},"saturated-monoaldehyde-completion-v1":{"oxygen":true,"saturatedMono":true,"series":"aldehyde"},"saturated-monocarboxylic-acid-completion-v1":{"oxygen":true,"saturatedMono":true,"series":"carboxylicAcid"},"saturated-monoketone-completion-v1":{"oxygen":true,"saturatedMono":true,"series":"ketone"}});
+
   function analyze(molecule, options) {
     options = options || {};
     return new Promise(function (resolve, reject) {
@@ -76,10 +78,11 @@
       // Worker. Snapshot it before asynchronous verification, like the MOL.
       var source = options.source;
       if (source !== undefined && source !== null &&
-          ['legacy', 'enriched', 'monoalcohols', 'other-alcohols'].indexOf(source) < 0) {
+          !Object.hasOwn(checkpointFamilies, source) && !['legacy', 'enriched', 'monoalcohols', 'other-alcohols'].includes(source)) {
         reject(failure('INVALID_PROFILE', 'Η πηγή της χημικής ανάλυσης δεν είναι έγκυρη.'));
         return;
       }
+      var family = Object.hasOwn(checkpointFamilies, source) ? checkpointFamilies[source] : null;
       var monoalcohol = source === 'monoalcohols', otherAlcohol = source === 'other-alcohols';
       var timeoutMs = options.timeoutMs == null ? 12000 : options.timeoutMs;
       if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) {
@@ -139,6 +142,8 @@
               if (!result || result.moleculeId !== input.id || result.engineSHA256 !== actualHash ||
                   (monoalcohol || otherAlcohol) && (!result.classification || result.classification.seriesKey !== 'alcohol' ||
                     result.classification.chemicalClass !== 'alcohols') ||
+                  family && (result.source !== source || result.classification?.seriesKey !== family.series ||
+                    !Array.isArray(result.multipleBonds) || !family.oxygen && JSON.stringify(result.multipleBonds.map(bond => bond.order).sort()) !== JSON.stringify(family.bonds)) ||
                   otherAlcohol && (result.source !== source || !Array.isArray(result.hydroxyls) || !result.hydroxyls.length || !Array.isArray(result.multipleBonds))) {
                 finish(failure('INVALID_ENGINE_RESULT', 'Η απόκριση της χημικής μηχανής δεν αντιστοιχεί στην αίτηση.'));
               } else finish(null, result);
@@ -153,7 +158,7 @@
           };
           worker.postMessage({ type: 'analyze', requestId: requestId,
             molecule: input, engineSHA256: actualHash, engineURL: sourceURL,
-            ...(monoalcohol || otherAlcohol ? { source: source } : {}) });
+            ...(monoalcohol || otherAlcohol || family ? { source: source } : {}) });
         } catch (error) { finish(error); }
       }).catch(function (error) { finish(error); });
     });

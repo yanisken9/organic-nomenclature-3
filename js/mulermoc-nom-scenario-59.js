@@ -6545,7 +6545,7 @@ function fScenarioExitPresent() {
   fScenarioEndAuthorPreview();
   MuLERMoCScenario.checkpointApplied = null;
   if (MuLERMoCScenario.present && MuLERMoCScenario.returnToTheoryLibrary && !wasAuthorPreview) {
-    location.assign("design/theory-library.html?v=release-20261126");
+    location.assign("design/theory-library.html?v=education-completion-20261126");
     return;
   }
   MuLERMoCScenario.present = false;

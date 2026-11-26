@@ -116,6 +116,15 @@
   }
 
   function inspect(snapshot) {
+    if (snapshot?.cycleBank && root.NameleculeCheckpointBanks?.get(snapshot.cycleBank)) {
+      const graph = root.NameleculeCycleStructures.parse(snapshot.sourceMOL);
+      const bank = root.NameleculeCheckpointBanks.get(snapshot.cycleBank);
+      if (!bank.structures[snapshot.moleculeId] || !root.NameleculeCycleStructures.equalGraph(graph, snapshot) ||
+          snapshot.series !== bank.series || !Array.isArray(snapshot.pieces) ||
+          snapshot.pieces.map(p => p.separatorBefore+p.text).join("").normalize("NFC") !== snapshot.correctName)
+        throw error("cycle-snapshot", "Η δομή ή τα συνθετικά δεν συμφωνούν με την τράπεζα.");
+      return { graph };
+    }
     if (!snapshot || typeof snapshot !== 'object' || (!Object.prototype.hasOwnProperty.call(profiles, snapshot.moleculeId) &&
         !Object.prototype.hasOwnProperty.call(otherAlcoholSignatures, snapshot.moleculeId))) {
       throw error('unsupported-molecule', 'Το μόριο δεν ανήκει σε ένα διαθέσιμο επαληθευμένο σύνολο.');
@@ -202,6 +211,20 @@
   // for, among others, propane and butane, whose first atom is H.
   function canonicalSnapshot(molecule, analysis, sourceOrContext) {
     var source = typeof sourceOrContext === 'object' && sourceOrContext ? sourceOrContext.source : sourceOrContext;
+    const bank = root.NameleculeCheckpointBanks?.get(source);
+    if (bank?.structures?.[molecule?.id]) {
+      const structure = root.NameleculeCycleStructures.create(molecule, analysis, bank.structures[molecule.id]);
+      const parts = displayProfiles().displayParts(analysis);
+      const pieces = parts.flatMap((part, slot) => part ? [{
+        id: "comp"+slot, mode: componentModes[slot], text:part.normalize("NFC"), separatorBefore:""
+      }] : []);
+      const snapshot = {cycleBank:bank.catalog.revision, moleculeId:molecule.id, sourceMOL:molecule.mol,
+        correctName:analysis.name.normalize("NFC"), pieces, atoms:structure.atoms, bonds:structure.bonds,
+        chemicalClass:analysis.classification.chemicalClass, series:analysis.classification.seriesKey,
+        acceptedPaths:structure.acceptedPaths};
+      inspect(snapshot);
+      return snapshot;
+    }
     var otherAlcohol = source === 'other-alcohols', alcohol = source === 'monoalcohols' || otherAlcohol;
     if ((source != null && ['legacy', 'enriched', 'monoalcohols', 'other-alcohols'].indexOf(source) < 0) ||
         !molecule || (otherAlcohol ? otherAlcoholIds : alcohol ? monoalcoholIds : starterIds.slice(0, 14)).indexOf(molecule.id) < 0 ||
@@ -594,6 +617,10 @@
 
   function missions(snapshot) {
     var graph = inspect(snapshot);
+    if (snapshot.cycleBank) {
+      const bank = root.NameleculeCheckpointBanks.get(snapshot.cycleBank);
+      return root.NameleculeCycleStructures.missions(snapshot, [bank.detective[snapshot.moleculeId]].flat());
+    }
     if (graph.profile.otherAlcohol) return otherAlcoholMissions(snapshot, graph);
     var chosen = graph.profile, parents = parentSets(snapshot, graph);
     var carbonIds = snapshot.atoms.filter(function (atom) { return atom.element === 'C'; }).map(function (atom) { return atom.id; });

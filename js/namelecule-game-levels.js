@@ -14,7 +14,7 @@
   });
   const LABELS = Object.freeze({ 1: "Επίπεδο 1 — Βασικό", 2: "Επίπεδο 2 — Ενδιάμεσο", 3: "Επίπεδο 3 — Προχωρημένο" });
   const DESCRIPTIONS = profile ? profile.descriptions : Object.freeze({ 1: "Χωρίς αλκυλομάδες", 2: "Μία αλκυλομάδα", 3: "Δύο ή περισσότερες αλκυλομάδες" });
-  const ALL_IDS = [].concat(BANDS[1], BANDS[2], BANDS[3]);
+  const ALL_IDS = [...new Set([].concat(BANDS[1], BANDS[2], BANDS[3]))];
   const LEGACY_IDS = Object.freeze(["methane", "ethane", "propane", "butane", "pentane", "methyl_2_pentane", "dimethyl_2_3_butane", "ethyl_3_dimethyl_2_5_hexane"]);
   const CONTEXT_KEYS = Object.freeze(["version", "source", "catalogRevision", "catalogSHA256", "engineSHA256", "generatorVersion", "policyVersion", "level", "seed"]);
   const CONTEXT_SOURCES = profile ? Object.freeze({ [profile.source]: Object.freeze({ revision: SOURCE_REVISION, sha256: SOURCE_SHA256, policyVersion: POLICY }) }) : Object.freeze({
@@ -308,9 +308,16 @@
   }
   const oldAPI = build(null);
   const alcoholAPIs = Object.create(null);
+  const bankAPIs = new Map();
+  function compiledBank(source, bank) {
+    if (!bankAPIs.has(source)) bankAPIs.set(source, build(bank));
+    return bankAPIs.get(source);
+  }
   function forSource(reference) {
     const source = reference && typeof reference === "object" ? reference.source : reference;
     if (source === undefined || source === null || source === "legacy" || source === "enriched") return oldAPI;
+    const bank = global.NameleculeCheckpointBanks?.get(source);
+    if (bank) return compiledBank(source, bank);
     assertProfileSource(source);
     if (!alcoholAPIs[source]) alcoholAPIs[source] = build(global.NameleculeGameProfiles.get(source));
     return alcoholAPIs[source];

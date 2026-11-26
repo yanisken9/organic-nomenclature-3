@@ -145,7 +145,9 @@ var selectedMol, mode2D, mainChainMode, jsmeNomeclatureApplet;
 
   // This source is explicitly opt-in; the legacy and monoalcohol validators
   // above retain their original acceptance boundaries and response contracts.
-  function nlChemistryValidateOtherAlcohol(text) {
+  var checkpointFamilies = Object.freeze({"alkadienes-completion-v1":{"bonds":[2,2],"series":"alkadienes"},"alkenes-pilot-v1":{"bonds":[2],"series":"alkenes"},"alkynes-completion-v1":{"bonds":[3],"series":"alkynes"},"enynes-completion-v1":{"bonds":[2,3],"series":"enynes"},"monoether-completion-v1":{"oxygen":true,"saturatedMono":true,"series":"ether"},"other-aldehyde-completion-v1":{"oxygen":true,"saturatedMono":false,"series":"aldehyde"},"other-carboxylic-acid-completion-v1":{"oxygen":true,"saturatedMono":false,"series":"carboxylicAcid"},"other-ketone-completion-v1":{"oxygen":true,"saturatedMono":false,"series":"ketone"},"saturated-monoaldehyde-completion-v1":{"oxygen":true,"saturatedMono":true,"series":"aldehyde"},"saturated-monocarboxylic-acid-completion-v1":{"oxygen":true,"saturatedMono":true,"series":"carboxylicAcid"},"saturated-monoketone-completion-v1":{"oxygen":true,"saturatedMono":true,"series":"ketone"}});
+
+  function nlChemistryValidateOtherAlcohol(text, family) {
     if (typeof text !== 'string' || text.length > 100000) throw nlChemistryError('INVALID_MOLECULE', 'Απαιτείται έγκυρος μοριακός τύπος V2000.');
     var lines = text.split(/\r?\n/), countLine = lines[3] || '';
     var atomCount = Number(countLine.slice(0, 3)), bondCount = Number(countLine.slice(3, 6));
@@ -168,7 +170,7 @@ var selectedMol, mode2D, mainChainMode, jsmeNomeclatureApplet;
         throw nlChemistryError('UNSUPPORTED_MOLECULE', 'Απαιτείται ουδέτερη αλκοόλη με άτομα C, H και O χωρίς πρόσθετα χαρακτηριστικά.');
       }
     });
-    if (!carbonCount || carbonCount > 20 || !oxygens.length) throw nlChemistryError('UNSUPPORTED_MOLECULE', 'Απαιτείται αλκοόλη εντός των ορίων του ελέγχου.');
+    if (!carbonCount || carbonCount > 20 || (family && !family.oxygen ? oxygens.length !== 0 : !oxygens.length)) throw nlChemistryError('UNSUPPORTED_MOLECULE', 'Απαιτείται αλκοόλη εντός των ορίων του ελέγχου.');
     var afterBonds = lines.slice(4 + atomCount + bondCount), end = afterBonds.findIndex(function (line) { return /^M  END\s*$/.test(line); });
     if (end < 0 || afterBonds.slice(0, end).some(function (line) { return !!line.trim(); }) ||
         !/^\s*(?:\$\$\$\$\s*)?$/.test(afterBonds.slice(end + 1).join('\n'))) throw nlChemistryError('UNSUPPORTED_MOLECULE', 'Δεν υποστηρίζονται ιδιότητες, ισότοπα ή πολλαπλές εγγραφές MOL.');
@@ -180,16 +182,19 @@ var selectedMol, mode2D, mainChainMode, jsmeNomeclatureApplet;
         throw nlChemistryError('UNSUPPORTED_MOLECULE', 'Απαιτούνται έγκυροι δεσμοί χωρίς στερεοχημικά ή άλλα χαρακτηριστικά.');
       }
       var key = [Math.min(a, b), Math.max(a, b)].join('-');
-      if (edges.has(key) || order !== 1 && (graph.atoms[a].el !== 'C' || graph.atoms[b].el !== 'C')) throw nlChemistryError('UNSUPPORTED_MOLECULE', 'Πολλαπλοί δεσμοί επιτρέπονται μόνο μεταξύ ατόμων C.');
+      var elements = [graph.atoms[a].el, graph.atoms[b].el].sort().join('');
+      if (edges.has(key) || order !== 1 && elements !== 'CC' && !(family?.oxygen && elements === 'CO' && order === 2)) throw nlChemistryError('UNSUPPORTED_MOLECULE', 'Πολλαπλοί δεσμοί επιτρέπονται μόνο μεταξύ ατόμων C.');
       edges.add(key); adjacency[a].push(b); adjacency[b].push(a); valence[a] += order; valence[b] += order;
-      if (order > 1) multipleBonds.push({ atomIds: [a + 1, b + 1], order: order });
+      if (order > 1 && elements === 'CC') multipleBonds.push({ atomIds: [a + 1, b + 1], order: order });
     });
     graph.atoms.forEach(function (atom, i) {
       if (valence[i] !== { C: 4, O: 2, H: 1 }[atom.el] || atom.el === 'H' && !['C', 'O'].includes(graph.atoms[adjacency[i][0]].el)) {
         throw nlChemistryError('INVALID_MOLECULE', 'Απαιτούνται όλα τα άτομα H ρητά και σθένη C τέσσερα, O δύο και H ένα.');
       }
     });
-    var hydroxyls = oxygens.map(function (oxygen) {
+    if (family && !family.oxygen && JSON.stringify(multipleBonds.map(function (bond) { return bond.order; }).sort()) !== JSON.stringify(family.bonds))
+      throw nlChemistryError('UNSUPPORTED_MOLECULE', 'Οι πολλαπλοί δεσμοί δεν ταιριάζουν με την ομάδα της άσκησης.');
+    var hydroxyls = (family?.oxygen ? [] : oxygens).map(function (oxygen) {
       var carbons = adjacency[oxygen].filter(function (i) { return graph.atoms[i].el === 'C'; });
       var hydrogens = adjacency[oxygen].filter(function (i) { return graph.atoms[i].el === 'H'; });
       if (carbons.length !== 1 || hydrogens.length !== 1 || multipleBonds.some(function (bond) { return bond.atomIds.includes(carbons[0] + 1); })) {
@@ -212,7 +217,7 @@ var selectedMol, mode2D, mainChainMode, jsmeNomeclatureApplet;
           !request.molecule || typeof request.molecule.id !== 'string' ||
           !/^[a-f0-9]{64}$/.test(request.engineSHA256 || '') ||
           typeof request.engineURL !== 'string' ||
-          request.source !== undefined && ['legacy', 'enriched', 'monoalcohols', 'other-alcohols'].indexOf(request.source) < 0) {
+          request.source !== undefined && !Object.hasOwn(checkpointFamilies, request.source) && !['legacy', 'enriched', 'monoalcohols', 'other-alcohols'].includes(request.source)) {
         throw nlChemistryError('INVALID_REQUEST', 'Η αίτηση ανάλυσης δεν είναι έγκυρη.');
       }
       var verifiedSourceURL = new URL(request.engineURL);
@@ -223,7 +228,8 @@ var selectedMol, mode2D, mainChainMode, jsmeNomeclatureApplet;
       // second network read. importScripts executes the unchanged core source.
       importScripts(verifiedSourceURL.href);
       var monoalcohol = request.source === 'monoalcohols', otherAlcohol = request.source === 'other-alcohols', alcohol = monoalcohol || otherAlcohol;
-      var validated = otherAlcohol ? nlChemistryValidateOtherAlcohol(request.molecule.mol) : monoalcohol ? nlChemistryValidateMonoalcohol(request.molecule.mol) : nlChemistryValidate(request.molecule.mol);
+      var family = Object.hasOwn(checkpointFamilies, request.source) ? checkpointFamilies[request.source] : null;
+      var validated = otherAlcohol || family ? nlChemistryValidateOtherAlcohol(request.molecule.mol, family) : monoalcohol ? nlChemistryValidateMonoalcohol(request.molecule.mol) : nlChemistryValidate(request.molecule.mol);
       var graph = validated.graph;
       selectedMol = request.molecule.id;
       mode2D = 'expanded';
@@ -239,16 +245,22 @@ var selectedMol, mode2D, mainChainMode, jsmeNomeclatureApplet;
       fDetectMolType();
       fGuessName();
       var classification = fGetMoleculeClassification();
-      if ((alcohol ? classification.seriesKey !== 'alcohol' || classification.chemicalClass !== 'alcohols' : classification.seriesKey !== 'alkanes') || typeof currentMolName !== 'string' ||
+      if ((alcohol ? classification.seriesKey !== 'alcohol' || classification.chemicalClass !== 'alcohols' : classification.seriesKey !== (family ? family.series : 'alkanes')) || typeof currentMolName !== 'string' ||
           !currentMolName || !Array.isArray(nameComponentsList) || nameComponentsList.length !== 12 ||
           !Array.isArray(mainChainAtomsList) || !mainChainAtomsList.length) {
         throw nlChemistryError('ANALYSIS_FAILED', alcohol ? 'Η χημική μηχανή δεν επέστρεψε πλήρη ανάλυση αλκοόλης.' : 'Η χημική μηχανή δεν επέστρεψε πλήρη ανάλυση αλκανίου.');
+      }
+      if (family?.oxygen) {
+        const groupCount = functionalGroupObj[family.series]?.O?.length;
+        const saturatedMono = groupCount === 1 && !validated.multipleBonds.length;
+        if (!groupCount || classification.functionalGroups.length !== 1 || saturatedMono !== family.saturatedMono)
+          throw nlChemistryError('UNSUPPORTED_MOLECULE', 'Οι χαρακτηριστικές ομάδες ή οι δεσμοί δεν ταιριάζουν με την ομάδα της άσκησης.');
       }
       if (monoalcohol) {
         validated.hydroxyl.locant = mainChainAtomsList.indexOf(validated.hydroxyl.carbonAtomId) + 1;
         if (!validated.hydroxyl.locant) throw nlChemistryError('ANALYSIS_FAILED', 'Η κύρια αλυσίδα πρέπει να περιλαμβάνει το άτομο C που φέρει την OH.');
       }
-      if (otherAlcohol) {
+      if (otherAlcohol || family) {
         validated.hydroxyls.forEach(function (hydroxyl) {
           hydroxyl.locant = mainChainAtomsList.indexOf(hydroxyl.carbonAtomId) + 1;
           if (!hydroxyl.locant) throw nlChemistryError('ANALYSIS_FAILED', 'Η κύρια αλυσίδα πρέπει να περιλαμβάνει όλα τα άτομα C που φέρουν OH.');
@@ -273,6 +285,7 @@ var selectedMol, mode2D, mainChainMode, jsmeNomeclatureApplet;
         classification: classification,
         carbonCount: validated.carbonCount,
         engineSHA256: request.engineSHA256,
+        ...(family ? { source: request.source, multipleBonds: validated.multipleBonds } : {}),
         ...(monoalcohol ? { hydroxyl: validated.hydroxyl } : {}),
         ...(otherAlcohol ? { source: 'other-alcohols', hydroxyls: validated.hydroxyls, multipleBonds: validated.multipleBonds } : {})
       }});

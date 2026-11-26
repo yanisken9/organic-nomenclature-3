@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#254c50">
   <title>Μοριακό παζλ · Namelecule</title>
-  <link rel="stylesheet" href="../css/namelecule-name-builder.css?v=adaptive-dialog-20261118-r3">
+  <link rel="stylesheet" href="../css/namelecule-name-builder.css?v=70d03ac52a27f56f7d38052f9921ac652404d367dc74c2fc1907749867cddabc">
   <link rel="stylesheet" href="../css/namelecule-molecular-puzzle.css?v=1093260f69c2a8aa4813a60454d77a1ffa4fd6bbd9c207193a011e66ac0a07c8">
-  <link rel="stylesheet" href="../css/namelecule-game-levels.css?v=game-viewport-20261116-r1">
+  <link rel="stylesheet" href="../css/namelecule-game-levels.css?v=5295a13b7be25c83caee0d3054b33789ed480d8ea0c4065fe6bc8d6b53dc63fa">
   <link rel="stylesheet" href="../css/namelecule-game-viewport.css?v=92381d1f6a429cbd4f116ae2fcaea092a74790ab4abceeb7f68be4e18b49aba2">
   <style>
 #assembly-board {
@@ -43,10 +43,12 @@
   </style>
   <script src="../js/namelecule-game-viewport.js?v=910c88124f0e9bd69aa5ddbd3b062867705dfbbeff6bdc53e378d76b2531b53a" defer></script>
   <script src="../js/namelecule-game-profiles.js?v=95e21b0265fd23a537a393a674fab85c4f10914eeecd81e47c89226fe5cdff9b" defer></script>
-  <script src="../js/namelecule-game-levels.js?v=e1e51882ecebabc880d4652baa9ba01fdf53541ff291333d3db28dd7ea034ff5" defer></script>
-  <script src="../js/namelecule-chemistry-client.js?v=ff8acae6b97de2ed8babe2cc9f0908d37b56af387f7ddc6d2abb92ea450c8501" defer></script>
-  <script src="../js/namelecule-molecular-puzzle-engine.js?v=0973bc799eec396f04e7083e6c8a2eadb0fd643242d2f88f2bff8604c239b13b" defer></script>
-  <script src="../js/namelecule-molecular-puzzle.js?v=1ea4f13b4e7e12991d91619dfc9d8758c7dc12463e62dcaf496290903ca0e1ce" defer></script>
+  <script src="../js/jsme-nick-nomeclature-moc2-data_59.js" defer></script>
+  <script src="../js/namelecule-checkpoint-banks.js?v=d6d35c54c6b7fa5977e42e7636d7688337b6220557881ef7d70ce66df0db8b79" defer></script>
+  <script src="../js/namelecule-game-levels.js?v=fa62934190d39f802d74f475d83431c264d4df7deab44554279ff5eb43778a0d" defer></script>
+  <script src="../js/namelecule-chemistry-client.js?v=1eba959e428bf29db021100a601083e9cba30011c87297b275ff3aca27838596" defer></script>
+  <script src="../js/namelecule-molecular-puzzle-engine.js?v=0155b0e1e6189fa863b26868056586680cf5f236c6f67ac64b1e4ba48a60b48b" defer></script>
+  <script src="../js/namelecule-molecular-puzzle.js?v=b6252b7542fda204ecc463eff4382175899efdc997f3ce6231fd8a6baed293ac" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#assembly-title">Πήγαινε στη σύνθεση της δομής</a>
@@ -87,6 +89,7 @@
             <button type="button" class="puzzle-piece" data-hydrogens="2" aria-label="Προσθήκη CH₂" disabled>CH<sub>2</sub></button>
             <button type="button" class="puzzle-piece" data-hydrogens="1" aria-label="Προσθήκη CH" disabled>CH</button>
             <button type="button" class="puzzle-piece" data-hydrogens="0" aria-label="Προσθήκη C" disabled>C</button>
+            <button type="button" id="piece-o" class="puzzle-piece" data-element="O" data-hydrogens="0" aria-label="Άτομο O" hidden>O</button>
             <button id="piece-oh" type="button" class="puzzle-piece" data-element="O" data-hydrogens="1" aria-label="Προσθήκη OH" hidden disabled>OH</button>
           </div>
           <div id="free-bond-bank" role="group" aria-label="Δεσμοί για προσθήκη στη δομή">

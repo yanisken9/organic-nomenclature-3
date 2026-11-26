@@ -5,6 +5,7 @@
   const Engine = window.NameleculeNameBuilderEngine;
   const Levels = window.NameleculeGameLevels;
   function contextPolicy(context) {
+    if (window.NameleculeCheckpointBanks?.get(context?.catalogRevision)) return Levels.forSource(context.catalogRevision);
     if (['monoalcohols', 'other-alcohols'].includes(context?.source)) {
       if (!Levels?.forSource) throw new Error('Δεν φορτώθηκε η πολιτική των αλκοολών.');
       return Levels.forSource(context.source);
@@ -140,10 +141,11 @@
         !allowedIds.includes(data.moleculeId) || typeof data.bankSeed !== 'string' || !data.bankSeed || data.bankSeed.length > 256 ||
         typeof data.explanation !== 'string' || data.explanation.length > 8000) throw new Error('Μη έγκυρα δεδομένα άσκησης.');
     const round = Engine.validateRound(data.round);
+    const exerciseProfile = window.NameleculeCheckpointBanks?.get(context?.source);
     const alcohol = ['monoalcohols', 'other-alcohols'].includes(context?.source);
     const rootCount = context?.source === 'other-alcohols' ? [0,4,5,6][context.level] : alcohol ? 7 : context?.source === 'enriched' ? (context.level < 3 ? 5 : 6) : lessonMolecules.indexOf(data.moleculeId) < 5 ? 5 : 6;
-    if (round.moleculeId !== data.moleculeId || round.roundId.length > 128 || round.series !== (alcohol ? 'alcohol' : 'alkanes') ||
-        round.parentLength > rootCount || round.vocabulary.roots.length !== rootCount || !round.representations.includes('condensed')) {
+    if (round.moleculeId !== data.moleculeId || round.roundId.length > 128 || round.series !== (exerciseProfile?.series ?? (alcohol ? 'alcohol' : 'alkanes')) ||
+        (!exerciseProfile && (round.parentLength > rootCount || round.vocabulary.roots.length !== rootCount)) || !round.representations.includes('condensed')) {
       throw new Error('Το μόριο δεν αντιστοιχεί σε αυτή την άσκηση.');
     }
     const bank = Engine.createBank(round, { seed: data.bankSeed });
@@ -811,5 +813,6 @@
     postLesson('ready', {});
   }
   if (viewportEnabled) viewportUI = createViewportUI();
-  frame.src = 'name-builder-viewer.html?v=monoalcohols-20261118-r1&session=' + encodeURIComponent(nonce) + nativeFormulaQuery();
+  frame.src = (lesson && new URLSearchParams(location.search).get('bankViewer') === '1' ?
+    'name-builder-bank-viewer.html' : 'name-builder-viewer.html') + '?v=monoalcohols-20261118-r1&session=' + encodeURIComponent(nonce) + nativeFormulaQuery();
 })();
