@@ -1,0 +1,1327 @@
+{
+  "scenarioVersion": 2,
+  "app": "mulermoc-nom-51",
+  "scenario": "Κορεσμένες μονοσθενείς αλδεΰδες — στάσεις εξάσκησης",
+  "title": "Κορεσμένες μονοσθενείς αλδεΰδες",
+  "showStepNumbers": false,
+  "reserveTitleSpace": true,
+  "steps": [
+    {
+      "n": 1,
+      "title": "Η –CHO και το όνομα μεθανάλη",
+      "note": "Στη μεθανάλη δείξε το C=O και ένα H που συνδέεται με το ίδιο C. Το μεθ- δηλώνει ένα άτομο C, το -αν- δηλώνει κορεσμό ως προς δεσμούς μεταξύ ατόμων C και το -άλη την αλδεΰδη.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compSuffix",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": true,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "methanal",
+        "ethanal",
+        "propanal",
+        "butanal",
+        "methyl_2_propanal",
+        "pentanal",
+        "dimethyl_2_3_butanal",
+        "ethyl_2_methyl_3_pentanal",
+        "ethyl_4_isopropyl_3_methyl_2_hexanal"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": false,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": false,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "methanal",
+      "noteFormat": "text"
+    },
+    {
+      "n": 2,
+      "title": "Το ίδιο άτομο C σε τρεις μορφές",
+      "note": "Στην αιθανάλη μέτρησε δύο άτομα C μαζί με το C της –CHO. Βρες τα ίδια στη μορφή με ρητά H και στον σκελετό.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "none",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "methanal",
+        "ethanal",
+        "propanal",
+        "butanal",
+        "methyl_2_propanal",
+        "pentanal",
+        "dimethyl_2_3_butanal",
+        "ethyl_2_methyl_3_pentanal",
+        "ethyl_4_isopropyl_3_methyl_2_hexanal"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": true,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "ethanal",
+      "noteFormat": "text"
+    },
+    {
+      "n": 3,
+      "title": "Το C της αλδεϋδομάδας είναι C1",
+      "note": "Στην προπανάλη μέτρησε από τη –CHO. Η θέση 1 προκύπτει από την τελική ομάδα και μένει άρρητη στην ονομασία αυτών των μονοαλδεϋδών.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compCarbonsCount",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": true,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "methanal",
+        "ethanal",
+        "propanal",
+        "butanal",
+        "methyl_2_propanal",
+        "pentanal",
+        "dimethyl_2_3_butanal",
+        "ethyl_2_methyl_3_pentanal",
+        "ethyl_4_isopropyl_3_methyl_2_hexanal"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "propanal",
+      "noteFormat": "text"
+    },
+    {
+      "n": 4,
+      "title": "Μεγαλύτερη αλυσίδα, ίδια αφετηρία",
+      "note": "Στη βουτανάλη εντόπισε τα τέσσερα άτομα C. Σύγκρινε την τελική –CHO με ένα εσωτερικό καρβονύλιο κετόνης. Σύγκρινε τις τρεις δομές που θα συναντήσεις στο αντίστοιχο επίπεδο της στάσης.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compCarbonsCount",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": true,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "methanal",
+        "ethanal",
+        "propanal",
+        "butanal",
+        "methyl_2_propanal",
+        "pentanal",
+        "dimethyl_2_3_butanal",
+        "ethyl_2_methyl_3_pentanal",
+        "ethyl_4_isopropyl_3_methyl_2_hexanal"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": true,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "butanal",
+      "noteFormat": "text"
+    },
+    {
+      "n": 5,
+      "title": "Πρώτη στάση εξάσκησης",
+      "note": "Διάλεξε παιχνίδι και ολοκλήρωσε τρία διαφορετικά μόρια ανά υποχρεωτικό επίπεδο.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "none",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": true,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": true,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "propanal",
+      "noteFormat": "text",
+      "checkpoint": {
+        "id": "saturated-monoaldehyde-foundations",
+        "type": "catalog-game-choice-set",
+        "version": 1,
+        "round": {
+          "version": 2,
+          "setId": "saturated-monoaldehyde-foundations",
+          "difficulty": "basic",
+          "roundCount": 3,
+          "generatorVersion": "1.0.0",
+          "catalogRevision": "cb7ad525aede210384867949622d12f52153181e81580aca0d058f018198e817",
+          "engineSHA256": "3f9382b45535ab101546fc70fe6c7264efcfe5ff4b6ea15deb9c4e80a38a5306",
+          "policyVersion": "saturated-monoaldehyde-levels-v1",
+          "allowedLevels": [
+            1
+          ],
+          "requiredLevels": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "n": 6,
+      "title": "Αλυσίδα και C1 σε διακλαδισμένη αλδεΰδη",
+      "note": "Βρες τρία άτομα C μαζί με το C της –CHO. Σύγκρινε τις διαδρομές που περνούν από καθένα από τα δύο ισοδύναμα τερματικά μεθύλια.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compNumber1",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": true,
+        "etherNaming": "iupac",
+        "panelOpen": true,
+        "hidden": [
+          "comp1"
+        ]
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "methanal",
+        "ethanal",
+        "propanal",
+        "butanal",
+        "methyl_2_propanal",
+        "pentanal",
+        "dimethyl_2_3_butanal",
+        "ethyl_2_methyl_3_pentanal",
+        "ethyl_4_isopropyl_3_methyl_2_hexanal"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": false
+      },
+      "selectedMol": "methyl_2_propanal",
+      "noteFormat": "text"
+    },
+    {
+      "n": 7,
+      "title": "Η θέση του μεθυλίου",
+      "note": "Ξεκίνα από τη –CHO και δείξε τη μεθυλομάδα στο C2 της 2-μεθυλοπροπανάλης. Διάκρινε την κατάληξη από το πρόθεμα.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compSecondSub1",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": true,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "methanal",
+        "ethanal",
+        "propanal",
+        "butanal",
+        "methyl_2_propanal",
+        "pentanal",
+        "dimethyl_2_3_butanal",
+        "ethyl_2_methyl_3_pentanal",
+        "ethyl_4_isopropyl_3_methyl_2_hexanal"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "methyl_2_propanal",
+      "noteFormat": "text"
+    },
+    {
+      "n": 8,
+      "title": "Εφάρμοσε τη μέτρηση στην πεντανάλη",
+      "note": "Μέτρησε πέντε άτομα C και έλεγξε ότι η –CHO και το άλλο άκρο έχουν διαφορετικό ρόλο στην αρίθμηση.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compCarbonsCount",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": true,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "methanal",
+        "ethanal",
+        "propanal",
+        "butanal",
+        "methyl_2_propanal",
+        "pentanal",
+        "dimethyl_2_3_butanal",
+        "ethyl_2_methyl_3_pentanal",
+        "ethyl_4_isopropyl_3_methyl_2_hexanal"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "pentanal",
+      "noteFormat": "text"
+    },
+    {
+      "n": 9,
+      "title": "Δύο ίδιες ομάδες στη βουτανάλη",
+      "note": "Ξεκίνα από τη –CHO και δείξε δύο μεθύλια, στις θέσεις 2 και 3. Σύνδεσε το δι- με δύο ομάδες και γράψε και τις δύο θέσεις.",
+      "mode2D": "expanded",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compSecondSub1",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": true,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "methanal",
+        "ethanal",
+        "propanal",
+        "butanal",
+        "methyl_2_propanal",
+        "pentanal",
+        "dimethyl_2_3_butanal",
+        "ethyl_2_methyl_3_pentanal",
+        "ethyl_4_isopropyl_3_methyl_2_hexanal"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": true,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "dimethyl_2_3_butanal",
+      "noteFormat": "text"
+    },
+    {
+      "n": 10,
+      "title": "Δύο διαφορετικά αλκύλια στην πεντανάλη",
+      "note": "Βρες την πενταμελή αλυσίδα, το αιθύλιο στο C2 και το μεθύλιο στο C3. Η αλφαβητική σειρά καθορίζει τη σειρά γραφής των προθεμάτων.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compSecondSub1",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": true,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "methanal",
+        "ethanal",
+        "propanal",
+        "butanal",
+        "methyl_2_propanal",
+        "pentanal",
+        "dimethyl_2_3_butanal",
+        "ethyl_2_methyl_3_pentanal",
+        "ethyl_4_isopropyl_3_methyl_2_hexanal"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "ethyl_2_methyl_3_pentanal",
+      "noteFormat": "text"
+    },
+    {
+      "n": 11,
+      "title": "Τρία είδη διακλάδωσης στο μεγαλύτερο μόριο",
+      "note": "Στην εξανάλη δείξε τη διαδρομή που αρχίζει στη –CHO. Ξεχώρισε τις συνδέσεις μεθυλίου, ισοπροπυλίου και αιθυλίου.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compSecondSub2",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": true,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "methanal",
+        "ethanal",
+        "propanal",
+        "butanal",
+        "methyl_2_propanal",
+        "pentanal",
+        "dimethyl_2_3_butanal",
+        "ethyl_2_methyl_3_pentanal",
+        "ethyl_4_isopropyl_3_methyl_2_hexanal"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "ethyl_4_isopropyl_3_methyl_2_hexanal",
+      "noteFormat": "text"
+    },
+    {
+      "n": 12,
+      "title": "Διάβασε το πλήρες όνομα",
+      "note": "Γράψε τις θέσεις 4, 3 και 2 δίπλα στα αντίστοιχα προθέματα αιθυλο-, ισοπροπυλο- και μεθυλο-, με αλφαβητική σειρά. Εξήγησε γιατί η σειρά γραφής των ειδών δεν αλλάζει τη φορά. Σύγκρινε τις τρεις δομές που θα συναντήσεις στο αντίστοιχο επίπεδο της στάσης.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "none",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "methanal",
+        "ethanal",
+        "propanal",
+        "butanal",
+        "methyl_2_propanal",
+        "pentanal",
+        "dimethyl_2_3_butanal",
+        "ethyl_2_methyl_3_pentanal",
+        "ethyl_4_isopropyl_3_methyl_2_hexanal"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": true,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "ethyl_4_isopropyl_3_methyl_2_hexanal",
+      "noteFormat": "text"
+    },
+    {
+      "n": 13,
+      "title": "Δεύτερη στάση εξάσκησης",
+      "note": "Διάλεξε παιχνίδι και ολοκλήρωσε τρία διαφορετικά μόρια ανά υποχρεωτικό επίπεδο.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "none",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": true,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": true,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "dimethyl_2_3_butanal",
+      "noteFormat": "text",
+      "checkpoint": {
+        "id": "saturated-monoaldehyde-application",
+        "type": "catalog-game-choice-set",
+        "version": 1,
+        "round": {
+          "version": 2,
+          "setId": "saturated-monoaldehyde-application",
+          "difficulty": "basic",
+          "roundCount": 3,
+          "generatorVersion": "1.0.0",
+          "catalogRevision": "cb7ad525aede210384867949622d12f52153181e81580aca0d058f018198e817",
+          "engineSHA256": "3f9382b45535ab101546fc70fe6c7264efcfe5ff4b6ea15deb9c4e80a38a5306",
+          "policyVersion": "saturated-monoaldehyde-levels-v1",
+          "allowedLevels": [
+            1,
+            2,
+            3
+          ],
+          "requiredLevels": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "n": 14,
+      "title": "Μεταφορά σε άλλο παράδειγμα",
+      "note": "Επίλεξε εναλλάξ μια ευθύγραμμη και μια διακλαδισμένη αλδεΰδη. Ξεκίνα από C1, διάβασε τους κλάδους και έλεγξε τη λύση με τις επισημάνσεις.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "none",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "methanal",
+        "ethanal",
+        "propanal",
+        "butanal",
+        "methyl_2_propanal",
+        "pentanal",
+        "dimethyl_2_3_butanal",
+        "ethyl_2_methyl_3_pentanal",
+        "ethyl_4_isopropyl_3_methyl_2_hexanal"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": true,
+        "viewerButtons": true,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "ethyl_4_isopropyl_3_methyl_2_hexanal",
+      "noteFormat": "text"
+    },
+    {
+      "n": 15,
+      "title": "Προαιρετικά. Εντόπισε τη –CHO σε 3D",
+      "note": "Περίστρεψε το μόριο και δείξε το ακραίο C=O και το H στο ίδιο C. Ταυτοποίησε την ίδια ομάδα στον τύπο 2D.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "none",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "methanal",
+        "ethanal",
+        "propanal",
+        "butanal",
+        "methyl_2_propanal",
+        "pentanal",
+        "dimethyl_2_3_butanal",
+        "ethyl_2_methyl_3_pentanal",
+        "ethyl_4_isopropyl_3_methyl_2_hexanal"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": true,
+        "viewerButtons": true,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": true
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": 840,
+        "controls": {
+          "2D": true,
+          "3D": true
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "ethyl_4_isopropyl_3_methyl_2_hexanal",
+      "noteFormat": "text"
+    }
+  ]
+}

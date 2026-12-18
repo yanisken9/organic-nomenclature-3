@@ -1,0 +1,10 @@
+.nl-game-feedback{list-style:none;padding:0;margin:0;color:#254c50;font-size:13px;line-height:1.35;text-align:start}
+.nl-game-feedback>li{padding:5px 0;border-bottom:1px solid #dfe5dc}
+.nl-game-feedback-row{display:flex;justify-content:space-between;align-items:baseline;gap:3px 10px;flex-wrap:wrap}
+.nl-game-feedback-row strong{overflow-wrap:anywhere}
+.nl-game-feedback p{margin:3px 0 0}
+.nl-game-feedback-correct{color:#246448;font-weight:700}
+.nl-game-feedback-incorrect{color:#94453b;font-weight:700}
+.nl-game-feedback-neutral{color:#52666a}
+#matching-feedback:focus-visible{outline:2px solid #32736a;outline-offset:3px}
+.part-button.nl-game-feedback-part{outline:2px solid #32736a;outline-offset:2px}

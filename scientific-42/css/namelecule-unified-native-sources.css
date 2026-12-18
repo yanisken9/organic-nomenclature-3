@@ -1,0 +1,42 @@
+#unified-puzzle-families,
+#unified-detective-families,
+#gps-levels {
+  display: grid;
+  gap: .4rem;
+}
+
+#unified-puzzle-families[hidden],
+#unified-detective-families[hidden],
+#unified-detective-practice[hidden] {
+  display: none;
+}
+
+#unified-puzzle-families > details,
+#unified-detective-families > details,
+#gps-levels > details {
+  padding: .55rem .75rem;
+  border: 1px solid #d0e1d9;
+  border-radius: .65rem;
+}
+
+#unified-puzzle-families summary,
+#unified-detective-families summary,
+#gps-levels summary {
+  cursor: pointer;
+  color: #274e50;
+}
+
+#unified-puzzle-families details > button,
+#unified-detective-families details > button,
+#gps-levels details > button {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  margin: .4rem .35rem 0 0;
+}
+
+#unified-detective-round iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}

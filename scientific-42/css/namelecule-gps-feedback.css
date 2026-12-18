@@ -1,0 +1,2591 @@
+/* Κοινή παρουσίαση του γύρου, της ανατροφοδότησης και της ανασκόπησης GPS. */
+.nl-gps-feedback--criteria {
+  background: #f3f8f5;
+  border-color: #b7d3c9;
+  padding: 8px 10px;
+}
+.nl-gps-feedback--criteria.success {
+  background: #eaf5ee;
+  border-color: #83b69a;
+}
+.nl-gps-feedback--criteria .nl-gps-feedback-title {
+  margin: 0 0 4px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 750;
+}
+.nl-gps-diagnostic {
+  margin: 0;
+}
+.nl-gps-diagnostic-row {
+  --nl-gps-mark-size: 17px;
+  --nl-gps-mark-gap: 6px;
+  padding-block: 4px;
+}
+.nl-gps-diagnostic-row + .nl-gps-diagnostic-row {
+  border-top: 1px solid #dfe8e2;
+}
+.nl-gps-diagnostic-row dt {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px var(--nl-gps-mark-gap);
+  font-weight: 700;
+}
+.nl-gps-diagnostic-mark {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  flex: 0 0 var(--nl-gps-mark-size);
+  width: var(--nl-gps-mark-size);
+  height: var(--nl-gps-mark-size);
+  border: 1px solid #aeb8b7;
+  border-radius: 3px;
+  background: #fff;
+  color: #536368;
+  font-size: 13px;
+  line-height: 1;
+}
+.nl-gps-diagnostic-mark.correct {
+  color: #246448;
+  border-color: #91b7a3;
+}
+.nl-gps-diagnostic-mark.incorrect {
+  color: #a12621;
+  border-color: #aa352d;
+  background: #fbecea;
+  font-weight: 750;
+}
+.nl-gps-diagnostic-value {
+  margin: 1px 0 0 calc(var(--nl-gps-mark-size) + var(--nl-gps-mark-gap));
+  overflow-wrap: anywhere;
+}
+.nl-gps-chemical-token {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.nl-gps-diagnostic-status {
+  margin-inline-start: auto;
+  color: #536368;
+  font-size: 11px;
+  font-weight: 500;
+}
+.nl-gps-diagnostic-details {
+  border-top: 1px solid #dfe8e2;
+  padding-top: 4px;
+}
+.nl-gps-diagnostic-details summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 650;
+}
+.nl-gps-feedback-title:focus-visible,
+.nl-gps-diagnostic-details summary:focus-visible {
+  outline: 2px solid #32736a;
+  outline-offset: 2px;
+}
+.nl-gps-molecule-svg text.nl-gps-diagnostic-atom { text-decoration: underline; }
+
+/* Στενή αυτόνομη διάταξη της 8261. Η διαδρομή παραμένει πάνω από το αποτέλεσμα. */
+@media (max-width: 560px) {
+  .nl-gps-page .nl-gps-practice,
+  #gps-game-host {
+    flex: 0 0 auto;
+  }
+  #gps-game-host .nl-gps-host {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+  #gps-game-host:not(.nl-gps-scientific-round) .nl-gps-stage {
+    flex: none;
+    grid-template-rows: auto auto;
+    overflow: visible;
+  }
+  #gps-game-host:not(.nl-gps-scientific-round) .nl-gps-svg-host {
+    min-height: 160px;
+  }
+}
+
+.nl-gps-diagnostic-status.incorrect {
+  color: #a12621;
+  font-weight: 650;
+}
+.nl-gps-explanation-criterion,
+.nl-gps-comparison {
+  margin-block-start: 7px;
+}
+.nl-gps-explanation-criterion h3,
+.nl-gps-comparison h3 {
+  margin: 0;
+  font: inherit;
+  font-weight: 700;
+}
+.nl-gps-explanation-criterion p {
+  margin-block: 2px 0;
+}
+.nl-gps-numbering-table {
+  width: min(100%, 64rem);
+  margin-inline: auto;
+  table-layout: fixed;
+  border-spacing: 4px 1px;
+  text-align: center;
+}
+.nl-gps-numbering-table th { font-weight: 650; }
+.nl-gps-numbering-title, .nl-gps-numbering-table .nl-gps-comparison-feature {
+  width: 43%;
+  text-align: start;
+}
+.nl-gps-numbering-heading { line-height: 1.25; }
+.nl-gps-numbering-heading[data-status="correct"] { --nl-gps-comparison-ink: #18543b; }
+.nl-gps-numbering-heading[data-status="incorrect"] { --nl-gps-comparison-ink: #a12621; }
+.nl-gps-comparison-feature {
+  color: #455f62;
+  font-size: 1.10em;
+  line-height: 1.3;
+}
+.nl-gps-comparison-locants {
+  font-size: clamp(14.4px, 2.56vw, 17.6px);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+.nl-gps-comparison-decisive { color: var(--nl-gps-criterion-ink); }
+.nl-gps-review-comparison-criterion {
+  --nl-gps-criterion-ink: #18543b;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: #e5f4e9;
+}
+.nl-gps-review-comparison-criterion[data-evaluation="incorrect"] {
+  --nl-gps-criterion-ink: #a12621;
+  background: #fbecea;
+}
+.nl-gps-comparison-mark {
+  margin-inline-start: .25em;
+  color: var(--nl-gps-criterion-ink);
+  font-weight: 750;
+}
+.nl-gps-comparison-meaning {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.nl-gps-comparison-status {
+  margin-inline-start: .4em;
+  color: var(--nl-gps-comparison-ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.nl-gps-comparison-toggle {
+  margin-block: 2px 0;
+}
+.nl-gps-comparison-figure {
+  margin: 6px 0 0;
+}
+.nl-gps-comparison-drawing svg {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: 180px;
+  block-size: auto;
+  margin-inline: auto;
+}
+.nl-gps-comparison-figure figcaption {
+  font-size: 12px;
+}
+.nl-gps-learning-signature {
+  padding: 2px 4px 1px;
+  text-align: center;
+  color: #254c50;
+}
+.nl-gps-learning-signature p {
+  margin: 0;
+}
+.nl-gps-learning-signature strong {
+  font: 700 16px/1.25 Georgia, "Times New Roman", serif;
+}
+.nl-gps-learning-signature em {
+  display: block;
+  margin-block-start: 2px;
+  color: #455f62;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+/* Επιλογέας και γύρος της Scientific 14, μόνο στις εισόδους που φορτώνουν αυτό το φύλλο. */
+.nl-gps-host {
+  --nl-gps-scientific-layout: 1;
+}
+
+.nl-gps-picker-heading {
+  width: 100%;
+}
+
+.nl-gps-page .nl-gps-picker {
+  justify-content: flex-start;
+  min-height: 0;
+  gap: 12px;
+}
+
+.nl-gps-settings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 165px;
+  align-items: start;
+  gap: 14px;
+  width: min(100%, 950px);
+  text-align: left;
+}
+
+.nl-gps-categories {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.nl-gps-settings legend,
+.nl-gps-settings .nl-gps-difficulty h2 {
+  margin: 0 0 6px;
+  padding: 0;
+  color: #254c50;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.nl-gps-page #gps-levels {
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 76px;
+  gap: 7px;
+}
+
+.nl-gps-category {
+  position: relative;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 6px 9px;
+  border: 1px solid #c9dbd2;
+  border-radius: 9px;
+  background: #f7faf8;
+  color: #254c50;
+  cursor: pointer;
+}
+
+.nl-gps-category input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+}
+
+.nl-gps-category:has(input:checked) {
+  border-color: #527d6c;
+  box-shadow: inset 0 0 0 1px #527d6c;
+  background: #e4f0e9;
+}
+
+.nl-gps-category:has(input:focus-visible) {
+  outline: 2px solid #955628;
+  outline-offset: 2px;
+}
+
+.nl-gps-category-name {
+  font-size: 14px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.nl-gps-category-count,
+.nl-gps-difficulties .nl-gps-level-card span {
+  color: #455e60;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.nl-gps-difficulties {
+  display: grid;
+  grid-auto-rows: 64px;
+  gap: 7px;
+}
+
+.nl-gps-difficulties .nl-gps-level-card {
+  min-block-size: 0;
+  gap: 3px;
+  padding: 5px;
+  border-radius: 9px;
+}
+
+.nl-gps-difficulties .nl-gps-level-card strong {
+  font-size: 14px;
+  line-height: 1.15;
+}
+
+.nl-gps-difficulties .nl-gps-level-card span {
+  display: block;
+  min-block-size: 1.2em;
+}
+
+.nl-gps-difficulties .nl-gps-level-card:disabled {
+  border-color: #d3ded8;
+  background: #f3f6f4;
+  color: #5b6b68;
+  cursor: default;
+}
+
+.nl-gps-picker .nl-gps-learning-signature,
+.nl-gps-scientific-round .nl-gps-learning-signature {
+  padding: 1px 3px 0;
+  line-height: 1.2;
+}
+
+.nl-gps-page .nl-gps-practice:has(.nl-gps-scientific-round) {
+  flex: 1 1 0;
+  min-block-size: 0;
+  overflow: hidden;
+  gap: 6px;
+  padding-block: 8px;
+}
+
+.nl-gps-page #gps-game-host.nl-gps-scientific-round {
+  min-height: 0;
+  flex: 1 1 0;
+  width: 100%;
+}
+
+.nl-vp-dialog:has(.nl-gps-scientific-round) {
+  height: calc(100dvh - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow: hidden;
+}
+
+/* Η συνέχεια της τρίτης επιτυχίας μεταφέρεται στα χειριστήρια του γύρου. */
+.nl-vp-dialog:not(.nl-quiz-optional):has(.nl-gps-scientific-round) #nlQuizBack[hidden] {
+  display: inline-block !important;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.nl-gps-host.nl-gps-scientific-round,
+.nl-gps-host[data-nl-vp-kind="gps"].nl-gps-scientific-round {
+  container: gps-round / inline-size;
+  overflow: hidden;
+  gap: 5px;
+}
+
+.nl-gps-round-heading {
+  flex: 0 0 auto;
+}
+
+.nl-gps-round-heading .nl-gps-logo {
+  width: 40px;
+  height: 40px;
+}
+
+.nl-gps-round-body {
+  display: grid;
+  flex: 1 1 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto minmax(262px, 1fr) auto;
+  gap: 5px 8px;
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  overflow-anchor: none;
+  padding-block: 2px 4px;
+  scroll-padding: 7px;
+}
+
+.nl-gps-round-body > :is(.nl-gps-prompt, .nl-gps-stage, .nl-quiz-error, .nl-gps-round-toolbar) {
+  grid-column: 1 / -1;
+}
+
+.nl-gps-round-body > .nl-gps-prompt { grid-row: 1; }
+.nl-gps-round-body > .nl-gps-stage { grid-row: 3; }
+.nl-gps-round-body > .nl-gps-round-toolbar { grid-row: 4; }
+.nl-gps-round-body > .nl-gps-round-count { grid-column: 2; grid-row: 2; }
+
+.nl-gps-review-count > span { display: block; }
+.nl-gps-active-round { font-weight: 650; }
+
+.nl-gps-round-body > .nl-gps-name-card {
+  grid-column: 1;
+  grid-row: 2;
+  flex-direction: row;
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+
+.nl-gps-scientific-round[data-nl-vp-kind="gps"] .nl-gps-round-count {
+  display: none;
+}
+
+.nl-gps-scientific-round .nl-gps-stage {
+  align-items: start;
+  overflow: visible;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.nl-gps-round-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  min-block-size: 41px;
+  min-inline-size: 0;
+  padding-block: 2px;
+}
+
+.nl-gps-round-toolbar .nl-gps-actions {
+  margin: 0 0 0 auto;
+  justify-content: flex-end;
+}
+
+.nl-gps-round-toolbar .nl-quiz-button {
+  min-height: 36px;
+  margin: 0;
+}
+
+.nl-gps-answer-panel > .nl-gps-initial-instruction {
+  text-align: center;
+}
+
+.nl-gps-scientific-round .nl-gps-answer-panel:has(.nl-gps-feedback) > .nl-gps-panel-title {
+  display: none;
+}
+
+.nl-gps-scientific-round .nl-gps-answer-panel {
+  gap: 6px;
+}
+
+.nl-gps-molecule-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px 8px;
+  min-block-size: 34px;
+}
+
+.nl-gps-feedback--criteria > .nl-gps-review-trigger {
+  margin-block-start: 5px;
+}
+
+.nl-gps-route {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.nl-gps-scientific-round .nl-gps-prompt {
+  flex: 0 0 auto;
+}
+
+.nl-gps-scientific-round .nl-gps-live-note:empty {
+  display: none;
+}
+
+.nl-gps-scientific-round .nl-gps-molecule-panel {
+  min-height: 0;
+  max-block-size: 100%;
+}
+
+.nl-gps-scientific-round .nl-gps-svg-host {
+  flex: 0 1 418px;
+  min-block-size: 160px;
+  margin: 0;
+}
+
+/* Share the heading row with existing controls in short, wide GPS rounds.
+   The expanded level chooser keeps its own row and the standard scroll path. */
+@media (min-width: 1000px) and (max-height: 780px) {
+  .nl-gps-page #gps-practice:has(.nl-gps-scientific-round),
+  .nl-vp-dialog > .nl-vp-choice:has(> .nl-gps-scientific-round):not(:has(.nl-vp-choice-toolbar .is-expanded)) {
+    display: grid;
+    grid-template: "round" minmax(0, 1fr) / minmax(0, 1fr);
+  }
+
+  .nl-gps-page #gps-practice > .nl-gps-scientific-round,
+  .nl-vp-dialog > .nl-vp-choice > .nl-gps-scientific-round {
+    grid-area: round;
+  }
+
+  .nl-gps-page #gps-practice:has(.nl-gps-scientific-round) .nl-gps-practice-top,
+  .nl-vp-dialog > .nl-vp-choice:has(> .nl-gps-scientific-round) > .nl-vp-choice-toolbar:not(:has(.is-expanded)) {
+    grid-area: round;
+    z-index: 1;
+    align-self: start;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .nl-gps-page #gps-practice:has(.nl-gps-scientific-round) .nl-gps-practice-top button,
+  .nl-vp-dialog > .nl-vp-choice:has(> .nl-gps-scientific-round) > .nl-vp-choice-toolbar button {
+    pointer-events: auto;
+  }
+
+  .nl-vp-dialog > .nl-vp-choice:has(> .nl-gps-scientific-round) > .nl-vp-choice-toolbar:not(:has(.is-expanded)) > .nl-vp-choice-levels {
+    flex: 0 1 auto;
+  }
+
+  .nl-gps-round-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, max-content) auto;
+    grid-template-rows: auto minmax(232px, 1fr) auto;
+  }
+
+  .nl-gps-round-body > .nl-gps-prompt {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .nl-gps-round-body > .nl-gps-name-card,
+  .nl-gps-scientific-round[data-nl-vp-kind="gps"] .nl-gps-name-card {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .nl-gps-round-body > .nl-gps-round-count {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .nl-gps-round-body > .nl-gps-stage { grid-row: 2; }
+  .nl-gps-round-body > .nl-gps-round-toolbar { grid-row: 3; }
+
+  .nl-gps-round-body:has(.nl-gps-review-count) > .nl-gps-prompt { display: none; }
+
+  .nl-gps-scientific-round .nl-gps-stage {
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+  }
+
+  .nl-gps-scientific-round .nl-gps-answer-panel {
+    padding: 8px;
+  }
+
+  .nl-gps-scientific-round .nl-gps-celebration {
+    padding-block: 5px;
+  }
+}
+
+@container gps-round (max-width: 560px) {
+  .nl-gps-round-body {
+    grid-template-rows: auto auto max-content auto;
+    align-content: start;
+  }
+
+  .nl-gps-scientific-round .nl-gps-stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: max-content max-content;
+  }
+
+  .nl-gps-scientific-round .nl-gps-molecule-panel {
+    max-block-size: none;
+  }
+
+  .nl-gps-scientific-round .nl-gps-svg-host {
+    flex-basis: clamp(160px, 60cqi, 186px);
+  }
+
+  .nl-gps-round-toolbar .nl-gps-actions {
+    margin-inline-start: 0;
+    justify-content: flex-start;
+  }
+}
+
+.nl-gps-scientific-round .nl-gps-svg-host svg {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+}
+
+.nl-gps-diagnostic-mark.correct {
+  color: #18543b;
+  border-color: #397c5b;
+  background: #e7f2eb;
+  font-weight: 750;
+}
+
+.nl-gps-diagnostic-status.correct {
+  color: #18543b;
+  font-weight: 650;
+}
+
+.nl-gps-celebration,
+.nl-gps-mission-summary {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  border: 1px solid #91b7a3;
+  border-radius: 10px;
+  background-color: #eaf5ee;
+  color: #18543b;
+}
+
+.nl-gps-celebration {
+  padding: 7px 10px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.nl-gps-celebration.success {
+  padding-inline-start: 30px;
+}
+
+.nl-gps-celebration:not(.success) {
+  border-color: #c9dbd2;
+  background-color: #f7faf8;
+  color: #254c50;
+}
+
+.nl-gps-mission-summary {
+  position: fixed;
+  inset: 0;
+  width: min(660px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: clamp(14px, 3vw, 26px);
+  text-align: center;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 12px 40px rgb(22 66 49 / .2);
+}
+.nl-gps-mission-summary::backdrop {
+  background: rgb(25 52 48 / .4);
+}
+.nl-gps-mission-heading {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+.nl-gps-mission-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #6fa784;
+  border-radius: 50%;
+  background: #d3ecdc;
+  font-size: 25px;
+  font-weight: 750;
+}
+.nl-gps-mission-summary .nl-gps-mission-total {
+  margin-block: 6px;
+  font-weight: 750;
+}
+
+.nl-gps-celebration h2,
+.nl-gps-mission-summary h2 {
+  margin: 0;
+  font: inherit;
+  font-weight: 750;
+}
+
+.nl-gps-celebration h2 {
+  font-size: 17px;
+}
+
+.nl-gps-celebration.success h2 {
+  position: relative;
+}
+
+.nl-gps-celebration.success h2::before {
+  content: "";
+  position: absolute;
+  inset-block-start: .22em;
+  inset-inline-start: -1.12em;
+  inline-size: .45em;
+  block-size: .72em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.nl-gps-mission-summary h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.25;
+}
+
+.nl-gps-celebration p,
+.nl-gps-mission-summary p {
+  margin: 2px 0 0;
+}
+
+.nl-gps-mission-molecules {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0 12px;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.nl-gps-mission-molecules li {
+  display: grid;
+  align-items: start;
+  gap: 4px;
+  padding: 6px 5px;
+  border: 1px solid #c5dece;
+  border-radius: 8px;
+  background: #fafdfa;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.nl-gps-mission-molecules li[aria-current="true"] {
+  border-color: #6fa784;
+}
+
+.nl-gps-mission-molecule {
+  display: block;
+  min-height: 58px;
+}
+
+.nl-gps-mission-molecule img {
+  display: block;
+  width: 100%;
+  height: 58px;
+  object-fit: contain;
+}
+
+.nl-gps-mission-summary .nl-gps-actions {
+  justify-content: center;
+  margin-block-start: 12px;
+}
+
+.nl-gps-mission-summary .nl-gps-actions .primary {
+  border-color: #246448;
+  background: #246448;
+  color: #fff;
+}
+
+.nl-gps-mission-summary .nl-gps-actions .primary:hover {
+  background: #18543b;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nl-gps-celebration.is-new,
+  .nl-gps-mission-summary.is-new {
+    animation: nl-gps-success-background 1s ease-out;
+  }
+}
+
+@keyframes nl-gps-success-background {
+  from { background-color: #cdeed7; }
+  to { background-color: #eaf5ee; }
+}
+
+.nl-gps-review-nav,
+.nl-gps-history {
+  min-inline-size: 0;
+}
+
+.nl-gps-review-nav h2,
+.nl-gps-history h2 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.nl-gps-review-cards {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(8rem, 1fr);
+  gap: 5px;
+  padding: 3px 3px 5px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: 3px;
+}
+
+.nl-gps-review-nav .nl-gps-review-cards {
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.nl-gps-review-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding: 5px 7px;
+  border: 1px solid #c9dbd2;
+  border-radius: 8px;
+  background: #f7faf8;
+  color: #254c50;
+  font: 650 12px/1.3 system-ui, sans-serif;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.nl-gps-review-card[data-outcome="correct"] {
+  color: #18543b;
+  background: #e2f2e7;
+}
+
+.nl-gps-review-card[data-outcome="incorrect"] {
+  color: #a12621;
+  background: #fbece8;
+}
+
+.nl-gps-review-card:not([data-outcome]):is(:hover, [aria-pressed="true"]) {
+  background: #e4f0e9;
+}
+
+.nl-gps-review-card[aria-pressed="true"] {
+  border-color: #315a62;
+  box-shadow: inset 0 0 0 1px #315a62;
+}
+
+.nl-gps-history {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px;
+}
+
+.nl-gps-history :is(.nl-gps-review-cards, .nl-gps-live-note) {
+  grid-column: 1 / -1;
+}
+
+.nl-gps-history .nl-gps-review-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.nl-gps-history-page {
+  max-inline-size: 100%;
+  min-block-size: 28px;
+  border: 1px solid #83aca0;
+  border-radius: 6px;
+  background: #fff;
+  color: #254c50;
+  font: inherit;
+}
+
+.nl-gps-review-card:focus-visible {
+  outline: 2px solid #955628;
+  outline-offset: 1px;
+}
+
+.nl-gps-review-card:disabled {
+  border-color: #d3ded8;
+  background: #f3f6f4;
+  color: #5b6b68;
+  cursor: default;
+}
+
+.nl-gps-review-trigger {
+  width: fit-content;
+  margin: 4px 0 0;
+  padding: 5px 9px;
+  min-height: 32px;
+  font-weight: 700;
+}
+
+.nl-gps-review {
+  position: fixed;
+  box-sizing: border-box;
+  width: min(1220px, calc(100% - 24px));
+  max-width: none;
+  inset-block: max(12px, calc((100dvh - 780px) / 2)) auto;
+  margin: 0 auto;
+  max-height: min(780px, calc(100dvh - 24px));
+  padding: 0;
+  border: 1px solid #a1c3b8;
+  border-radius: 13px;
+  background: #fff;
+  color: #254c50;
+  font: 15px/1.4 system-ui, sans-serif;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.nl-gps-review[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.nl-gps-review::backdrop {
+  background: #254c5073;
+}
+
+.nl-gps-review-heading {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #dfe8e2;
+  background: #f3f8f5;
+}
+
+.nl-gps-review .nl-gps-review-heading h2 {
+  margin: 0;
+  font: 750 clamp(16px, 2.2vw, 21px)/1.2 system-ui, sans-serif;
+}
+
+.nl-gps-review-name {
+  min-inline-size: 0;
+  margin: 0;
+  color: #355b5b;
+  font-weight: 650;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.nl-gps-review .nl-quiz-button {
+  margin: 0;
+  padding: 5px 9px;
+  min-height: 32px;
+  font-size: 13px;
+}
+
+.nl-gps-review-drawings > .nl-gps-comparison-toggle:not([hidden]) {
+  display: block;
+  inline-size: min(100%, 19rem);
+  margin: 4px auto;
+}
+
+.nl-gps-review-body {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  align-content: start;
+  gap: 7px 16px;
+  padding: 8px 14px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  /* Σταθερό πλάτος πρώτης όψης όταν εμφανίζεται η δεύτερη. */
+  scrollbar-gutter: stable;
+  overflow-anchor: none;
+}
+
+.nl-gps-review-body[hidden],
+.nl-gps-review figure[hidden] {
+  display: none;
+}
+
+.nl-gps-review-body:focus-visible {
+  outline: 2px solid #32736a;
+  outline-offset: -2px;
+}
+
+.nl-gps-review-body > * {
+  min-inline-size: 0;
+}
+
+.nl-gps-review-figures {
+  display: grid;
+  min-inline-size: 0;
+  gap: 7px;
+  align-content: start;
+  align-items: start;
+}
+
+.nl-gps-review-body > .nl-gps-review-comparison {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-block-start: 6px;
+  border-block-start: 1px solid #dfe8e2;
+}
+
+.nl-gps-review-figures > figure {
+  display: grid;
+  min-inline-size: 0;
+}
+.nl-gps-review figure {
+  margin: 0;
+  text-align: center;
+}
+.nl-gps-review-figures figcaption { grid-row: 2; }
+
+.nl-gps-review-picture {
+  display: grid;
+  place-items: center;
+  background: #fff;
+  padding: 2px;
+}
+
+.nl-gps-review-picture svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Δύο ισότιμες όψεις, με διαθέσιμο ύψος για λεζάντες, διακόπτη και σύγκριση. */
+  max-height: clamp(110px, calc((100dvh - 370px) / 2), 224px);
+}
+
+.nl-gps-review figcaption {
+  margin: 3px 0 5px;
+  color: #455f62;
+  font-size: 13px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.nl-gps-review-analysis p {
+  margin: 2px 0 0;
+}
+
+.nl-gps-review-analysis > :first-child {
+  margin-block-start: 0;
+}
+
+@media (min-width: 1000px) {
+  .nl-gps-review {
+    width: min(1440px, calc(100% - 24px));
+    height: calc(100dvh - 25px);
+    max-height: calc(100dvh - 25px);
+    inset-block-start: 12px;
+  }
+  .nl-gps-review-heading { padding-block: 7px; }
+  .nl-gps-review-heading:has(.nl-gps-comparison-toggle) {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+  }
+  .nl-gps-review-body {
+    flex: 1;
+    grid-template-rows: minmax(160px, 1fr) auto;
+    padding: 5px 12px 8px;
+    row-gap: 5px;
+  }
+  .nl-gps-review-body:has(> .nl-gps-review-comparison) {
+    grid-template-rows: minmax(160px, 1fr) auto auto;
+  }
+  .nl-gps-review-drawings {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    min-block-size: 0;
+  }
+  .nl-gps-review-drawings > .nl-gps-comparison-toggle { margin-block: 4px 6px; }
+  .nl-gps-review-drawings > .nl-gps-name-selection { margin: 0; }
+  .nl-gps-review-drawings > .nl-gps-name-selection:not([hidden]) {
+    min-block-size: 1lh;
+    margin-block-start: 4px;
+  }
+  .nl-gps-review-figures {
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-content: stretch;
+    align-items: stretch;
+    min-block-size: 0;
+    gap: 2px 12px;
+  }
+  .nl-gps-review-figures:has(> .nl-gps-review-alternative:not([hidden])) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nl-gps-review-figures > figure {
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+    min-block-size: 0;
+  }
+  .nl-gps-review-alternative { grid-column: 2; }
+  .nl-gps-review-picture {
+    position: relative;
+    grid-row: 1;
+    align-self: stretch;
+    min-block-size: 0;
+    padding: 0;
+  }
+  .nl-gps-review-picture svg {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    inline-size: min(100%, var(--nl-gps-drawing-width, 100%));
+    block-size: min(100%, var(--nl-gps-drawing-height, 100%));
+    max-height: none;
+  }
+  .nl-gps-review figcaption { margin-block: 1px 2px; }
+  .nl-gps-review-body > .nl-gps-review-comparison { padding-block-start: 2px; }
+  .nl-gps-review-analysis {
+    display: grid;
+    grid-template-columns: minmax(0, .28fr) minmax(0, .20fr) minmax(0, .52fr);
+    align-items: start;
+    gap: 4px 12px;
+    padding-block-start: 3px;
+    border-block-start: 1px solid #dfe8e2;
+  }
+  .nl-gps-review-analysis > .nl-gps-explanation-criterion {
+    margin: 0;
+    line-height: 1.36;
+  }
+  .nl-gps-review-analysis p { margin-block-start: 1px; }
+  .nl-gps-review-analysis > :first-child { grid-column: 1; grid-row: 1 / span 3; }
+  .nl-gps-review-analysis > :nth-child(2) { grid-column: 2; grid-row: 1; }
+  .nl-gps-review-analysis > :nth-child(3) { grid-column: 3; grid-row: 1 / span 3; }
+  .nl-gps-review-analysis > :nth-child(n + 4) { grid-column: 2; }
+  .nl-gps-review-analysis:not(:has(.nl-gps-explanation-direction)) {
+    grid-template-columns: repeat(auto-fit, minmax(min(195px, 100%), 1fr));
+  }
+  .nl-gps-review-analysis:not(:has(.nl-gps-explanation-direction)) > section {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+@media (1000px <= width <= 1150px) and (height <= 760px) {
+  .nl-gps-review-drawings--between-notes:not(.nl-gps-review-body--topics > *):has(> .nl-gps-name-selection:not([hidden])):has(.nl-gps-review-alternative:not([hidden])) {
+    position: relative;
+    --nl-gps-name-note-width: 17%;
+  }
+  .nl-gps-review-drawings--between-notes:not(.nl-gps-review-body--topics > *):has(> .nl-gps-name-selection:not([hidden])) .nl-gps-review-figures:has(> .nl-gps-review-alternative:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) var(--nl-gps-name-note-width) minmax(0, 1fr);
+  }
+  .nl-gps-review-drawings--between-notes:not(.nl-gps-review-body--topics > *):has(> .nl-gps-name-selection:not([hidden])) .nl-gps-review-alternative {
+    grid-column: 3;
+  }
+  .nl-gps-review-drawings--between-notes:not(.nl-gps-review-body--topics > *):has(.nl-gps-review-alternative:not([hidden])) > .nl-gps-name-selection:not([hidden]) {
+    position: absolute;
+    top: 50%;
+    inset-inline-start: 50%;
+    translate: -50% -50%;
+    inline-size: var(--nl-gps-name-note-width);
+    margin-block-start: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 760px) {
+  .nl-gps-settings {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  .nl-gps-difficulties {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .nl-vp-dialog:has(.nl-gps-scientific-round) {
+    height: calc(100dvh - 12px);
+    max-height: calc(100dvh - 12px);
+  }
+
+  .nl-gps-review {
+    width: calc(100% - 16px);
+    font-size: 14px;
+  }
+
+  .nl-gps-review-heading,
+  .nl-gps-review-body {
+    padding: 8px 10px;
+  }
+
+  .nl-gps-review-heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .nl-gps-review-name-slot {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .nl-gps-review-name { text-align: start; }
+  .nl-gps-review-heading > .nl-gps-comparison-toggle {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-self: center;
+  }
+  .nl-gps-numbering-heading .nl-gps-comparison-status {
+    display: block;
+    margin-inline-start: 0;
+  }
+
+  .nl-gps-review-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .nl-gps-review-figures { margin-inline: -10px; }
+  .nl-gps-review-picture { padding-inline: 0; }
+
+  .nl-gps-review-picture svg {
+    max-height: 160px;
+  }
+}
+
+.nl-gps-introduction {
+  max-inline-size: 67ch;
+  margin: 0 auto;
+  color: #355b5b;
+  text-align: center;
+  font: 400 15px/1.45 system-ui, sans-serif;
+}
+
+@media (min-width: 1000px) {
+  .nl-gps-introduction {
+    max-inline-size: 80ch;
+  }
+}
+
+.nl-gps-introduction > p {
+  margin: 0;
+}
+
+.nl-gps-introduction > p + p {
+  margin-block-start: 8px;
+}
+
+@media (max-width: 560px) {
+  .nl-gps-page #gps-levels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 60px;
+    gap: 5px;
+  }
+  .nl-gps-category {
+    padding: 4px 6px;
+  }
+  .nl-gps-category-name {
+    font-size: 12px;
+  }
+  .nl-gps-category-count {
+    font-size: 11px;
+  }
+  .nl-gps-difficulties .nl-gps-level-card strong {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .nl-gps-page #gps-levels {
+    grid-auto-rows: 67px;
+  }
+  .nl-gps-difficulties {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 40px;
+  }
+  .nl-gps-difficulties .nl-gps-level-card {
+    flex-direction: row;
+    justify-content: space-between;
+    padding-inline: 8px;
+  }
+}
+
+/* Το υπόβαθρο παραμένει στο ίδιο σημείο όσο είναι ανοιχτή η ανασκόπηση. */
+html:has(.nl-gps-review[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+
+.nl-gps-scientific-round[data-nl-vp-kind="gps"] .nl-gps-round-count.nl-gps-review-count { display: block; }
+
+@media (min-width: 1000px) and (min-height: 630px) {
+  .nl-gps-page:has(#gps-picker:not([hidden])) {
+    display: grid;
+    min-height: 100dvh;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .nl-gps-page main.nl-gps-standalone:has(> #gps-picker:not([hidden])) {
+    min-height: 0;
+    margin-block: 0;
+  }
+
+  .nl-gps-page #gps-picker:not([hidden]) {
+    min-height: 0;
+    flex: 1;
+  }
+
+  .nl-gps-page #gps-cards:is([data-stage="family"], [data-stage="section"]) {
+    --sp-symbol-size: clamp(1.45rem, 2.45vw, 2.55rem);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(8px, 1.3vw, 18px);
+  }
+}
+
+/* Τα συνθετικά αποδίδονται στη φυσική σειρά και τυπογραφία του ονόματος. */
+.nl-gps-review-name .nl-gps-name-component {
+  display: inline;
+  appearance: none;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  margin: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  vertical-align: baseline;
+}
+.nl-gps-review-name .nl-gps-name-component:hover,
+.nl-gps-review-name .nl-gps-name-component[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.nl-gps-review-name .nl-gps-name-component:focus-visible {
+  outline: 2px solid var(--nl-gps-interaction-ink);
+  outline-offset: 1px;
+}
+.nl-gps-name-selection {
+  margin: 3px 0 0;
+  color: var(--nl-gps-interaction-ink);
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: center;
+}
+.nl-gps-name-selection:not(:has(.nl-gps-name-note-text:not(:empty))) { margin: 0; }
+.nl-gps-name-note-spacing { display: none; }
+.nl-gps-review .nl-gps-molecule-svg [data-gps-name-mark="backplate"] {
+  fill: var(--nl-gps-interaction-fill) !important;
+  stroke: var(--nl-gps-interaction-ink) !important;
+  stroke-width: 1px !important;
+  vector-effect: non-scaling-stroke;
+}
+.nl-gps-review .nl-gps-molecule-svg [data-gps-name-mark="atom"] {
+  filter: drop-shadow(0 0 1px var(--nl-gps-interaction-fill))
+    drop-shadow(0 0 .45px var(--nl-gps-interaction-ink));
+}
+.nl-gps-review .nl-gps-molecule-svg [data-gps-name-mark="bond"] {
+  stroke: var(--nl-gps-interaction-ink) !important;
+  stroke-width: var(--nl-gps-marked-stroke, 2.45px) !important;
+  vector-effect: non-scaling-stroke;
+}
+.nl-gps-review .nl-gps-molecule-svg [data-gps-name-mark="locant"] {
+  fill: var(--nl-gps-interaction-ink) !important;
+}
+
+.nl-gps-molecule-heading {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+}
+
+.nl-gps-representation {
+  display: inline-flex;
+  max-inline-size: 100%;
+  border: 1px solid #a1c3b8;
+  border-radius: 7px;
+  padding: 2px;
+  background: #f3f8f5;
+}
+
+.nl-gps-molecule-heading > .nl-gps-representation { margin-block: -5px; }
+
+.nl-gps-representation[hidden] { display: none; }
+
+.nl-gps-representation > button {
+  min-block-size: 26px;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #355b5b;
+  font: 650 .78rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.nl-gps-representation > button:hover { background: #e8f1ed; }
+.nl-gps-representation > button[aria-pressed="true"] { background: #deede5; color: #18543b; }
+.nl-gps-representation > button:focus-visible { outline: 2px solid #1c6b65; outline-offset: -2px; }
+.nl-gps-representation > button:disabled { opacity: .65; cursor: default; }
+.nl-gps-representation:has(> .nl-gps-representation-notice:not([hidden])) {
+  display: inline-grid;
+  grid-template-columns: repeat(2, auto);
+}
+.nl-gps-representation-notice {
+  grid-column: 1 / -1;
+  padding: 2px 6px;
+  color: #355b5b;
+  font: .72rem/1.2 system-ui, sans-serif;
+}
+
+.nl-gps-scientific-round .nl-gps-svg-host svg[data-gps-visual-scale],
+.nl-gps-review .nl-gps-review-picture svg[data-gps-visual-scale] {
+  max-inline-size: min(100%, var(--nl-gps-presentation-width));
+}
+
+.nl-gps-molecule-svg[data-gps-visual-scale] line {
+  stroke-width: 1.1px !important;
+  vector-effect: non-scaling-stroke;
+}
+
+.nl-gps-molecule-svg[data-gps-representation="condensed"] text.nl-gps-path-atom:not([data-gps-name-mark]) {
+  fill: #404040 !important;
+  font-weight: normal !important;
+}
+
+.nl-gps-molecule-svg[data-gps-representation="condensed"] .nl-gps-path-atom:not([data-gps-name-mark]) [data-gps-carbon-glyph] {
+  fill: var(--gps-ink, var(--nl-gps-selected-ink));
+  font-weight: 800;
+}
+
+.nl-gps-molecule-svg[data-gps-representation="condensed"] [data-gps-backplate].nl-gps-path-backplate:not([data-gps-name-mark]) {
+  fill: white !important;
+  opacity: 1;
+}
+
+@media (min-width: 651px) {
+  .nl-gps-review-heading:has(> .nl-gps-representation:not([hidden])) {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+  }
+
+  .nl-gps-review-heading:has(> .nl-gps-representation:not([hidden])):has(> .nl-gps-comparison-toggle) {
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  }
+}
+
+@media (max-width: 650px) {
+  .nl-gps-review-heading > .nl-gps-representation {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-self: start;
+  }
+
+  .nl-gps-review-heading:has(> .nl-gps-representation:not([hidden])) > .nl-gps-comparison-toggle {
+    grid-row: 4;
+  }
+}
+
+@media (1000px <= width <= 1300px) and (height <= 760px) {
+  .nl-gps-review:has(.nl-gps-representation:not([hidden]))
+    .nl-gps-review-analysis:has(.nl-gps-explanation-direction):has(.nl-gps-explanation-name) {
+    grid-template-columns: minmax(0, .22fr) minmax(0, .12fr) minmax(0, .34fr) minmax(0, .32fr);
+  }
+
+  .nl-gps-review:has(.nl-gps-representation:not([hidden]))
+    .nl-gps-review-analysis:has(.nl-gps-explanation-direction) > .nl-gps-explanation-name {
+    grid-column: 4;
+    grid-row: 1 / span 3;
+  }
+}
+
+@media (1000px <= width <= 1150px) and (height <= 680px) {
+  .nl-gps-review-heading:has(> .nl-gps-representation:not([hidden])) {
+    padding-block: 5px;
+  }
+
+  .nl-gps-review:has(.nl-gps-representation:not([hidden])) > .nl-gps-review-body {
+    padding-block-end: 6px;
+    row-gap: 4px;
+  }
+
+  .nl-gps-review-heading:has(> .nl-gps-representation:not([hidden])) > h2 {
+    max-inline-size: 7em;
+  }
+
+  .nl-gps-review-heading:has(> .nl-gps-representation:not([hidden])) > .nl-gps-comparison-toggle {
+    max-inline-size: 15em;
+  }
+
+  .nl-gps-review:has(.nl-gps-representation:not([hidden])) .nl-gps-numbering-table {
+    border-spacing: 4px 0;
+  }
+
+  .nl-gps-review:has(.nl-gps-representation:not([hidden])) .nl-gps-comparison-locants {
+    line-height: 1;
+  }
+}
+
+@media (1000px <= width <= 1150px) and (height <= 680px) {
+  /* Η σύγκριση αξιοποιεί το πλάτος της μοριακής περιοχής σε εκτενείς εξηγήσεις. */
+  .nl-gps-review:has(.nl-gps-representation:not([hidden])) > .nl-gps-review-body--long-name {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    grid-template-rows: minmax(205px, 1fr) auto;
+  }
+
+  .nl-gps-review:has(.nl-gps-representation:not([hidden])) > .nl-gps-review-body--long-name > .nl-gps-review-drawings {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .nl-gps-review:has(.nl-gps-representation:not([hidden])) > .nl-gps-review-body--long-name > .nl-gps-review-comparison {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    border-block-start: 0;
+    border-inline-start: 1px solid #dfe8e2;
+    padding: 0 0 0 6px;
+  }
+
+  .nl-gps-review:has(.nl-gps-representation:not([hidden])) > .nl-gps-review-body--long-name > .nl-gps-review-analysis {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+.nl-gps-molecule-svg[data-gps-representation="condensed"] text.nl-gps-diagnostic-atom { text-decoration: none; }
+.nl-gps-molecule-svg .nl-gps-diagnostic-atom [data-gps-carbon-glyph] { text-decoration: underline; }
+
+.nl-gps-review .nl-gps-molecule-svg [data-gps-name-mark="carbon-plate"] {
+  fill: var(--nl-gps-interaction-fill);
+}
+
+.nl-gps-review .nl-gps-molecule-svg .nl-gps-path-atom[data-gps-name-mark="atom"] {
+  --gps-ink: var(--nl-gps-interaction-ink);
+}
+
+.nl-gps-review-topics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 5px 7px;
+}
+
+.nl-gps-review-topics[hidden],
+.nl-gps-topic-zone[hidden],
+.nl-gps-review-analysis[hidden] {
+  display: none;
+}
+
+.nl-gps-review .nl-gps-topic {
+  border-color: #b6d0c6;
+  background: #f6faf8;
+  color: #254c50;
+  white-space: normal;
+}
+
+.nl-gps-review .nl-gps-topic[aria-expanded="true"] {
+  border-color: #397269;
+  background: #deeee7;
+}
+
+.nl-gps-review-body--topics .nl-gps-name-selection:not([hidden]) {
+  display: grid;
+  position: static;
+  translate: none;
+  inline-size: auto;
+  margin-block-start: 3px;
+  min-block-size: 1lh;
+}
+
+.nl-gps-review-drawings[data-gps-fixed-frame] > .nl-gps-name-selection:not([hidden]) {
+  display: grid;
+  margin-block-start: 4px;
+}
+
+.nl-gps-review-body--topics .nl-gps-name-note-spacing,
+.nl-gps-review-body--topics .nl-gps-name-note-text,
+.nl-gps-review-drawings[data-gps-fixed-frame] .nl-gps-name-note-spacing,
+.nl-gps-review-drawings[data-gps-fixed-frame] .nl-gps-name-note-text {
+  grid-area: 1 / 1;
+}
+
+.nl-gps-review-body--topics .nl-gps-name-note-spacing,
+.nl-gps-review-drawings[data-gps-fixed-frame] .nl-gps-name-note-spacing {
+  display: grid;
+  visibility: hidden;
+}
+
+.nl-gps-name-note-spacing > span { grid-area: 1 / 1; }
+
+.nl-gps-topic-zone {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.nl-gps-topic-panel[inert] {
+  visibility: hidden;
+}
+
+.nl-gps-topic-panel {
+  grid-area: 1 / 1;
+  align-self: start;
+  min-inline-size: 0;
+  display: grid;
+  border: 1px solid #b6d0c6;
+  border-radius: 9px;
+  background: #fbfdfc;
+}
+
+.nl-gps-topic-heading {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-radius: 8px 8px 0 0;
+  border-block-end: 1px solid #dfe8e2;
+  padding: 5px 9px;
+  background: #f3f8f5;
+}
+
+.nl-gps-topic-panel .nl-quiz-button:focus-visible {
+  outline: 2px solid #32736a;
+  outline-offset: 2px;
+}
+
+.nl-gps-topic-heading h3 {
+  margin: 0;
+  font: 750 15px/1.26 system-ui, sans-serif;
+}
+
+.nl-gps-topic-content {
+  padding: 6px 11px 8px;
+  overflow-wrap: anywhere;
+}
+
+.nl-gps-topic-content p { margin: 0; break-inside: avoid; }
+.nl-gps-topic-content p + p { margin-block-start: 4px; }
+
+.nl-gps-preview-components {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 3px 2px;
+}
+
+.nl-gps-preview-component {
+  appearance: none;
+  padding: 2px 3px;
+  border: 1px solid #b6d0c6;
+  border-radius: 4px;
+  background: #fbfdfc;
+  color: #254c50;
+  font: 730 .95em/1.2 system-ui, sans-serif;
+  white-space: normal;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.nl-gps-preview-component[data-gps-preview-active] {
+  border-color: var(--nl-gps-interaction-ink);
+  background: var(--nl-gps-interaction-fill);
+  color: var(--nl-gps-interaction-ink);
+}
+
+.nl-gps-preview-component:focus-visible {
+  outline: 2px solid var(--nl-gps-interaction-ink);
+  outline-offset: 1px;
+}
+
+.nl-gps-preview-explanation,
+.nl-gps-preview-sizing {
+  display: grid;
+}
+
+.nl-gps-preview-explanation {
+  margin-block-start: 4px;
+  text-align: center;
+  color: var(--nl-gps-interaction-ink);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.nl-gps-preview-explanation > span,
+.nl-gps-preview-sizing > span {
+  grid-area: 1 / 1;
+}
+
+.nl-gps-preview-sizing {
+  visibility: hidden;
+}
+
+.nl-gps-review-nav .nl-gps-review-card {
+  justify-content: flex-start;
+}
+
+.nl-gps-review-card > .nl-gps-review-card-ordinal {
+  align-self: stretch;
+  text-align: center;
+  font-weight: 800;
+}
+
+.nl-gps-topic-criterion {
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.nl-gps-review .nl-gps-review-name .nl-gps-name-component {
+  border: 1px solid #b6d0c6;
+  border-radius: 4px;
+  margin-inline: 1px;
+  padding: 0 2px;
+  background: #fbfdfc;
+  box-decoration-break: clone;
+}
+
+.nl-gps-review .nl-gps-review-name .nl-gps-name-component[aria-pressed="true"] {
+  border-color: var(--nl-gps-interaction-ink);
+  background: var(--nl-gps-interaction-fill);
+  color: var(--nl-gps-interaction-ink);
+}
+
+.nl-gps-review-body--topics .nl-gps-review-figures:has(> .nl-gps-review-alternative:not([hidden])) {
+  position: relative;
+}
+
+.nl-gps-review-body--topics .nl-gps-review-figures:has(> .nl-gps-review-alternative:not([hidden]))::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background: #c9dcd4;
+}
+
+.nl-gps-review .nl-gps-review-name .nl-gps-name-component:is(:hover, [aria-pressed="true"]) {
+  text-decoration: none;
+}
+
+.nl-gps-review .nl-gps-review-name .nl-gps-name-component:hover:not([aria-pressed="true"]) {
+  color: #0a6055;
+  border-color: #397269;
+}
+
+@media (width < 1000px) {
+  .nl-gps-review-body--topics .nl-gps-review-figures:has(> .nl-gps-review-alternative:not([hidden])) {
+    row-gap: 19px;
+  }
+
+  .nl-gps-review-body--topics .nl-gps-review-figures:has(> .nl-gps-review-alternative:not([hidden]))::after {
+    position: static;
+    justify-self: center;
+    grid-row: 2;
+    inline-size: 44%;
+    block-size: 1px;
+    margin-block: -10px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .nl-gps-review:has(> .nl-gps-review-body--topics) {
+    height: calc(100dvh - 25px);
+  }
+
+  .nl-gps-review > .nl-gps-review-body--topics {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+  }
+
+  .nl-gps-review > .nl-gps-review-body--topics:has(> .nl-gps-review-comparison) {
+    grid-template-rows: minmax(0, 1fr) auto auto auto;
+  }
+
+  .nl-gps-review > .nl-gps-review-body--topics > :is(.nl-gps-review-drawings, .nl-gps-review-comparison) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .nl-gps-review-body--topics .nl-gps-review-figures:has(> .nl-gps-review-alternative:not([hidden])) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(24px, 3vw, 48px);
+  }
+
+  .nl-gps-review-body--topics .nl-gps-review-figures:has(> .nl-gps-review-alternative:not([hidden]))::after {
+    inset-inline-start: 50%;
+    inset-block: 4px 18px;
+    inline-size: 1px;
+  }
+
+  .nl-gps-review-body--topics .nl-gps-review-figures > .nl-gps-review-alternative {
+    grid-column: 2;
+  }
+
+
+}
+
+.nl-gps-topic-content:focus-visible {
+  outline: 2px solid #32736a;
+  outline-offset: -2px;
+}
+
+@media (min-width: 1000px) and (max-height: 740px) {
+  .nl-gps-topic-panel {
+    grid-template-columns: minmax(9.5rem, max-content) minmax(0, 1fr);
+  }
+
+  .nl-gps-topic-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    border-radius: 8px 0 0 8px;
+    border-block-end: 0;
+    border-inline-end: 1px solid #dfe8e2;
+    padding: 8px 10px;
+  }
+
+  .nl-gps-topic-content {
+    padding-block: 8px;
+  }
+
+  .nl-gps-topic-panel:has(> .nl-gps-name-preview) {
+    grid-template-columns: minmax(0, 1fr) max-content;
+  }
+
+  .nl-gps-topic-panel:has(> .nl-gps-name-preview) > .nl-gps-topic-heading {
+    grid-area: 1 / 2;
+    border-radius: 0 8px 8px 0;
+    border-inline-end: 0;
+    border-inline-start: 1px solid #dfe8e2;
+    padding: 6px;
+  }
+
+  .nl-gps-topic-panel:has(> .nl-gps-name-preview) .nl-gps-topic-heading h3 {
+    position: absolute;
+    inset: 0 auto auto 0;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .nl-gps-name-preview {
+    grid-area: 1 / 1;
+    padding-block: 4px;
+  }
+
+  .nl-gps-review > .nl-gps-review-body--topics:has(.nl-gps-preview-components[data-gps-dense-name]) {
+    grid-template-columns: 12rem minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas: "drawings drawings" "topics explanation";
+    column-gap: 8px;
+  }
+
+  .nl-gps-review > .nl-gps-review-body--topics:has(> .nl-gps-review-comparison):has(.nl-gps-preview-components[data-gps-dense-name]) {
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    grid-template-areas: "drawings drawings" "comparison comparison" "topics explanation";
+  }
+
+  .nl-gps-review > .nl-gps-review-body--topics:has(.nl-gps-preview-components[data-gps-dense-name]) > .nl-gps-review-drawings {
+    grid-area: drawings;
+  }
+
+  .nl-gps-review > .nl-gps-review-body--topics:has(.nl-gps-preview-components[data-gps-dense-name]) > .nl-gps-review-comparison {
+    grid-area: comparison;
+  }
+
+  .nl-gps-review-body--topics:has(.nl-gps-preview-components[data-gps-dense-name]) > .nl-gps-review-topics {
+    grid-area: topics;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+  }
+
+  .nl-gps-review-body--topics:has(.nl-gps-preview-components[data-gps-dense-name]) > .nl-gps-topic-zone {
+    grid-area: explanation;
+  }
+}
+
+@media (1000px <= width <= 1150px) and (height <= 760px) {
+  .nl-gps-review-body--topics .nl-gps-review-drawings--between-notes
+    .nl-gps-review-figures:has(> .nl-gps-review-alternative:not([hidden])) {
+    column-gap: 21%;
+  }
+}
+
+
+@media (max-width: 999px) {
+  .nl-gps-review > .nl-gps-topic-zone {
+    flex: 0 0 auto;
+    max-block-size: 45dvh;
+    padding: 6px 10px 8px;
+    border-block-start: 1px solid #dfe8e2;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: #fff;
+  }
+
+  .nl-gps-review > .nl-gps-topic-zone > .nl-gps-topic-panel[inert] {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .nl-gps-preview-component { min-block-size: 34px; }
+}
+
+/* Unlabeled skeletal vertices share the same selection and assessment state. */
+.nl-gps-representation:has(> button[data-form="skeletal"]):has(> .nl-gps-representation-notice:not([hidden])) {
+  grid-template-columns: repeat(3, auto);
+}
+.nl-gps-molecule-svg [data-gps-vertex] {
+  fill: transparent !important;
+  outline: none;
+  touch-action: manipulation;
+}
+.nl-gps-molecule-svg [data-gps-vertex-mark] {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 2.2;
+  vector-effect: non-scaling-stroke;
+}
+.nl-gps-molecule-svg [data-gps-vertex][aria-disabled="false"] { cursor: pointer; }
+.nl-gps-molecule-svg [data-gps-vertex][aria-disabled="false"]:hover + [data-gps-vertex-mark],
+.nl-gps-molecule-svg [data-gps-vertex]:focus-visible + [data-gps-vertex-mark] {
+  fill: var(--nl-gps-selected-fill);
+  stroke: var(--nl-gps-selected-ink);
+}
+.nl-gps-molecule-svg [data-gps-vertex].nl-gps-path-atom + [data-gps-vertex-mark] {
+  fill: var(--gps-plate, var(--nl-gps-selected-fill));
+  stroke: var(--gps-ink, var(--nl-gps-selected-ink));
+}
+.nl-gps-molecule-svg [data-gps-vertex][data-gps-atom-status="correct"] + [data-gps-vertex-mark] {
+  --gps-ink: var(--nl-gps-correct-ink);
+  --gps-plate: var(--nl-gps-correct-fill);
+}
+.nl-gps-molecule-svg [data-gps-vertex][data-gps-atom-status="incorrect"] + [data-gps-vertex-mark] {
+  --gps-ink: var(--nl-gps-incorrect-ink);
+  --gps-plate: var(--nl-gps-incorrect-fill);
+}
+.nl-gps-review .nl-gps-molecule-svg [data-gps-vertex][data-gps-name-mark="atom"] + [data-gps-vertex-mark] {
+  fill: var(--nl-gps-interaction-fill);
+  stroke: var(--nl-gps-interaction-ink);
+  stroke-width: 2.6;
+}
+.nl-gps-review .nl-gps-molecule-svg:is([data-gps-representation="skeletal"], [data-gps-representation="chn"]) text[data-gps-name-mark="atom"] {
+  fill: var(--nl-gps-interaction-ink);
+}
+@media (max-width: 650px) {
+  .nl-gps-representation > button[data-form="skeletal"],
+  .nl-gps-representation:has(> button[data-form="skeletal"]) > button {
+    min-block-size: 30px;
+  }
+}
+.nl-gps-skeletal-convention {
+  flex: 0 0 auto;
+  margin: 0;
+  color: #355b5b;
+  text-align: center;
+  font: .73rem/1.2 system-ui, sans-serif;
+}
+
+.nl-gps-review .nl-gps-molecule-svg:is([data-gps-representation="skeletal"], [data-gps-representation="chn"]) [data-gps-name-mark="atom"] [data-gps-oxygen] {
+  fill: var(--nl-gps-interaction-ink);
+}
+
+.nl-gps-molecule-svg [data-gps-vertex].nl-gps-path-atom + [data-gps-vertex-mark] + text [data-gps-skeletal-carbon] {
+  fill: var(--nl-gps-selected-ink);
+  stroke: var(--nl-gps-selected-ink);
+  stroke-width: .4px;
+  vector-effect: non-scaling-stroke;
+}
+.nl-gps-molecule-svg [data-gps-vertex][data-gps-atom-status="correct"].nl-gps-path-atom + [data-gps-vertex-mark] + text [data-gps-skeletal-carbon] {
+  fill: var(--nl-gps-correct-ink);
+  stroke: var(--nl-gps-correct-ink);
+}
+.nl-gps-molecule-svg [data-gps-vertex][data-gps-atom-status="incorrect"].nl-gps-path-atom + [data-gps-vertex-mark] + text [data-gps-skeletal-carbon] {
+  fill: var(--nl-gps-incorrect-ink);
+  stroke: var(--nl-gps-incorrect-ink);
+}
+.nl-gps-molecule-svg [data-gps-vertex][data-gps-name-mark="atom"] + [data-gps-vertex-mark] + text [data-gps-skeletal-carbon] {
+  fill: var(--nl-gps-interaction-ink);
+  stroke: var(--nl-gps-interaction-ink);
+}
+.nl-gps-molecule-svg [data-gps-vertex][aria-disabled="false"]:hover + [data-gps-vertex-mark] + text [data-gps-skeletal-carbon],
+.nl-gps-molecule-svg [data-gps-vertex]:focus-visible + [data-gps-vertex-mark] + text [data-gps-skeletal-carbon] {
+  fill: #39736c;
+  stroke: #39736c;
+  stroke-width: .4px;
+  vector-effect: non-scaling-stroke;
+}
+
+.nl-gps-molecule-svg[data-gps-representation="chn"] [data-gps-vertex].nl-gps-path-atom + text:not([data-gps-name-mark]) [data-gps-carbon-glyph] {
+  fill: var(--gps-ink, var(--nl-gps-selected-ink));
+  font-weight: 800;
+}
+
+.nl-gps-molecule-svg[data-gps-representation="chn"] [data-gps-vertex][data-gps-atom-status="correct"] + text {
+  --gps-ink: var(--nl-gps-correct-ink);
+}
+
+.nl-gps-molecule-svg[data-gps-representation="chn"] [data-gps-vertex][data-gps-atom-status="incorrect"] + text {
+  --gps-ink: var(--nl-gps-incorrect-ink);
+}
+
+.nl-gps-molecule-svg[data-gps-representation="chn"] [data-gps-vertex]:is(:focus-visible,[aria-disabled="false"]:hover) + text [data-gps-carbon-glyph] {
+  stroke: currentColor;
+  stroke-width: .4px;
+  paint-order: stroke fill;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Chemical word groups wrap together. The buttons retain their own targets. */
+.nl-gps-review-name {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.nl-gps-name-group {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: baseline;
+  white-space: nowrap;
+}
+[data-gps-break-name] > .nl-gps-name-group {
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+[data-gps-break-name] > .nl-gps-name-group > button {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.nl-gps-preview-components .nl-gps-name-group { gap: 2px; }
+.nl-gps-preview-components .nl-gps-preview-component { white-space: nowrap; }
+@media (min-width: 1000px) {
+  .nl-gps-review .nl-gps-review-heading:has(> .nl-gps-representation) > h2 {
+    min-inline-size: max-content;
+    max-inline-size: none;
+    white-space: nowrap;
+  }
+  .nl-gps-review .nl-gps-review-heading[data-gps-name-row] {
+    grid-template-columns: minmax(max-content,1fr) max-content max-content max-content !important;
+    column-gap: 8px;
+    row-gap: 2px;
+    padding-block: 4px;
+    box-sizing: border-box;
+  }
+  .nl-gps-review .nl-gps-review-heading[data-gps-name-row] > h2 {
+    grid-area: 1 / 1;
+    max-inline-size: none;
+  }
+  .nl-gps-review .nl-gps-review-heading[data-gps-name-row] > .nl-gps-comparison-toggle {
+    grid-area: 1 / 2;
+    max-inline-size: none;
+  }
+  .nl-gps-review .nl-gps-review-heading[data-gps-name-row] > .nl-gps-representation { grid-area: 1 / 3; }
+  .nl-gps-review .nl-gps-review-heading[data-gps-name-row] > button:last-child { grid-area: 1 / 4; }
+  .nl-gps-review .nl-gps-review-heading[data-gps-name-row] > .nl-gps-review-name-slot { grid-area: 2 / 1 / 2 / -1; }
+}
+@media (651px <= width < 1000px) {
+  .nl-gps-review .nl-gps-review-heading:has(> .nl-gps-representation) {
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-areas: "heading close" "name name" "forms reverse";
+  }
+  .nl-gps-review-heading > h2 { grid-area: heading; }
+  .nl-gps-review-heading > .nl-gps-review-name-slot { grid-area: name; }
+  .nl-gps-review-heading > .nl-gps-representation { grid-area: forms; justify-self: start; }
+  .nl-gps-review-heading > .nl-gps-comparison-toggle { grid-area: reverse; }
+  .nl-gps-review-heading > button:last-child { grid-area: close; }
+}
+@media (max-width: 650px) {
+  .nl-gps-review-name { justify-content: flex-start; }
+}
+
+/* Only 2D explanatory paint uses the brighter chromatic fill. Bond and
+   locant ink stays dark, including the calculated gap of multiple bonds. */
+.nl-gps-review .nl-gps-molecule-svg {
+  --nl-gps-interaction-fill: #00b8d9;
+}
+/* The composited marker passes bond ink through, including at the crossings. */
+.nl-gps-molecule-svg [data-gps-vertex-mark] { mix-blend-mode: multiply; }
+.nl-gps-review .nl-gps-molecule-svg:is([data-gps-representation="skeletal"], [data-gps-representation="chn"]) {
+  --nl-gps-active-marker-fill: var(--nl-gps-interaction-fill);
+}
+.nl-gps-review .nl-gps-molecule-svg:is([data-gps-representation="skeletal"], [data-gps-representation="chn"]) [data-gps-vertex][data-gps-name-mark="atom"] + [data-gps-vertex-mark] {
+  fill: var(--nl-gps-active-marker-fill);
+  stroke-width: 3.5px;
+}
+.nl-gps-review .nl-gps-molecule-svg:is([data-gps-representation="skeletal"], [data-gps-representation="chn"]) text[data-gps-name-mark="atom"] {
+  fill: var(--nl-gps-interaction-ink);
+  stroke: var(--nl-gps-interaction-ink);
+  stroke-width: .8px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  stroke-opacity: .85;
+  filter: drop-shadow(0 0 1px var(--nl-gps-active-marker-fill))
+    drop-shadow(0 0 .45px var(--nl-gps-interaction-ink));
+}
+.nl-gps-review .nl-gps-molecule-svg:is([data-gps-representation="skeletal"], [data-gps-representation="chn"]) text[data-gps-name-mark="atom"] [data-gps-skeletal-carbon] {
+  stroke-width: .85px;
+}
+.nl-gps-review .nl-gps-molecule-svg:is([data-gps-representation="skeletal"], [data-gps-representation="chn"]) [data-gps-name-mark="locant"] {
+  stroke: var(--nl-gps-interaction-ink);
+  stroke-width: .45px;
+  paint-order: stroke fill;
+  vector-effect: non-scaling-stroke;
+}
+
+.nl-gps-review-name-slot { min-inline-size: 0; }
+.nl-gps-name-fit-status { margin: 0; color: #355b5b; font-size: .75rem; }
+
+/* The JSmol surface occupies the same bounded stage as a 2D drawing. */
+.nl-gps-3d {
+  --nl-gps-3d-locant-size: 20;
+  position: relative;
+  isolation: isolate;
+  inline-size: 100%;
+  block-size: clamp(136px, 30vh, 310px);
+  min-inline-size: 0;
+  align-self: stretch;
+}
+.nl-gps-3d-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+.nl-gps-3d-locants {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+  font-family: system-ui, sans-serif;
+}
+.nl-gps-3d-canvas:focus-visible {
+  outline: 2px solid #005b65;
+  outline-offset: -2px;
+}
+.nl-gps-3d-tools {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto auto;
+  display: flex;
+  gap: 2px;
+}
+.nl-gps-3d-tools > button {
+  min-inline-size: 30px;
+  min-block-size: 28px;
+  padding: 2px 4px;
+  font-size: .95rem;
+  line-height: 1;
+}
+.nl-gps-svg-host:has(> .nl-gps-3d) { position: relative; }
+.nl-gps-svg-host > .nl-gps-3d {
+  position: absolute;
+  inset: 0;
+  block-size: 100%;
+}
+.nl-gps-representation-select { display: none; }
+.nl-gps-3d-status {
+  position: absolute;
+  z-index: 2;
+  inset-inline: .5rem;
+  inset-block-end: 0;
+  text-align: center;
+  font-size: .85em;
+  color: #455f62;
+}
+.nl-gps-3d-retry {
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  transform: translate(-50%,-50%);
+}
+.nl-gps-3d-keyboard {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.nl-gps-review-picture .nl-gps-3d,
+.nl-gps-comparison-drawing .nl-gps-3d {
+  block-size: clamp(125px, 24vh, 225px);
+}
+@media (max-width: 650px) {
+  .nl-gps-representation > button { display: none; }
+  .nl-gps-representation-select {
+    display: block;
+    max-inline-size: 100%;
+    min-block-size: 34px;
+    padding: 3px 6px;
+    border: 0;
+    border-radius: 4px;
+    background: #f3f8f5;
+    color: #355b5b;
+    font: 650 .82rem/1.2 system-ui, sans-serif;
+  }
+  .nl-gps-3d { block-size: clamp(125px, 24vh, 220px); }
+}
+@media (min-width: 1000px) {
+  .nl-gps-round-body:has(.nl-gps-review-count) .nl-gps-svg-host {
+    min-block-size: clamp(116px, 19vh, 144px);
+  }
+  .nl-gps-review-picture .nl-gps-3d {
+    position: absolute;
+    inset: 0;
+    block-size: 100%;
+  }
+  .nl-gps-review-picture .nl-gps-3d > .nl-gps-3d-locants {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+@media (max-width: 1150px) {
+  .nl-gps-comparison-feature { font-size: 1em; }
+}
+
+.nl-gps-review-panes, .nl-gps-round-panes { display: none; }
+
+@media (max-width: 650px) {
+  .nl-gps-review > .nl-gps-review-panes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 3px 8px;
+  }
+  .nl-gps-review-panes > button {
+    min-block-size: 44px;
+    padding: 2px 8px;
+  }
+  .nl-gps-review-panes > button[aria-pressed="true"] {
+    background: #dcece7;
+    border-color: #397269;
+    color: #18543b;
+  }
+  .nl-gps-review > .nl-gps-review-body {
+    align-content: start;
+    grid-auto-rows: max-content;
+    scrollbar-gutter: auto;
+  }
+  .nl-gps-review-drawings[data-gps-dual-3d] .nl-gps-review-figures {
+    margin-inline: 0;
+    row-gap: 6px;
+  }
+  .nl-gps-review-drawings[data-gps-dual-3d] .nl-gps-review-figures::after {
+    margin-block: 0;
+  }
+  [data-gps-dual-3d] .nl-gps-review-picture .nl-gps-3d {
+    --nl-gps-3d-toolbar-height: 46px;
+    block-size: clamp(171px,20.5dvh,196px);
+  }
+  [data-gps-dual-3d] .nl-gps-3d-canvas,
+  [data-gps-dual-3d] .nl-gps-3d-locants {
+    inset-block-start: var(--nl-gps-3d-toolbar-height);
+  }
+  [data-gps-dual-3d] .nl-gps-3d-locants {
+    block-size: calc(100% - var(--nl-gps-3d-toolbar-height));
+  }
+  [data-gps-dual-3d] .nl-gps-3d-tools > button {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+  .nl-gps-review[data-gps-review-pane="drawings"] > .nl-gps-review-body >
+    :is(.nl-gps-review-comparison,.nl-gps-review-topics,.nl-gps-topic-zone),
+  .nl-gps-review[data-gps-review-pane="criteria"] > .nl-gps-review-body >
+    :is(.nl-gps-review-drawings,.nl-gps-review-topics,.nl-gps-topic-zone),
+  .nl-gps-review[data-gps-review-pane="topics"]:not(:has(> .nl-gps-topic-zone .nl-gps-topic-panel:not([inert]))) >
+    .nl-gps-review-body > :is(.nl-gps-review-drawings,.nl-gps-review-comparison),
+  .nl-gps-review[data-gps-review-pane="topics"]:has(> .nl-gps-topic-zone .nl-gps-topic-panel:not([inert]), > .nl-gps-review-body > .nl-gps-topic-zone .nl-gps-topic-panel:not([inert])) >
+    .nl-gps-review-body > :is(.nl-gps-review-topics,.nl-gps-review-comparison) {
+    display: none;
+  }
+  .nl-gps-review[data-gps-review-pane="topics"]:has(> .nl-gps-topic-zone .nl-gps-name-preview) {
+    /* Keep the numbered target visible beside its explanation on a small screen.
+       The other direction remains available in the numberings pane. */
+    & .nl-gps-review-figures:has([data-gps-name-projection]) > figure:not([data-gps-name-projection]),
+    & .nl-gps-name-selection { display: none; }
+  }
+}
+
+/* The drawing scales as a single centered coordinate system. */
+:is(.nl-gps-svg-host,.nl-gps-comparison-drawing,.nl-gps-review-picture):has(> .nl-gps-2d-tools) {
+  --nl-gps-2d-toolbar-height: 31px;
+  position: relative;
+  box-sizing: border-box;
+  padding-block-start: var(--nl-gps-2d-toolbar-height);
+  overflow: clip;
+  overflow-clip-margin: 2px;
+}
+.nl-gps-2d-tools {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto auto;
+  display: flex;
+  gap: 2px;
+}
+.nl-gps-2d-tools > .nl-quiz-button {
+  min-inline-size: 30px;
+  min-block-size: 28px;
+  padding: 2px 4px;
+  font-size: .95rem;
+  line-height: 1;
+}
+.nl-gps-2d-tools > [aria-disabled="true"] { opacity: .65; }
+.nl-gps-2d-tools > button:focus-visible,
+.nl-gps-3d-tools > button:focus-visible { outline: 2px solid #005b65; }
+@media (min-width: 1000px) {
+  .nl-gps-review-picture:has(> .nl-gps-2d-tools) > svg {
+    inset-block-start: var(--nl-gps-2d-toolbar-height);
+    block-size: min(calc(100% - var(--nl-gps-2d-toolbar-height)),var(--nl-gps-drawing-height,100%));
+  }
+}
+@media (max-width: 650px) {
+  .nl-gps-review-drawings .nl-gps-review-figures {
+    margin-inline: 0;
+    row-gap: 6px;
+  }
+  .nl-gps-review-picture:has(> .nl-gps-2d-tools) { --nl-gps-2d-toolbar-height: 40px; }
+  .nl-gps-2d-tools > .nl-quiz-button { min-inline-size: 38px; min-block-size: 38px; }
+}
+
+
+@container gps-round (max-width: 560px) {
+  .nl-gps-round-heading .nl-gps-logo { width: 28px; height: 28px; }
+  .nl-gps-round-body {
+    scrollbar-gutter: auto;
+    grid-template-rows: auto auto minmax(0,1fr) auto;
+    align-content: stretch;
+  }
+  .nl-gps-round-body > .nl-gps-prompt { grid-column: 1; align-self: center; }
+  .nl-gps-round-body > .nl-gps-round-count { grid-row: 1; }
+  .nl-gps-round-body > .nl-gps-name-card { grid-column: 1 / -1; padding-block: 4px; }
+  .nl-gps-round-body .nl-gps-name { font-size: 1.125rem; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; }
+  .nl-gps-scientific-round .nl-gps-stage {
+    grid-template-rows: minmax(0,1fr) auto;
+    align-items: stretch;
+    min-block-size: 0;
+  }
+  .nl-gps-scientific-round .nl-gps-molecule-panel { padding: 6px; min-block-size: 0; }
+  .nl-gps-scientific-round .nl-gps-svg-host { flex: 1 1 0; min-block-size: 100px; }
+  .nl-gps-scientific-round .nl-gps-molecule-tools { min-block-size: 0; }
+  .nl-gps-scientific-round .nl-gps-answer-panel { min-block-size: 0; padding: 6px; gap: 4px; }
+  .nl-gps-scientific-round .nl-gps-celebration { padding: 5px 8px; }
+  .nl-gps-scientific-round .nl-gps-celebration h2 { font-size: .9rem; }
+  .nl-gps-scientific-round .nl-gps-feedback--criteria { padding: 5px 8px; }
+  .nl-gps-scientific-round .nl-gps-diagnostic-row { padding-block: 2px; }
+  .nl-gps-scientific-round .nl-gps-diagnostic { font-size: .83rem; line-height: 1.26; }
+  .nl-gps-scientific-round .nl-gps-round-toolbar .nl-quiz-button { padding-inline: 8px; }
+  .nl-gps-round-toolbar .nl-gps-controls, .nl-gps-round-toolbar .nl-gps-actions {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    flex-wrap: wrap;
+  }
+  .nl-gps-scientific-round .nl-gps-stage[data-gps-round-pane] {
+    position: relative;
+    row-gap: 3px;
+    grid-template-rows: auto minmax(0,1fr);
+  }
+  .nl-gps-round-panes { display: flex; justify-content: center; gap: 5px; }
+  .nl-gps-round-panes button { margin: 0; min-block-size: 36px; }
+  .nl-gps-round-panes button[aria-pressed="true"] { background: #dcece7; border-color: #397269; color: #18543b; }
+  [data-gps-round-pane="feedback"] > .nl-gps-molecule-panel {
+    /* Keep a drawable viewport for the submitted SVG that seeds the review. */
+    position: absolute;
+    inset: 45px 0 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  [data-gps-round-pane="drawing"] > .nl-gps-answer-panel { display: none; }
+}
+
+/* Scientific 42. Representation frames use the real drawing area of the GPS. */
+.nl-gps-views {
+  container: gps-views / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  flex: 0 1 418px;
+  min-inline-size: 0;
+  min-block-size: 160px;
+}
+.nl-gps-view {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+.nl-gps-view-viewport {
+  flex: 1 1 0;
+  display: grid;
+  grid-template: minmax(0,1fr) / minmax(0,1fr);
+  min-inline-size: 0;
+  min-block-size: 0;
+  position: relative;
+}
+.nl-gps-view-viewport > .nl-gps-svg-host {
+  min-inline-size: 0;
+  min-block-size: 0;
+  position: relative;
+}
+.nl-gps-views[data-gps-paired] {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 5px 12px;
+}
+.nl-gps-views[data-gps-paired]:has(> [data-gps-view-focused]:first-child) {
+  grid-template-columns: minmax(0,3fr) minmax(0,2fr);
+}
+.nl-gps-views[data-gps-paired]:has(> [data-gps-view-focused]:last-child) {
+  grid-template-columns: minmax(0,2fr) minmax(0,3fr);
+}
+.nl-gps-view-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px 5px;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+}
+.nl-gps-view-header .nl-gps-representation { max-inline-size: 100%; }
+.nl-gps-view-header .nl-gps-representation > button { display: none; }
+.nl-gps-view-header .nl-gps-representation-select,
+.nl-gps-view-control {
+  display: block;
+  max-inline-size: 100%;
+  min-block-size: 28px;
+  padding: 2px 6px;
+  border: 1px solid #9dbbb4;
+  border-radius: 6px;
+  background: #f3f8f5;
+  color: #295557;
+  font: 650 .82rem/1.2 system-ui,sans-serif;
+}
+.nl-gps-view-header > .nl-quiz-button {
+  margin: 0;
+  min-block-size: 28px;
+  padding: 2px 5px;
+  font-size: .73rem;
+}
+.nl-gps-view-header > .nl-quiz-button[aria-pressed="true"] { border-color: #16665c; }
+.nl-gps-view-header > [hidden],
+.nl-gps-molecule-heading > [hidden],
+.nl-gps-review-heading > [hidden],
+.nl-gps-review-drawings > [hidden] { display: none !important; }
+.nl-gps-view-status {
+  min-inline-size: 0;
+  color: #315153;
+  font-size: .77rem;
+}
+.nl-gps-view-status:empty { display: none; }
+.nl-gps-view-staging {
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+.nl-gps-view-staging > .nl-gps-3d { block-size: 100%; }
+.nl-gps-views[data-gps-reviewing] { visibility: hidden; }
+
+@container gps-round (max-width: 560px) {
+  .nl-gps-views { flex-basis: clamp(160px,60cqi,186px); }
+  .nl-gps-views[data-gps-paired] {
+    grid-template-columns: minmax(0,1fr) !important;
+    grid-template-rows: repeat(2,minmax(0,1fr));
+    flex-basis: min(390px,48dvh);
+    min-block-size: min(336px,45dvh);
+  }
+  .nl-gps-views[data-gps-paired]:has(> [data-gps-view-focused]:first-child) {
+    grid-template-rows: minmax(0,3fr) minmax(0,2fr);
+  }
+  .nl-gps-views[data-gps-paired]:has(> [data-gps-view-focused]:last-child) {
+    grid-template-rows: minmax(0,2fr) minmax(0,3fr);
+  }
+  /* The paired mobile 3D model is centered below its controls, so fitting
+     the silhouette does not waste the upper half of the short canvas. */
+  .nl-gps-views[data-gps-paired] .nl-gps-3d { --nl-gps-3d-toolbar-height: 36px; }
+  .nl-gps-views[data-gps-paired] :is(.nl-gps-3d-canvas,.nl-gps-3d-locants) {
+    inset-block-start: var(--nl-gps-3d-toolbar-height);
+  }
+  .nl-gps-views[data-gps-paired] .nl-gps-3d-locants {
+    block-size: calc(100% - var(--nl-gps-3d-toolbar-height));
+  }
+  .nl-gps-molecule-heading { flex-wrap: wrap; }
+}
+.nl-gps-molecule-svg [data-gps-group-backdrop] {
+  fill: var(--nl-gps-interaction-fill);
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.nl-gps-review-pair .nl-gps-review-paired-form {
+  position: relative;
+  min-inline-size: 0;
+  min-block-size: 0;
+  margin: 0;
+}
+.nl-gps-review-pair .nl-gps-review-form-title {
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-start: 5px;
+  z-index: 1;
+  max-inline-size: 44%;
+  margin: 0;
+  color: #355b5b;
+  font: 650 .77rem/1.16 system-ui,sans-serif;
+  pointer-events: none;
+}
+.nl-gps-review-heading .nl-gps-review-form-options {
+  display: flex;
+  justify-self: center;
+  gap: 4px;
+}
+.nl-gps-review-form-options .nl-quiz-button { white-space: nowrap; }
+.nl-gps-review-form-options .nl-quiz-button[aria-pressed="true"] {
+  background: #dcece7;
+  border-color: #397269;
+  color: #18543b;
+}
+@media (min-width: 1000px) {
+  .nl-gps-review .nl-gps-review-heading:has(> .nl-gps-review-form-options:not([hidden])) {
+    grid-template-columns: auto minmax(0,1fr) auto auto auto;
+  }
+  .nl-gps-review-heading[data-gps-name-row] > .nl-gps-review-form-options { grid-area: 1 / 3; }
+}
+@media (651px <= width < 1000px) {
+  .nl-gps-review-heading > .nl-gps-review-form-options { grid-area: forms; justify-self: start; }
+}
+@media (max-width: 650px) {
+  .nl-gps-review-heading > .nl-gps-review-form-options { grid-area: 4 / 1 / 4 / -1; }
+}
+.nl-gps-review-pair .nl-gps-review-picture { min-block-size: 0; }
+@media (min-width: 1000px) {
+  .nl-gps-review-body--topics .nl-gps-review-pair {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    column-gap: clamp(14px,2.4vw,36px);
+  }
+  .nl-gps-review-pair .nl-gps-review-paired-form:nth-child(2) { grid-column: 2; }
+}
+@media (max-width: 999px) {
+  .nl-gps-review-body--topics .nl-gps-review-pair {
+    grid-template-columns: minmax(0,1fr);
+    row-gap: 8px;
+    margin-inline: 0;
+  }
+  :is(.nl-gps-review-pair,[data-gps-pair-mode="comparison"]:not([data-gps-dual-3d])) .nl-gps-review-picture {
+    position: relative;
+    block-size: clamp(min(177px,21dvh),var(--nl-gps-mobile-drawing-height,21dvh),min(266px,31.5dvh));
+    padding: 0;
+  }
+  :is(.nl-gps-review-pair,[data-gps-pair-mode="comparison"]:not([data-gps-dual-3d])) .nl-gps-review-picture > svg {
+    block-size: min(calc(100% - var(--nl-gps-2d-toolbar-height,34px)),var(--nl-gps-drawing-height,100%));
+    max-block-size: none;
+    margin-block-start: var(--nl-gps-2d-toolbar-height,34px);
+  }
+  .nl-gps-review .nl-gps-review-pair .nl-gps-review-picture .nl-gps-3d { block-size: 100%; }
+  .nl-gps-review-paired-form:has(> .nl-gps-review-picture > .nl-gps-3d) {
+    display: flex;
+    flex-direction: column;
+  }
+  .nl-gps-review-paired-form:has(> .nl-gps-review-picture > .nl-gps-3d) > .nl-gps-review-form-title {
+    position: static;
+    order: -1;
+    max-inline-size: none;
+    margin: 3px 5px;
+  }
+  .nl-gps-review[data-gps-review-pane="topics"]:has(> .nl-gps-topic-zone .nl-gps-name-preview)
+    .nl-gps-review-pair:has([data-gps-name-projection]) > figure:not([data-gps-name-projection]) {
+    display: block;
+  }
+}
+.nl-gps-views[data-gps-reviewing] { opacity: 0; pointer-events: none; }
+@media (min-width: 1000px) {
+  .nl-gps-scientific-round .nl-gps-stage:has(.nl-gps-views[data-gps-paired]):not(:has(.nl-gps-feedback)) {
+    grid-template-columns: minmax(0,1.42fr) minmax(0,.58fr);
+  }
+  .nl-gps-molecule-panel:has(> .nl-gps-views[data-gps-paired]) { align-self: stretch; }
+  .nl-gps-molecule-panel > .nl-gps-views[data-gps-paired] { flex: 1 1 0; }
+}

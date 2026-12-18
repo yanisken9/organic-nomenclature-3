@@ -1,0 +1,1228 @@
+{
+  "scenarioVersion": 2,
+  "app": "mulermoc-nom-51",
+  "scenario": "Κορεσμένες μονοσθενείς κετόνες — στάσεις εξάσκησης",
+  "title": "Κορεσμένες μονοσθενείς κετόνες",
+  "showStepNumbers": false,
+  "reserveTitleSpace": true,
+  "steps": [
+    {
+      "n": 1,
+      "title": "Εσωτερικό C=O και κατάληξη -όνη",
+      "note": "Στην προπανόνη δείξε το άτομο C του καρβονυλίου που συνδέεται με δύο άτομα C. Ξεχώρισε το C=O από το C=C και τη σχολική χρήση του ονόματος από την ακραία –CHO μιας αλδεΰδης.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compSuffix",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "propanone",
+        "butanone",
+        "pentanone_2",
+        "pentanone_3",
+        "dimethyl_2_4_pentanone_3",
+        "trimethyl_3_4_4_pentanone_2",
+        "diethyl_4_5_dimethyl_2_6_heptanone_3"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": false,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": false,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "propanone",
+      "noteFormat": "text"
+    },
+    {
+      "n": 2,
+      "title": "Βουτανόνη σε διαφορετικές μορφές",
+      "note": "Ακολούθησε και τα τέσσερα άτομα C στις μορφές 2D. Βρες το ίδιο καρβονύλιο και μέτρησε και από τα δύο άκρα. Η αρίθμηση δίνει 2 ή 3. Προτιμάται η θέση 2. Στο σχολικό όνομα «βουτανόνη» η θέση μπορεί να παραλείπεται.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "none",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "propanone",
+        "butanone",
+        "pentanone_2",
+        "pentanone_3",
+        "dimethyl_2_4_pentanone_3",
+        "trimethyl_3_4_4_pentanone_2",
+        "diethyl_4_5_dimethyl_2_6_heptanone_3"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": true,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "butanone",
+      "noteFormat": "text"
+    },
+    {
+      "n": 3,
+      "title": "Η μικρότερη θέση του καρβονυλίου",
+      "note": "Στη 2-πεντανόνη σύγκρινε τη θέση 2 με τη θέση 4. Επίλεξε την αρίθμηση που δίνει 2 στο C=O.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compNumber1",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "propanone",
+        "butanone",
+        "pentanone_2",
+        "pentanone_3",
+        "dimethyl_2_4_pentanone_3",
+        "trimethyl_3_4_4_pentanone_2",
+        "diethyl_4_5_dimethyl_2_6_heptanone_3"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "pentanone_2",
+      "noteFormat": "text"
+    },
+    {
+      "n": 4,
+      "title": "Καρβονύλιο στο κέντρο",
+      "note": "Στην 3-πεντανόνη δείξε το C=O στο τρίτο από οποιοδήποτε άκρο. Σύγκρινε τη θέση του με εκείνη της 2-πεντανόνης. Σύγκρινε τις τρεις δομές που θα συναντήσεις στο αντίστοιχο επίπεδο της στάσης.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compNumber1",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "propanone",
+        "butanone",
+        "pentanone_2",
+        "pentanone_3",
+        "dimethyl_2_4_pentanone_3",
+        "trimethyl_3_4_4_pentanone_2",
+        "diethyl_4_5_dimethyl_2_6_heptanone_3"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": true,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "pentanone_3",
+      "noteFormat": "text"
+    },
+    {
+      "n": 5,
+      "title": "Πρώτη στάση εξάσκησης",
+      "note": "Διάλεξε παιχνίδι και ολοκλήρωσε τρία διαφορετικά μόρια ανά υποχρεωτικό επίπεδο.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "none",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": true,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "pentanone_3",
+      "noteFormat": "text",
+      "checkpoint": {
+        "id": "saturated-monoketone-foundations",
+        "type": "catalog-game-choice-set",
+        "version": 1,
+        "round": {
+          "version": 2,
+          "setId": "saturated-monoketone-foundations",
+          "difficulty": "basic",
+          "roundCount": 3,
+          "generatorVersion": "1.0.0",
+          "catalogRevision": "cad36b678aabe7db734ffb10e1e2c75509430f350fa647e78ae45e704f7ca743",
+          "engineSHA256": "3f9382b45535ab101546fc70fe6c7264efcfe5ff4b6ea15deb9c4e80a38a5306",
+          "policyVersion": "saturated-monoketone-levels-v1",
+          "allowedLevels": [
+            1
+          ],
+          "requiredLevels": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "n": 6,
+      "title": "Κύρια αλυσίδα με δύο κλάδους",
+      "note": "Στη διμεθυλοπεντανόνη κράτησε την πενταμελή αλυσίδα που περιέχει το C=O. Παρατήρησε την ισοβαθμία της θέσης 3 στο καρβονύλιο.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compBondPos",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": [
+          "comp0",
+          "comp1"
+        ]
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "propanone",
+        "butanone",
+        "pentanone_2",
+        "pentanone_3",
+        "dimethyl_2_4_pentanone_3",
+        "trimethyl_3_4_4_pentanone_2",
+        "diethyl_4_5_dimethyl_2_6_heptanone_3"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": false
+      },
+      "selectedMol": "dimethyl_2_4_pentanone_3",
+      "noteFormat": "text"
+    },
+    {
+      "n": 7,
+      "title": "Όμοια μεθύλια και σύνθεση ονόματος",
+      "note": "Στον ανεπτυγμένο τύπο δείξε δύο μεθυλομάδες στις θέσεις 2 και 4. Σύνδεσε τις δύο θέσεις με το διμεθυλο-.",
+      "mode2D": "expanded",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compSecondSub1",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "propanone",
+        "butanone",
+        "pentanone_2",
+        "pentanone_3",
+        "dimethyl_2_4_pentanone_3",
+        "trimethyl_3_4_4_pentanone_2",
+        "diethyl_4_5_dimethyl_2_6_heptanone_3"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": true,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "dimethyl_2_4_pentanone_3",
+      "noteFormat": "text"
+    },
+    {
+      "n": 8,
+      "title": "Το C=O προηγείται από τις μεθυλομάδες",
+      "note": "Στην τριμεθυλοπεντανόνη σύγκρινε τις δύο φορές πρώτα ως προς το C=O. Εξήγησε γιατί προέχει η θέση 2 του καρβονυλίου.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compBondPos",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": [
+          "comp0",
+          "comp1"
+        ]
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "propanone",
+        "butanone",
+        "pentanone_2",
+        "pentanone_3",
+        "dimethyl_2_4_pentanone_3",
+        "trimethyl_3_4_4_pentanone_2",
+        "diethyl_4_5_dimethyl_2_6_heptanone_3"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": false
+      },
+      "selectedMol": "trimethyl_3_4_4_pentanone_2",
+      "noteFormat": "text"
+    },
+    {
+      "n": 9,
+      "title": "Ο αριθμός 4 γράφεται δύο φορές",
+      "note": "Δείξε μία μεθυλομάδα στη θέση 3 και δύο ξεχωριστές στο ίδιο C4. Κράτησε και τις τρεις θέσεις στην ονομασία.",
+      "mode2D": "expanded",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compNumber1",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": [
+          "comp1"
+        ]
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "propanone",
+        "butanone",
+        "pentanone_2",
+        "pentanone_3",
+        "dimethyl_2_4_pentanone_3",
+        "trimethyl_3_4_4_pentanone_2",
+        "diethyl_4_5_dimethyl_2_6_heptanone_3"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": true,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "trimethyl_3_4_4_pentanone_2",
+      "noteFormat": "text"
+    },
+    {
+      "n": 10,
+      "title": "Επτά άτομα C και εσωτερικό καρβονύλιο",
+      "note": "Διάλεξε την επταμελή αλυσίδα που περιέχει το C=O. Σύγκρινε τις θέσεις 3 και 5 πριν προσδιορίσεις τις θέσεις των κλάδων.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compBondPos",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": [
+          "comp0",
+          "comp1",
+          "comp2",
+          "comp3"
+        ]
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "propanone",
+        "butanone",
+        "pentanone_2",
+        "pentanone_3",
+        "dimethyl_2_4_pentanone_3",
+        "trimethyl_3_4_4_pentanone_2",
+        "diethyl_4_5_dimethyl_2_6_heptanone_3"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": false
+      },
+      "selectedMol": "diethyl_4_5_dimethyl_2_6_heptanone_3",
+      "noteFormat": "text"
+    },
+    {
+      "n": 11,
+      "title": "Δύο αιθύλια και δύο μεθύλια",
+      "note": "Εντόπισε τα αιθύλια στις θέσεις 4 και 5 και τα μεθύλια στις θέσεις 2 και 6. Η αλφαβητική σειρά αφορά τα είδη των ομάδων. Σύγκρινε τις τρεις δομές που θα συναντήσεις στο αντίστοιχο επίπεδο της στάσης.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compSecondSub1",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "propanone",
+        "butanone",
+        "pentanone_2",
+        "pentanone_3",
+        "dimethyl_2_4_pentanone_3",
+        "trimethyl_3_4_4_pentanone_2",
+        "diethyl_4_5_dimethyl_2_6_heptanone_3"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": true,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "diethyl_4_5_dimethyl_2_6_heptanone_3",
+      "noteFormat": "text"
+    },
+    {
+      "n": 12,
+      "title": "Δεύτερη στάση εξάσκησης",
+      "note": "Διάλεξε παιχνίδι και ολοκλήρωσε τρία διαφορετικά μόρια ανά υποχρεωτικό επίπεδο.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "none",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": true,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "trimethyl_3_4_4_pentanone_2",
+      "noteFormat": "text",
+      "checkpoint": {
+        "id": "saturated-monoketone-application",
+        "type": "catalog-game-choice-set",
+        "version": 1,
+        "round": {
+          "version": 2,
+          "setId": "saturated-monoketone-application",
+          "difficulty": "basic",
+          "roundCount": 3,
+          "generatorVersion": "1.0.0",
+          "catalogRevision": "cad36b678aabe7db734ffb10e1e2c75509430f350fa647e78ae45e704f7ca743",
+          "engineSHA256": "3f9382b45535ab101546fc70fe6c7264efcfe5ff4b6ea15deb9c4e80a38a5306",
+          "policyVersion": "saturated-monoketone-levels-v1",
+          "allowedLevels": [
+            1,
+            2,
+            3
+          ],
+          "requiredLevels": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "n": 13,
+      "title": "Εφάρμοσε τα κριτήρια σε άλλο μόριο",
+      "note": "Διάλεξε από το μενού δύο κετόνες. Εντόπισε το C=O, σύγκρινε τις φορές και ξεχώρισε τη θέση του από τις θέσεις των κλάδων.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "none",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "propanone",
+        "butanone",
+        "pentanone_2",
+        "pentanone_3",
+        "dimethyl_2_4_pentanone_3",
+        "trimethyl_3_4_4_pentanone_2",
+        "diethyl_4_5_dimethyl_2_6_heptanone_3"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": true,
+        "viewerButtons": true,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "diethyl_4_5_dimethyl_2_6_heptanone_3",
+      "noteFormat": "text"
+    },
+    {
+      "n": 14,
+      "title": "Προαιρετικά. Αντιστοίχισε τις ομάδες στο μοντέλο",
+      "note": "Περίστρεψε το μοντέλο και σύγκρινε τη θέση του καρβονυλίου και δύο κλάδων με τον τύπο 2D.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "none",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "propanone",
+        "butanone",
+        "pentanone_2",
+        "pentanone_3",
+        "dimethyl_2_4_pentanone_3",
+        "trimethyl_3_4_4_pentanone_2",
+        "diethyl_4_5_dimethyl_2_6_heptanone_3"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": true,
+        "viewerButtons": true,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": true
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": 840,
+        "controls": {
+          "2D": true,
+          "3D": true
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "diethyl_4_5_dimethyl_2_6_heptanone_3",
+      "noteFormat": "text"
+    }
+  ]
+}

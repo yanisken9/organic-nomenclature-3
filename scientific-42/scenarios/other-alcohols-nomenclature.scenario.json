@@ -1,0 +1,1128 @@
+{
+  "scenarioVersion": 2,
+  "app": "mulermoc-nom-50",
+  "scenario": "Άλλες αλκοόλες",
+  "title": "Άλλες αλκοόλες",
+  "showStepNumbers": false,
+  "reserveTitleSpace": true,
+  "steps": [
+    {
+      "n": 1,
+      "title": "Περισσότερες OH και η κατάληξη -διόλη",
+      "note": "Μετά τις κορεσμένες μονοσθενείς αλκοόλες, βλέπουμε ενώσεις με <b>περισσότερες OH</b> ή με <b>πολλαπλούς δεσμούς μεταξύ ατόμων C</b>. Δεν έχουν όλες κοινό γενικό μοριακό τύπο. Στην <b>1,2-προπανοδιόλη</b>, η κύρια αλυσίδα περιλαμβάνει και τα δύο άτομα C με OH και έχει <b>τρία άτομα C</b>, άρα δηλώνεται με <b>προπ-</b>. Αριθμούμε ώστε οι OH να πάρουν τις θέσεις <b>1,2 αντί 2,3</b>. Η κατάληξη <b>-διόλη</b> δηλώνει δύο OH, όχι διπλό δεσμό.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compSuffix",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 150,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "propanediol_1_2",
+      "noteFormat": "html"
+    },
+    {
+      "n": 2,
+      "title": "Τρεις OH και η κατάληξη -τριόλη",
+      "note": "Η κύρια αλυσίδα της <b>1,2,3-προπανοτριόλης</b> έχει <b>τρία άτομα C</b>. Οι θέσεις 1, 2 και 3 δείχνουν τα άτομα C που φέρουν OH. Η κατάληξη <b>-τριόλη</b> δηλώνει τρεις OH. Εντόπισέ τες στη δομή.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compSuffix",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 150,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "propanetriol",
+      "noteFormat": "html"
+    },
+    {
+      "n": 3,
+      "title": "Κύρια αλυσίδα και διακλάδωση στη διόλη",
+      "note": "Στη <b>2-μεθυλο-1,2-προπανοδιόλη</b>, επιλέγουμε αλυσίδα <b>τριών ατόμων C</b> που περιλαμβάνει και τα δύο άτομα C με OH. Η διαδρομή από τη μία μεθυλομάδα στην άλλη θα άφηνε έξω ένα άτομο C με OH. Αριθμούμε ώστε οι OH να πάρουν θέσεις <b>1,2 αντί 2,3</b>. Η μεθυλομάδα βρίσκεται στη θέση 2. Το 2 στο <b>2-μεθυλο-</b> δηλώνει τη διακλάδωση, ενώ το <b>1,2-</b> δηλώνει τις θέσεις των OH.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compSecondSub1",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 150,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "methyl_2_propanediol_1_2",
+      "noteFormat": "html"
+    },
+    {
+      "n": 4,
+      "nameBoxLayout": 1,
+      "lang": "gr",
+      "title": "Εξάσκηση στις πολυσθενείς αλκοόλες",
+      "note": "<ul><li><b>Το επίπεδο 1 είναι υποχρεωτικό.</b> Εξασκήσου στο πλήθος των OH και στην επιλογή κύριας αλυσίδας.</li><li>Ολοκλήρωσε <b>τρία διαφορετικά μόρια σωστά στο ίδιο παιχνίδι</b>.</li><li>Διάβασε κάθε εξήγηση και μετά συνέχισε τη θεωρία ή παίξε νέα τριάδα. Στον Ντετέκτιβ ολοκλήρωσε μία αποστολή ανά μόριο.</li></ul>",
+      "noteFormat": "html",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "none",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null,
+        "position": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": false,
+          "3D": false
+        },
+        "viewerMaxHeight": 150,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": false,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": false,
+        "nameSettings": false,
+        "nameEye": false,
+        "nameExpanded": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": false
+      },
+      "selectedMol": "methyl_2_propanediol_1_2",
+      "checkpoint": {
+        "id": "other-alcohols-polyols-workshop-v1",
+        "type": "other-alcohol-game-choice-set",
+        "version": 1,
+        "round": {
+          "version": 2,
+          "setId": "other-alcohols-polyols",
+          "difficulty": "basic",
+          "roundCount": 3,
+          "generatorVersion": "1.0.0",
+          "catalogRevision": "e57bdd7e574467dbbcf6c412ba70b5695cf86b6833ef265487473b1e4ecbfec8",
+          "engineSHA256": "3f9382b45535ab101546fc70fe6c7264efcfe5ff4b6ea15deb9c4e80a38a5306",
+          "policyVersion": "other-alcohols-levels-v1",
+          "allowedLevels": [
+            1
+          ],
+          "requiredLevels": [
+            1
+          ]
+        },
+        "openLabel": "Διάλεξε παιχνίδι"
+      }
+    },
+    {
+      "n": 5,
+      "title": "Η OH προηγείται από τον διπλό δεσμό",
+      "note": "Το μόριο έχει <b>μία OH</b> και έναν <b>διπλό δεσμό μεταξύ ατόμων C</b>. Η κύρια αλυσίδα περιλαμβάνει το άτομο C που φέρει την OH, καθώς και τον διπλό δεσμό και έχει <b>τέσσερα άτομα C</b>. Αριθμούμε ώστε η OH να πάρει θέση <b>2 αντί 3</b>. Η θέση της OH έχει προτεραιότητα, ακόμη κι αν ο διπλός δεσμός πάρει μεγαλύτερο αριθμό. Εντόπισε τη θέση της OH στο όνομα.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compEndNumber",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 150,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "butene_3_ol_2",
+      "noteFormat": "html"
+    },
+    {
+      "n": 6,
+      "title": "Θέση διπλού δεσμού και πλήρες όνομα",
+      "note": "Με την ίδια αρίθμηση, ο διπλός δεσμός ενώνει τα άτομα C των θέσεων <b>3 και 4</b>. Στην <b>3-βουτεν-2-όλη</b>, το <b>3</b> δηλώνει τη θέση του διπλού δεσμού, το <b>βουτ-</b> τα τέσσερα άτομα C της κύριας αλυσίδας και το <b>2-όλη</b> την OH στη θέση 2. Ξεχώρισε τι δηλώνει κάθε αριθμός.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compNumber1",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 150,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "butene_3_ol_2",
+      "noteFormat": "html"
+    },
+    {
+      "n": 7,
+      "title": "Η ίδια προτεραιότητα σε μεγαλύτερη αλυσίδα",
+      "note": "Η κύρια αλυσίδα της <b>4-πεντεν-2-όλης</b> έχει <b>πέντε άτομα C</b>. Αριθμούμε ώστε η OH να πάρει θέση <b>2 αντί 4</b>. Έτσι, ο διπλός δεσμός βρίσκεται στη θέση <b>4 αντί 1</b>. Η θέση της OH έχει προτεραιότητα. Αντιστοίχισε κάθε αριθμό του ονόματος με τη δομή.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compEndNumber",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 150,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "penten_4_ol_2",
+      "noteFormat": "html"
+    },
+    {
+      "n": 8,
+      "title": "Διακλάδωση και διπλός δεσμός",
+      "note": "Η κύρια αλυσίδα έχει <b>τέσσερα άτομα C</b> και περιλαμβάνει το άτομο C που φέρει την OH, καθώς και τον διπλό δεσμό. Η OH παίρνει θέση <b>2 αντί 3</b> και ο διπλός δεσμός θέση <b>3</b>. Στην <b>3-μεθυλο-3-βουτεν-2-όλη</b>, η μεθυλομάδα έχει επίσης αριθμό 3. Οι δύο αριθμοί 3 δηλώνουν διαφορετικά στοιχεία: διακλάδωση και διπλό δεσμό.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compSecondSub1",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 150,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "methyl_3_buten_3_ol_2",
+      "noteFormat": "html"
+    },
+    {
+      "n": 9,
+      "title": "Αλκοόλη με τριπλό δεσμό",
+      "note": "Η κύρια αλυσίδα της <b>3-μεθυλο-4-πεντιν-2-όλης</b> έχει <b>πέντε άτομα C</b> και περιλαμβάνει το άτομο C που φέρει την OH, καθώς και τον τριπλό δεσμό. Η OH βρίσκεται στη θέση <b>2</b>, ο τριπλός δεσμός στη θέση <b>4</b> και η μεθυλομάδα στη θέση <b>3</b>. Ο τριπλός δεσμός δηλώνεται με <b>-ιν-</b>. Ακολούθησε την ίδια αρίθμηση σε όλα τα μέρη του ονόματος.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compSecondSub1",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 150,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "methyl_3_pentyn_4_ol_2",
+      "noteFormat": "html"
+    },
+    {
+      "n": 10,
+      "title": "Διπλός και τριπλός δεσμός στο ίδιο όνομα",
+      "note": "Η κύρια αλυσίδα έχει <b>πέντε άτομα C</b>. Αριθμούμε από την πλευρά της OH ώστε να πάρει θέση <b>1 αντί 5</b>. Ο τριπλός δεσμός βρίσκεται στη θέση <b>2</b>, ο διπλός στη θέση <b>4</b> και η μεθυλομάδα στη θέση <b>4</b>. Στο όνομα γράφουμε το <b>-εν- πριν από το -ιν-</b>, ακόμη κι όταν ο τριπλός δεσμός έχει μικρότερο αριθμό. Εντόπισε χωριστά κάθε συνθετικό.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compSecondSub1",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 150,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "methyl_4_penten_4_yn_2_ol_1",
+      "noteFormat": "html"
+    },
+    {
+      "n": 11,
+      "title": "Σύνθεση των κανόνων στο μεγαλύτερο παράδειγμα",
+      "note": "Το μόριο έχει συνολικά <b>εννέα άτομα C</b>. Επιλέγουμε κύρια αλυσίδα με <b>έξι άτομα C</b>, η οποία περιλαμβάνει το άτομο C που φέρει την OH, καθώς και τους δύο πολλαπλούς δεσμούς. Αριθμούμε ώστε η OH να πάρει θέση <b>2 αντί 5</b>. Ο διπλός δεσμός βρίσκεται στη θέση <b>3</b> και ο τριπλός στη θέση <b>5</b>. Οι διακλαδώσεις είναι αιθυλομάδα στη θέση 3 και μεθυλομάδα στη θέση 4. Γράφουμε αλφαβητικά, πρώτα αιθυλο- και μετά μεθυλο-. Το όνομα είναι <b>3-αιθυλο-4-μεθυλο-3-εξεν-5-ιν-2-όλη</b>.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compCarbonsCount",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 150,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "ethyl_3_methyl_4_hexen_3_yn_5_ol_2",
+      "noteFormat": "html"
+    },
+    {
+      "n": 12,
+      "nameBoxLayout": 1,
+      "lang": "gr",
+      "title": "Εξάσκηση στην αρίθμηση και στα συνθετικά",
+      "note": "<ul><li><b>Τα επίπεδα 1 και 2 είναι υποχρεωτικά.</b> Το επίπεδο 3 είναι προαιρετικό.</li><li>Ολοκλήρωσε <b>τρία διαφορετικά μόρια σωστά ανά επίπεδο, στο ίδιο παιχνίδι</b>.</li><li>Διάβασε κάθε εξήγηση και μετά συνέχισε τη θεωρία ή παίξε νέα τριάδα. Στον Ντετέκτιβ ολοκλήρωσε μία αποστολή ανά μόριο.</li></ul>",
+      "noteFormat": "html",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "none",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null,
+        "position": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": false,
+          "3D": false
+        },
+        "viewerMaxHeight": 150,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": false,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": false,
+        "nameSettings": false,
+        "nameEye": false,
+        "nameExpanded": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": false
+      },
+      "selectedMol": "ethyl_3_methyl_4_hexen_3_yn_5_ol_2",
+      "checkpoint": {
+        "id": "other-alcohols-unsaturation-workshop-v1",
+        "type": "other-alcohol-game-choice-set",
+        "version": 1,
+        "round": {
+          "version": 2,
+          "setId": "other-alcohols-unsaturation",
+          "difficulty": "basic",
+          "roundCount": 3,
+          "generatorVersion": "1.0.0",
+          "catalogRevision": "e57bdd7e574467dbbcf6c412ba70b5695cf86b6833ef265487473b1e4ecbfec8",
+          "engineSHA256": "3f9382b45535ab101546fc70fe6c7264efcfe5ff4b6ea15deb9c4e80a38a5306",
+          "policyVersion": "other-alcohols-levels-v1",
+          "allowedLevels": [
+            1,
+            2,
+            3
+          ],
+          "requiredLevels": [
+            1,
+            2
+          ]
+        },
+        "openLabel": "Διάλεξε παιχνίδι"
+      }
+    },
+    {
+      "n": 13,
+      "title": "Εφαρμόζω τους κανόνες σε 2D",
+      "note": "Παρατήρησε την <b>3-αιθυλο-4-μεθυλο-3-εξεν-5-ιν-2-όλη</b>. Η κύρια αλυσίδα έχει έξι άτομα C και περιλαμβάνει το άτομο C που φέρει την OH, καθώς και τους δύο πολλαπλούς δεσμούς. Σύγκρινε τους <b>συνεπτυγμένους, ανεπτυγμένους και σκελετικούς τύπους</b> και αντιστοίχισε τα μέρη του ονόματος στη δομή.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "none",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 150,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "ethyl_3_methyl_4_hexen_3_yn_5_ol_2",
+      "noteFormat": "html"
+    },
+    {
+      "n": 14,
+      "title": "Προαιρετική παρατήρηση σε 3D",
+      "note": "<b>Το τελευταίο βήμα είναι προαιρετικό.</b> Παρατήρησε την <b>1,2,3-προπανοτριόλη</b> σε 2D και 3D. Εντόπισε τις τρεις OH από το όνομα και περίστρεψε το 3D μοντέλο. Ο 2D τύπος δείχνει ποια άτομα συνδέονται, ενώ το 3D αποδίδει τη διάταξή τους στον χώρο.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "none",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": true
+        },
+        "viewerMaxHeight": 150,
+        "viewerBothHeight": 300,
+        "controls": {
+          "2D": true,
+          "3D": true
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "propanetriol"
+    }
+  ]
+}

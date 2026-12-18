@@ -1,0 +1,1350 @@
+{
+  "scenarioVersion": 2,
+  "app": "mulermoc-nom-51",
+  "scenario": "Ονοματολογία Κορεσμένων Μονοαιθέρων — στάσεις εξάσκησης",
+  "title": "Ονοματολογία Κορεσμένων Μονοαιθέρων",
+  "showStepNumbers": false,
+  "reserveTitleSpace": true,
+  "steps": [
+    {
+      "n": 1,
+      "title": "Ο αιθέρας ως γέφυρα C–O–C",
+      "note": "Στον διμεθυλαιθέρα εντόπισε δύο μεθύλια συνδεδεμένα με O. Το δι- μετρά τα δύο ίδια αλκύλια και η λέξη αιθέρας δηλώνει τον τύπο της ένωσης.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "common",
+      "nameAnalysisMode": "commonEther",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "common",
+        "panelOpen": true,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "dimethylether",
+        "ethyl_methyl_ether",
+        "diethyl_ether",
+        "methyl_propyl_ether",
+        "isopropyl_methyl_ether",
+        "ethyl_propyl_ether",
+        "butyl_methyl_ether",
+        "ethyl_isopropyl_ether",
+        "ethyl_sec_butyl_ether",
+        "isobutyl_isopropyl_ether",
+        "tert_butyl_isopropyl_ether"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": false,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "dimethylether",
+      "noteFormat": "text"
+    },
+    {
+      "n": 2,
+      "title": "Συστηματική ανάγνωση του ίδιου μορίου",
+      "note": "Στο μεθοξυμεθάνιο ένα τμήμα είναι το μεθάνιο και το άλλο εμφανίζεται ως μεθοξυ-. Εξήγησε γιατί το O δεν αποτελεί άτομο C της αλυσίδας.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compSecondSub1",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": true,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "dimethylether",
+        "ethyl_methyl_ether",
+        "diethyl_ether",
+        "methyl_propyl_ether",
+        "isopropyl_methyl_ether",
+        "ethyl_propyl_ether",
+        "butyl_methyl_ether",
+        "ethyl_isopropyl_ether",
+        "ethyl_sec_butyl_ether",
+        "isobutyl_isopropyl_ether",
+        "tert_butyl_isopropyl_ether"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": false,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true,
+        "alkoxyRule": true
+      },
+      "selectedMol": "dimethylether",
+      "noteFormat": "text"
+    },
+    {
+      "n": 3,
+      "title": "Η γέφυρα σε τρεις μορφές",
+      "note": "Δείξε το O στις μορφές 2D και σύγκρινε με την ακραία OH μιας αλκοόλης. Αναγνώρισε σε πόσα άτομα C συνδέεται το O.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "none",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "dimethylether",
+        "ethyl_methyl_ether",
+        "diethyl_ether",
+        "methyl_propyl_ether",
+        "isopropyl_methyl_ether",
+        "ethyl_propyl_ether",
+        "butyl_methyl_ether",
+        "ethyl_isopropyl_ether",
+        "ethyl_sec_butyl_ether",
+        "isobutyl_isopropyl_ether",
+        "tert_butyl_isopropyl_ether"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": true,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true,
+        "alkoxyRule": true
+      },
+      "selectedMol": "dimethylether",
+      "noteFormat": "text"
+    },
+    {
+      "n": 4,
+      "title": "Δύο διαφορετικά αλκύλια",
+      "note": "Στην κοινή ονομασία διάκρινε αιθύλιο και μεθύλιο στις δύο πλευρές του O. Σύνδεσέ τα με το αιθυλομεθυλαιθέρας.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "common",
+      "nameAnalysisMode": "commonAlkyl1",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "common",
+        "panelOpen": true,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "dimethylether",
+        "ethyl_methyl_ether",
+        "diethyl_ether",
+        "methyl_propyl_ether",
+        "isopropyl_methyl_ether",
+        "ethyl_propyl_ether",
+        "butyl_methyl_ether",
+        "ethyl_isopropyl_ether",
+        "ethyl_sec_butyl_ether",
+        "isobutyl_isopropyl_ether",
+        "tert_butyl_isopropyl_ether"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true
+      },
+      "selectedMol": "ethyl_methyl_ether",
+      "noteFormat": "text"
+    },
+    {
+      "n": 5,
+      "title": "Μεθοξυαιθάνιο και κοινό όνομα",
+      "note": "Στη συστηματική ανάγνωση το μεγαλύτερο τμήμα είναι το αιθάνιο και το άλλο με το O δίνει μεθοξυ-. Ο αιθυλομεθυλαιθέρας και το μεθοξυαιθάνιο δείχνουν την ίδια συνδεσμολογία. Σύγκρινε τις τρεις δομές που θα συναντήσεις στο αντίστοιχο επίπεδο της στάσης.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compSecondSub1",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": true,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "dimethylether",
+        "ethyl_methyl_ether",
+        "diethyl_ether",
+        "methyl_propyl_ether",
+        "isopropyl_methyl_ether",
+        "ethyl_propyl_ether",
+        "butyl_methyl_ether",
+        "ethyl_isopropyl_ether",
+        "ethyl_sec_butyl_ether",
+        "isobutyl_isopropyl_ether",
+        "tert_butyl_isopropyl_ether"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": true,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true,
+        "alkoxyRule": true
+      },
+      "selectedMol": "ethyl_methyl_ether",
+      "noteFormat": "text"
+    },
+    {
+      "n": 6,
+      "title": "Πρώτη στάση εξάσκησης",
+      "note": "Διάλεξε παιχνίδι και ολοκλήρωσε τρία διαφορετικά μόρια ανά υποχρεωτικό επίπεδο. Στα παιχνίδια ονομασίας χρησιμοποιείται η συστηματική ονομασία αλκοξυαλκανίου.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "none",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": true,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": true,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true,
+        "alkoxyRule": true
+      },
+      "selectedMol": "ethyl_methyl_ether",
+      "noteFormat": "text",
+      "checkpoint": {
+        "id": "monoether-foundations",
+        "type": "catalog-game-choice-set",
+        "version": 1,
+        "round": {
+          "version": 2,
+          "setId": "monoether-foundations",
+          "difficulty": "basic",
+          "roundCount": 3,
+          "generatorVersion": "1.0.0",
+          "catalogRevision": "2695fe1b115a94b4f7d81aaa7d4b35cf1a249583a87c6b2faee6c19b79bb46b4",
+          "engineSHA256": "3f9382b45535ab101546fc70fe6c7264efcfe5ff4b6ea15deb9c4e80a38a5306",
+          "policyVersion": "monoether-levels-v1",
+          "allowedLevels": [
+            1
+          ],
+          "requiredLevels": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "n": 7,
+      "title": "Από μεθοξυ- σε αιθοξυ- και θέση 1",
+      "note": "Σύγκρινε τον διαιθυλαιθέρα με τον μεθυλοπροπυλαιθέρα. Στον δεύτερο εντόπισε το μεθοξυ- στο C1 του προπανίου.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compNumber1",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": true,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "methyl_propyl_ether",
+        "diethyl_ether"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": true,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true,
+        "alkoxyRule": true
+      },
+      "selectedMol": "methyl_propyl_ether",
+      "noteFormat": "text"
+    },
+    {
+      "n": 8,
+      "title": "Από ισοπροπύλιο σε θέση 2",
+      "note": "Στον ισοπροπυλομεθυλαιθέρα δείξε το μεσαίο άτομο C του προπανίου. Στη συστηματική ονομασία αυτό δίνει 2-μεθοξυπροπάνιο.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compNumber1",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": true,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "dimethylether",
+        "ethyl_methyl_ether",
+        "diethyl_ether",
+        "methyl_propyl_ether",
+        "isopropyl_methyl_ether",
+        "ethyl_propyl_ether",
+        "butyl_methyl_ether",
+        "ethyl_isopropyl_ether",
+        "ethyl_sec_butyl_ether",
+        "isobutyl_isopropyl_ether",
+        "tert_butyl_isopropyl_ether"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true,
+        "alkoxyRule": true
+      },
+      "selectedMol": "isopropyl_methyl_ether",
+      "noteFormat": "text"
+    },
+    {
+      "n": 9,
+      "title": "Μήκος αλυσίδας και θέση αλκοξυομάδας",
+      "note": "Σύγκρινε τα τμήματα στους αιθέρες αιθυλίου/προπυλίου και βουτυλίου/μεθυλίου. Στο 2-αιθοξυπροπάνιο εντόπισε την αιθοξυομάδα στο C2.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compNumber1",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": true,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "ethyl_isopropyl_ether",
+        "ethyl_propyl_ether",
+        "butyl_methyl_ether"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": true,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true,
+        "alkoxyRule": true
+      },
+      "selectedMol": "ethyl_isopropyl_ether",
+      "noteFormat": "text"
+    },
+    {
+      "n": 10,
+      "title": "Δύο τρόποι ανάγνωσης του 2-αιθοξυβουτανίου",
+      "note": "Δείξε το sec-βουτύλιο της κοινής ονομασίας. Στη συστηματική ανάγνωση αριθμείς το βουτάνιο προς την αιθοξυομάδα ώστε να πάρει τη θέση 2. Σύγκρινε τις τρεις δομές που θα συναντήσεις στο αντίστοιχο επίπεδο της στάσης.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compSecondSub1",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": true,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "dimethylether",
+        "ethyl_methyl_ether",
+        "diethyl_ether",
+        "methyl_propyl_ether",
+        "isopropyl_methyl_ether",
+        "ethyl_propyl_ether",
+        "butyl_methyl_ether",
+        "ethyl_isopropyl_ether",
+        "ethyl_sec_butyl_ether",
+        "isobutyl_isopropyl_ether",
+        "tert_butyl_isopropyl_ether"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": true,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true,
+        "alkoxyRule": true
+      },
+      "selectedMol": "ethyl_sec_butyl_ether",
+      "noteFormat": "text"
+    },
+    {
+      "n": 11,
+      "title": "Δεύτερη στάση εξάσκησης",
+      "note": "Διάλεξε παιχνίδι και ολοκλήρωσε τρία διαφορετικά μόρια ανά υποχρεωτικό επίπεδο. Στα παιχνίδια ονομασίας χρησιμοποιείται η συστηματική ονομασία αλκοξυαλκανίου.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "none",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": true,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": true,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true,
+        "alkoxyRule": true
+      },
+      "selectedMol": "ethyl_sec_butyl_ether",
+      "noteFormat": "text",
+      "checkpoint": {
+        "id": "monoether-application",
+        "type": "catalog-game-choice-set",
+        "version": 1,
+        "round": {
+          "version": 2,
+          "setId": "monoether-application",
+          "difficulty": "basic",
+          "roundCount": 3,
+          "generatorVersion": "1.0.0",
+          "catalogRevision": "2695fe1b115a94b4f7d81aaa7d4b35cf1a249583a87c6b2faee6c19b79bb46b4",
+          "engineSHA256": "3f9382b45535ab101546fc70fe6c7264efcfe5ff4b6ea15deb9c4e80a38a5306",
+          "policyVersion": "monoether-levels-v1",
+          "allowedLevels": [
+            1,
+            2,
+            3
+          ],
+          "requiredLevels": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "n": 12,
+      "title": "Δύο διακλαδισμένα τμήματα",
+      "note": "Διάκρινε ισοβουτύλιο από ισοπροπύλιο γύρω από το O. Στη συστηματική μορφή αναγνώρισε την ισοπροποξυομάδα και τη μεθυλοδιακλάδωση στη θέση 2.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compSecondSub1",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": true,
+        "etherNaming": "iupac",
+        "panelOpen": true,
+        "hidden": [
+          "comp2",
+          "comp3"
+        ]
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "dimethylether",
+        "ethyl_methyl_ether",
+        "diethyl_ether",
+        "methyl_propyl_ether",
+        "isopropyl_methyl_ether",
+        "ethyl_propyl_ether",
+        "butyl_methyl_ether",
+        "ethyl_isopropyl_ether",
+        "ethyl_sec_butyl_ether",
+        "isobutyl_isopropyl_ether",
+        "tert_butyl_isopropyl_ether"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": false,
+        "alkoxyRule": true
+      },
+      "selectedMol": "isobutyl_isopropyl_ether",
+      "noteFormat": "text"
+    },
+    {
+      "n": 13,
+      "title": "Δύο ομάδες στο ίδιο άτομο C",
+      "note": "Εντόπισε το tert-βουτύλιο στην κοινή ονομασία. Στη συστηματική, δείξε ότι η αλκοξυομάδα και το μεθύλιο συνδέονται στο ίδιο άτομο C.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "compSecondSub2",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": true,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "dimethylether",
+        "ethyl_methyl_ether",
+        "diethyl_ether",
+        "methyl_propyl_ether",
+        "isopropyl_methyl_ether",
+        "ethyl_propyl_ether",
+        "butyl_methyl_ether",
+        "ethyl_isopropyl_ether",
+        "ethyl_sec_butyl_ether",
+        "isobutyl_isopropyl_ether",
+        "tert_butyl_isopropyl_ether"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": false,
+        "viewerButtons": false,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true,
+        "alkoxyRule": true
+      },
+      "selectedMol": "tert_butyl_isopropyl_ether",
+      "noteFormat": "text"
+    },
+    {
+      "n": 14,
+      "title": "Σύνθεση με εναλλαγή μορίου",
+      "note": "Διάλεξε ένα συμμετρικό και ένα ασύμμετρο παράδειγμα. Γράψε το κοινό όνομα και έπειτα αιτιολόγησε την επιλογή αλκοξυομάδας και κύριου αλκανίου.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "none",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "dimethylether",
+        "ethyl_methyl_ether",
+        "diethyl_ether",
+        "methyl_propyl_ether",
+        "isopropyl_methyl_ether",
+        "ethyl_propyl_ether",
+        "butyl_methyl_ether",
+        "ethyl_isopropyl_ether",
+        "ethyl_sec_butyl_ether",
+        "isobutyl_isopropyl_ether",
+        "tert_butyl_isopropyl_ether"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": true,
+        "viewerButtons": true,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": false
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": null,
+        "controls": {
+          "2D": true,
+          "3D": false
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true,
+        "alkoxyRule": true
+      },
+      "selectedMol": "tert_butyl_isopropyl_ether",
+      "noteFormat": "text"
+    },
+    {
+      "n": 15,
+      "title": "Προαιρετικά. Η γέφυρα στον χώρο",
+      "note": "Περίστρεψε το μοντέλο, βρες το O και δείξε τις συνδέσεις με τα δύο διαφορετικά τμήματα.",
+      "mode2D": "condensed",
+      "mainChainMode": "algorithmic",
+      "chainIdx": 0,
+      "etherNamingMode": "iupac",
+      "nameAnalysisMode": "none",
+      "selectedRule": null,
+      "style2D": {
+        "atomColors": true,
+        "colorMode": "atom",
+        "zigzag": false,
+        "zoom": 2
+      },
+      "styleName": {
+        "box": true,
+        "cross": false,
+        "etherNaming": "iupac",
+        "panelOpen": false,
+        "hidden": []
+      },
+      "styleHighlight": {
+        "bondAtoms": false,
+        "numberingAtoms": true,
+        "numberingBonds": true
+      },
+      "styleText": {
+        "fontSizePx": null,
+        "textWidthPx": null,
+        "columns": null
+      },
+      "audio": {
+        "narrate": false
+      },
+      "menuSubset": [
+        "dimethylether",
+        "ethyl_methyl_ether",
+        "diethyl_ether",
+        "methyl_propyl_ether",
+        "isopropyl_methyl_ether",
+        "ethyl_propyl_ether",
+        "butyl_methyl_ether",
+        "ethyl_isopropyl_ether",
+        "ethyl_sec_butyl_ether",
+        "isobutyl_isopropyl_ether",
+        "tert_butyl_isopropyl_ether"
+      ],
+      "menuGroups": [
+        "molecules"
+      ],
+      "view3D": {
+        "style": "ballnstick",
+        "spin": false,
+        "showH": true,
+        "atomSymbols": true,
+        "moveto": null
+      },
+      "show": {
+        "menu": true,
+        "viewerButtons": true,
+        "viewerSettings": false,
+        "viewers": {
+          "2D": true,
+          "3D": true
+        },
+        "viewerMaxHeight": 420,
+        "viewerBothHeight": 840,
+        "controls": {
+          "2D": true,
+          "3D": true
+        },
+        "save": {
+          "2D": false,
+          "3D": false
+        },
+        "naming": true,
+        "nameSettings": true,
+        "nameEye": false,
+        "audio": false,
+        "rule": false,
+        "text": true,
+        "nameClick": true,
+        "alkoxyRule": true
+      },
+      "selectedMol": "tert_butyl_isopropyl_ether",
+      "noteFormat": "text"
+    }
+  ]
+}

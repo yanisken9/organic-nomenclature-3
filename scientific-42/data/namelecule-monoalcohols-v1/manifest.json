@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "id": "namelecule-monoalcohols-v1",
+  "molecules": [
+    {
+      "id": "methyl_2_propanol_1",
+      "nameGR": "2-μεθυλο-1-προπανόλη",
+      "smiles": "CC(C)CO",
+      "formula": "C4H10O",
+      "carbonCount": 4,
+      "pubchemCID": 6560,
+      "carbonEdges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "condensedFormula": "HOCH2CH(CH3)CH3",
+      "parentAtoms": [
+        1,
+        2,
+        3
+      ],
+      "hydroxylCarbon": 1,
+      "files": {
+        "condensed": "mols/namelecule-monoalcohols-v1/methyl_2_propanol_1_2D_Condensed.mol",
+        "skeletal": "mols/namelecule-monoalcohols-v1/methyl_2_propanol_1_2D_Skeletal.mol",
+        "expanded": "mols/namelecule-monoalcohols-v1/methyl_2_propanol_1_2D_Expanded.mol",
+        "sdf": "mols/namelecule-monoalcohols-v1/methyl_2_propanol_1_3D.sdf"
+      },
+      "sha256": {
+        "condensed": "eb5cb264f6cf81183507a4ace8b6c784a3100ed7ecfeb4e503a3ed002053562d",
+        "skeletal": "9fcc100fab9724f760c4fdf2b1b61900891aaa071e0232b6b3ef7011cabb2a7f",
+        "expanded": "4534790b40814e80fc0b9c02fdc6f66fdc56f24b7d0ed58d605dc4e9ff9fc9b2",
+        "sdf": "556c5ed887bf72addc8ededfb9828eeaafef5638bc0e0c8ee162efee8ec21b23"
+      },
+      "provenance": "mols/namelecule-monoalcohols-v1/methyl_2_propanol_1_provenance.json",
+      "provenanceSHA256": "9cece2364a2d738b3b77b5368a1a032cb5a0bbb6768dbf77bc22efc7e86edbbd"
+    },
+    {
+      "id": "ethyl_2_butanol_1",
+      "nameGR": "2-αιθυλο-1-βουτανόλη",
+      "smiles": "CCC(CC)CO",
+      "formula": "C6H14O",
+      "carbonCount": 6,
+      "pubchemCID": 7358,
+      "carbonEdges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "condensedFormula": "HOCH2CH(CH2CH3)CH2CH3",
+      "parentAtoms": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "hydroxylCarbon": 1,
+      "files": {
+        "condensed": "mols/namelecule-monoalcohols-v1/ethyl_2_butanol_1_2D_Condensed.mol",
+        "skeletal": "mols/namelecule-monoalcohols-v1/ethyl_2_butanol_1_2D_Skeletal.mol",
+        "expanded": "mols/namelecule-monoalcohols-v1/ethyl_2_butanol_1_2D_Expanded.mol",
+        "sdf": "mols/namelecule-monoalcohols-v1/ethyl_2_butanol_1_3D.sdf"
+      },
+      "sha256": {
+        "condensed": "9dbe5ebba46854dc45757c8ebdbb67482f79ece9824eba52e81e182ffd70f175",
+        "skeletal": "839718506bddb9ddadb44b688a8ea34f169c7e4d66dcbb54aef676759356934b",
+        "expanded": "96c8d18a11b60405cf959c13f13a7ee944b6c0ed2a7d16b45e8a940aee0f8a93",
+        "sdf": "fb64bffd85fb8fd4042c928324d976163cf8078ea4fd0d33960596ed7e8979ec"
+      },
+      "provenance": "mols/namelecule-monoalcohols-v1/ethyl_2_butanol_1_provenance.json",
+      "provenanceSHA256": "d8ee02d97704c2b26f039b2ea490af95a2d6afd42373f042750ad6bcbb06d702"
+    }
+  ]
+}

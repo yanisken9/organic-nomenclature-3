@@ -1,0 +1,160 @@
+/* Κάρτες «Ήρεμη δύναμη ΙΙΙ» από τον απομονωμένο επιλογέα GPS 8254. */
+.nl-gps-page .nl-gps-standalone:has(> #gps-picker:not([hidden])) {
+  min-height: calc(100dvh - 128px);
+}
+
+.nl-gps-page #gps-picker {
+  --sp-ink: #24474a;
+  --sp-muted: #4d6866;
+  --sp-line: #bdd2c9;
+  --sp-wash: #e7f1ec;
+  --sp-card: #fcfdfa;
+  --sp-strong: #235853;
+  --sp-selected: #39756e;
+  --sp-focus: #32736a;
+  width: min(1120px, 100%);
+  margin-inline: auto;
+  padding: clamp(8px, 1.5vw, 22px) clamp(6px, 3vw, 42px);
+  border: 0;
+  background: transparent;
+}
+
+.nl-sp {
+  display: grid;
+  width: 100%;
+  gap: 9px;
+  min-width: 0;
+  text-align: left;
+}
+
+.nl-sp .nl-sp-path {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.nl-sp .nl-sp-step, .nl-sp .nl-sp-note, #gps-picker .nl-sp-mission {
+  margin: 0;
+  color: var(--sp-muted);
+  font-size: .88rem;
+  overflow-wrap: anywhere;
+}
+
+.nl-gps-page .nl-sp h2 {
+  margin: 0;
+  color: var(--sp-ink);
+  font-size: clamp(1.25rem, 3.2vw, 1.8rem);
+  line-height: 1.2;
+}
+
+.nl-sp-cards {
+  --sp-symbol-size: clamp(1.8rem, 3.35vw, 3rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: clamp(10px, 1.65vw, 20px);
+}
+.nl-sp-cards[data-stage="section"] { --sp-symbol-size: clamp(1.25rem, 4.6vw, 2.7rem); }
+
+.nl-sp button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--sp-line);
+  border-radius: 10px;
+  background: var(--sp-card);
+  color: var(--sp-ink);
+  font: 650 .93rem/1.35 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.nl-sp .nl-sp-card {
+  display: grid;
+  grid-template-rows: 1.85em minmax(2.15rem, auto) auto;
+  align-content: center;
+  place-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: clamp(136px, 17vh, 174px);
+  padding: 9px 10px;
+  border-radius: 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-size: var(--sp-symbol-size);
+}
+
+.nl-sp .nl-sp-label {
+  font-size: clamp(1rem, 1.45vw, 1.22rem);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.nl-sp .nl-sp-count {
+  color: var(--sp-muted);
+  font-size: .85rem;
+  font-weight: 500;
+}
+
+.nl-sp .nl-sp-symbol {
+  color: var(--sp-strong);
+  font-weight: 650;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.nl-sp-symbol sub { font-size: .75em; }
+.nl-sp .puzzle-picker-ketone { display: block; width: 3.83em; height: 1.85em; }
+.nl-sp .puzzle-picker-ketone text { fill: currentColor; text-anchor: middle; dominant-baseline: central; }
+.nl-sp .puzzle-picker-ketone line { stroke: currentColor; stroke-width: .065em; stroke-linecap: round; }
+
+.nl-sp-cards[data-stage="level"] .nl-sp-card {
+  grid-template-rows: repeat(4, auto);
+  min-height: 132px;
+  font-size: 1rem;
+}
+.nl-sp .nl-sp-number { color: var(--sp-strong); font-size: .85rem; line-height: 1.2; }
+.nl-sp .nl-sp-bars { display: flex; gap: 4px; }
+.nl-sp .nl-sp-bars span { width: 13px; height: 3px; border-radius: 2px; background: var(--sp-line); }
+.nl-sp .nl-sp-bars .is-active { background: var(--sp-selected); }
+
+.nl-sp button:hover:enabled { border-color: var(--sp-selected); background: var(--sp-wash); }
+.nl-sp button:disabled { opacity: .58; cursor: default; }
+.nl-sp .nl-sp-back { padding-inline: 14px; font-size: .88rem; }
+.nl-sp :focus-visible {
+  outline: 2px solid var(--sp-focus);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .nl-sp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 620px) {
+  .nl-sp .nl-sp-card { min-height: 126px; }
+}
+
+@media (max-width: 460px) {
+  .nl-sp .nl-sp-card { padding: 7px 5px; }
+  .nl-sp-cards[data-stage="level"] .nl-sp-card { min-height: 105px; }
+}
+
+@media (max-width: 355px) {
+  .nl-sp-cards { --sp-symbol-size: 1.5rem; }
+  .nl-sp-cards[data-stage="section"] { --sp-symbol-size: 1.15rem; }
+  .nl-sp .nl-sp-card { min-height: 108px; gap: 4px; }
+  .nl-sp .nl-sp-label { font-size: .875rem; }
+  .nl-sp .nl-sp-count { font-size: .8125rem; }
+}
+
+@media (max-width: 355px) and (max-height: 580px) {
+  .nl-gps-page #gps-picker { gap: 6px; padding: 0 3px; }
+  .nl-gps-page #gps-picker .nl-game-logo { width: 40px; height: 40px; }
+  .nl-gps-page #gps-picker .nl-game-title { font-size: 1.4rem; }
+  .nl-sp { gap: 6px; }
+  .nl-gps-page .nl-sp h2 { font-size: 1.125rem; }
+  .nl-sp .nl-sp-card {
+    grid-template-rows: 1.65em minmax(1.7rem, auto) auto;
+    min-height: 91px;
+  }
+  .nl-sp-cards[data-stage="level"] .nl-sp-card { grid-template-rows: repeat(4, auto); }
+}

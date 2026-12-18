@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Κάνε την αντιστοίχιση — Namelecule</title>
+  <link rel="stylesheet" href="../css/namelecule-games.css">
+  <link rel="stylesheet" href="../css/namelecule-matching-brand.css?v=752fa2cb950ade01beba000c3d0f3d69092f36f9f332834983c5d2528f187d9d">
+  <link rel="stylesheet" href="../css/namelecule-structure-matching.css?v=86af7775b6152507720f8d0194d63faf6ad181255907453760502fbd8caa10f7">
+  <script src="../js/namelecule-unified-library.js" defer></script>
+  <script src="../js/namelecule-checkpoint-banks.js?v=91010c96b6cc526e6a5aca4af1949213dd75acb27953356b4f9c4420d2208e91" defer></script>
+  <script src="../js/namelecule-game-profiles.js?v=95e21b0265fd23a537a393a674fab85c4f10914eeecd81e47c89226fe5cdff9b" defer></script>
+  <script src="../js/namelecule-matching-practice.js?v=29b09e8abbe5b07c3cf440be9757443d3a6e6843f3be5d93b1e411a7c6c790c9" defer></script>
+  <script src="../js/namelecule-view-games-progress.js" defer></script>
+  <script src="../js/namelecule-game-resource-archive.js?v=4bee4627e17800488cb333054b1de1b79bbaf8ae1d42dc5059399f5f738ea8b9" defer></script>
+  <script src="../js/namelecule-structure-matching-trios.js?v=επτά-βαθμίδες" defer></script>
+  <script src="../js/namelecule-game-diagnostics.js?v=ac52c2c00560907285aa97e1dfa3eb9036812bdee6b18725c83174fa738c7d99" defer></script>
+  <script src="../js/namelecule-game-feedback.js?v=6c5796f421346f4a7fa53106bcfd8ede65c1f121147f65f72a1c5c542254db09" defer></script>
+  <script src="../js/namelecule-matching-chemistry.js?v=04537192a478e3987d165d08bc89bbdcfcbd5f406ea685e2d050cbb463457aeb" defer></script>
+  <script src="../js/namelecule-matching-selection.js?v=1d3447e74b24c5ad5074b4a3a439007303a1e4dffad4ceedcad40d82d9dcd991" defer></script>
+  <script src="../js/namelecule-structure-matching.js?v=c87f9923244bc1be621f456fd14a5f46cf1667c3306d2bfb2c4e7bb8e8869e28" defer></script>
+  <link rel="stylesheet" href="../css/namelecule-game-feedback.css?v=e7aff75f118ed11a933ac90c9d65800a66399a81c972e304fbe7fb92949a6be5">
+</head>
+<body>
+  <header class="matching-top"><a href="../design/welcome-proposal.html">← Επιστροφή στην υποδοχή</a><span id="matching-scope">Μοριακή βιβλιοθήκη</span></header>
+  <main class="matching-game">
+    <div class="matching-workbench">
+      <div class="matching-identity">
+        <div class="matching-brand" role="img" aria-label="Μόριο μεθανίου, διπλό βέλος, άλφα βήτα">
+          <span class="matching-brand-molecule"><img src="../design/assets/namelecule-methane-v1.png" width="2172" height="724" alt=""></span>
+          <span class="matching-brand-arrow" aria-hidden="true"></span>
+          <span class="matching-brand-letters" aria-hidden="true"><span>Α</span><span>Β</span></span>
+        </div>
+        <h1 class="matching-title">Κάνε την αντιστοίχιση</h1>
+      </div>
+      <p class="matching-instruction" id="matching-instruction">Αντιστοίχισε κάθε δομή στο όνομά της. Ξεκίνα από όποια στήλη θέλεις.</p>
+      <form class="matching-settings" id="matching-settings" hidden>
+        <fieldset>
+          <legend>Οικογένειες οργανικών ενώσεων</legend>
+          <label class="matching-select-all"><input type="checkbox" id="matching-all"> Επιλογή όλων</label>
+          <div class="matching-families" id="matching-families"></div>
+        </fieldset>
+        <div class="matching-settings-actions">
+          <label>Δυσκολία
+            <select id="matching-difficulty" aria-describedby="matching-all-levels">
+              <option value="">Όλες οι δυσκολίες</option>
+              <option value="1">Επίπεδο 1 — Βασικό</option>
+              <option value="2">Επίπεδο 2 — Ενδιάμεσο</option>
+              <option value="3">Επίπεδο 3 — Προχωρημένο</option>
+            </select>
+          </label>
+          <p id="matching-all-levels">Περιλαμβάνονται και μόρια χωρίς καθορισμένο επίπεδο.</p>
+          <label>Ονοματολογία
+            <select id="matching-practice-name-mode">
+              <option value="iupac">Κατά IUPAC</option>
+              <option value="common">Κοινή ονομασία</option>
+            </select>
+          </label>
+          <output id="matching-eligible" aria-live="polite"></output>
+          <button type="submit" id="matching-start" class="matching-primary" disabled>Έναρξη εξάσκησης</button>
+        </div>
+      </form>
+      <div class="matching-toolbar">
+        <p class="matching-view-setting">
+        <label for="matching-mode">Προβολή δομών</label>
+        <select id="matching-mode">
+          <option value="condensed">Συνεπτυγμένος</option>
+          <option value="expanded">Ανεπτυγμένος</option>
+          <option value="skeletal">Σκελετικός</option>
+          <option value="condensedZigZag">Σκελετικός με σύμβολα CHₙ</option>
+          <option value="3d">3D</option>
+        </select>
+        </p>
+        <p class="matching-name-setting">
+          <label for="matching-name-mode">Ονοματολογία</label>
+          <select id="matching-name-mode" aria-describedby="matching-name-note">
+            <option value="iupac">Κατά IUPAC</option>
+            <option value="common">Κοινή ονομασία</option>
+          </select>
+        </p>
+        <span id="matching-round"></span>
+      </div>
+      <p id="matching-name-note" class="matching-name-note" role="status"></p>
+      <div class="matching-board" id="matching-board" hidden>
+        <h2>Δομές</h2>
+        <h2>Ονόματα</h2>
+        <div class="matching-column" id="matching-structures"></div>
+        <div class="matching-column" id="matching-names"></div>
+      </div>
+      <ul id="matching-pairs" class="matching-pairs" role="list" aria-label="Τα ζευγάρια σου" hidden></ul>
+      <div class="matching-actions">
+        <p id="matching-status" role="status" aria-atomic="true">Φορτώνονται οι δομές.</p>
+        <button type="button" id="matching-reset" disabled>Καθαρισμός</button>
+        <button type="button" id="matching-check" class="matching-primary" disabled>Έλεγχος</button>
+        <button type="button" id="matching-next" class="matching-primary" hidden>Επόμενος γύρος</button>
+        <button type="button" id="matching-new" class="matching-primary" hidden>Νέα εξάσκηση με ίδιες ρυθμίσεις</button>
+        <a id="matching-change" href="structure-matching.html?setup=1" hidden>Άλλαξε ρυθμίσεις</a>
+        <a id="matching-return" href="structure-matching.html" hidden>Επιστροφή στον ενεργό γύρο</a>
+        <button type="button" id="matching-retry" hidden>Δοκίμασε ξανά</button>
+      </div>
+    </div>
+    <div id="matching-feedback-rail" class="matching-feedback-rail" hidden></div>
+    <div id="matching-results" class="matching-results" hidden>
+      <h2 id="matching-results-title">Αποτελέσματα και ανατροφοδότηση</h2>
+      <p id="matching-results-summary" role="status" aria-atomic="true">Ολοκλήρωσε τον γύρο για να δεις τις εξηγήσεις.</p>
+    </div>
+    <section id="matching-feedback" class="matching-feedback" aria-labelledby="matching-results-title" tabindex="-1" hidden></section>
+    <div id="matching-explanation-slot" class="matching-explanation-slot" aria-hidden="true"></div>
+    <p id="matching-historical-status" role="status" hidden></p>
+    <div id="matching-settings-secondary" class="matching-settings-secondary"></div>
+    <section id="matching-explanation" class="matching-explanation" popover="manual" role="dialog" aria-labelledby="matching-explanation-title">
+      <div class="matching-preview-head">
+        <h2 id="matching-explanation-title"></h2>
+        <button id="matching-explanation-close" type="button">Κλείσιμο</button>
+      </div>
+      <p id="matching-explanation-chosen"></p>
+      <div id="matching-explanation-text" class="matching-analysis-text"></div>
+    </section>
+    <dialog id="matching-review" class="matching-review" aria-labelledby="matching-review-title">
+      <header class="matching-preview-head">
+        <h2 id="matching-review-title"></h2>
+        <button id="matching-review-close" type="button">Επιστροφή στην αντιστοίχιση</button>
+      </header>
+      <div class="matching-review-body">
+        <figure>
+          <div id="matching-review-view" class="matching-viewport"><p></p></div>
+          <figcaption id="matching-review-chosen"></figcaption>
+        </figure>
+        <div id="matching-review-text" class="matching-analysis-text"></div>
+      </div>
+    </dialog>
+    <dialog id="matching-preview" class="matching-preview" aria-labelledby="matching-preview-title">
+      <div class="matching-preview-head">
+        <h2 id="matching-preview-title"></h2>
+        <form method="dialog"><button type="submit" autofocus>Κλείσιμο</button></form>
+      </div>
+      <div id="matching-preview-view" class="matching-viewport"><p></p></div>
+    </dialog>
+  </main>
+</body>
+</html>
